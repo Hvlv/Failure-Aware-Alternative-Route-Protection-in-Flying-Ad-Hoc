@@ -1,0 +1,17 @@
+{
+ "rand": {
+  "1": {
+   "mf96": 0.0676,
+   "mf24": 0.0559
+  },
+  "2": {
+   "mf96": 0.1574,
+   "mf24": 0.1075
+  },
+  "3": {
+   "mf24": 0.2398
+  }
+ },
+ "note": "FIT4 seeds 5101-5110; p = share of LT-unflagged messages with a feasible backup that the feature flags. 1 = RL, 2 = DRL",
+ "note2": "key 3 = CQ5 in the zone8 scenario (FIT4-zone seeds 5101-5110)"
+}

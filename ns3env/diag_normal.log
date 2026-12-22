@@ -1,0 +1,6 @@
+150 jobs to run (0 already done)
+[runStaticInitializersOnce]: Failed to materialize symbols: { (main, { $.cling-module-145.__inits.0, __orc_init_func.cling-module-145, __cxx_global_var_initcling_module_145_, _ZN3ns3L16g_timeInitHelperE, _GLOBAL__sub_I_cling_module_145 }) }
+[runStaticInitializersOnce]: Failed to materialize symbols: { (main, { _ZN3ns3L16g_timeInitHelperE, _GLOBAL__sub_I_cling_module_145, __orc_init_func.cling-module-145, $.cling-module-145.__inits.0, __cxx_global_var_initcling_module_145_ }) }
+[runStaticInitializersOnce]: Failed to materialize symbols: { (main, { __orc_init_func.cling-module-145 }) }
+[runStaticInitializersOnce]: Failed to materialize symbols: { (main, { __orc_init_func.cling-module-145 }) }
+finished /home/claude/FANET_PY/ns3env/../runs/ns3_diag_normal/results.jsonl

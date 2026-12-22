@@ -1,0 +1,5 @@
+workload,primary_failures,share_without_any_path_in_view_graph,always_copy_on_time_in_that_group,always_copy_on_time_when_a_path_existed
+single,164,0.152,0.04,0.712
+mf24,2253,0.166,0.013,0.778
+mf96,10418,0.148,0.001,0.573
+all,12835,0.151,0.004,0.61

@@ -1,0 +1,17 @@
+workload,flag,messages_TEST4_plus_TEST5_primary_only_runs_40_seeds,primary_fail_rate,flag_rate,recall,precision
+mf24,LT risk (original),28800,0.199,0.035,0.141,0.805
+mf24,RL (reported relay state),28800,0.199,0.063,0.148,0.468
+mf24,D (own state),28800,0.199,0.064,0.131,0.409
+mf24,DRL (D or RL),28800,0.199,0.105,0.22,0.416
+mf24,LT or RL,28800,0.199,0.096,0.28,0.583
+mf24,LT or DRL,28800,0.199,0.138,0.352,0.508
+mf24,RLo (true relay state; diagnostic),28800,0.199,0.039,0.12,0.619
+mf24,O (true table chain; diagnostic),28800,0.199,0.072,0.175,0.48
+mf96,LT risk (original),115200,0.296,0.046,0.133,0.852
+mf96,RL (reported relay state),115200,0.296,0.048,0.113,0.693
+mf96,D (own state),115200,0.296,0.063,0.126,0.59
+mf96,DRL (D or RL),115200,0.296,0.094,0.189,0.598
+mf96,LT or RL,115200,0.296,0.093,0.243,0.77
+mf96,LT or DRL,115200,0.296,0.138,0.318,0.681
+mf96,RLo (true relay state; diagnostic),115200,0.296,0.038,0.108,0.843
+mf96,O (true table chain; diagnostic),115200,0.296,0.081,0.183,0.673

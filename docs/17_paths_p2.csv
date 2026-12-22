@@ -1,0 +1,16 @@
+wl,strategy,flagged,copied,hopsB,A_M,shared_gt0,copy_on_time,flagged_ontime,flagged_ontime_primary_only
+single,lifetime_rule,44,0.773,2.79,4.51,0.088,1.0,0.773,0.0
+single,always_copy,43,0.837,2.83,4.29,0.083,1.0,0.837,0.0
+single,no_shared_relays,43,0.907,2.56,2.73,0.0,0.974,0.884,0.0
+single,spatial_sep,44,0.909,3.32,2.3,0.0,1.0,0.909,0.0
+single,better_single,46,0.0,,,,,0.957,0.0
+mf24,lifetime_rule,1209,0.818,2.85,5.74,0.201,0.995,0.816,0.01
+mf24,always_copy,1061,0.816,2.93,5.57,0.127,0.995,0.814,0.01
+mf24,no_shared_relays,971,0.772,2.71,3.74,0.0,1.0,0.779,0.01
+mf24,spatial_sep,972,0.797,3.03,3.67,0.0,0.996,0.799,0.01
+mf24,better_single,1998,0.0,,,,,0.925,0.01
+mf96,lifetime_rule,2889,0.8,2.98,5.55,0.183,0.946,0.759,0.014
+mf96,always_copy,5233,0.769,2.95,4.91,0.123,0.867,0.668,0.014
+mf96,no_shared_relays,5042,0.717,2.51,3.84,0.0,0.949,0.685,0.014
+mf96,spatial_sep,2609,0.766,3.01,3.25,0.0,0.939,0.726,0.014
+mf96,better_single,3920,0.0,,,,,0.924,0.014

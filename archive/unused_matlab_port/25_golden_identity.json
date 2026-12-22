@@ -1,0 +1,102 @@
+{
+ "note": "strat23g.py (golden-export copy of the frozen strat23.py) vs stored frozen-run results (runs/ns3_23_cal_lt) for the same seed/scenario/strategy; development seeds 5171-5172, implementation check only",
+ "rows": [
+  {
+   "key": [
+    5171,
+    "mf24_base",
+    "lifetime_rule"
+   ],
+   "copies_export": 65,
+   "copies_frozen": 65,
+   "timely_export": 0.6472222222222223,
+   "timely_frozen": 0.6472222222222223,
+   "identical": true
+  },
+  {
+   "key": [
+    5171,
+    "mf24_base",
+    "lt23:E1@0.5"
+   ],
+   "copies_export": 178,
+   "copies_frozen": 178,
+   "timely_export": 0.7652777777777777,
+   "timely_frozen": 0.7652777777777777,
+   "identical": true
+  },
+  {
+   "key": [
+    5171,
+    "mf24_zone8",
+    "lifetime_rule"
+   ],
+   "copies_export": 31,
+   "copies_frozen": 31,
+   "timely_export": 0.525,
+   "timely_frozen": 0.525,
+   "identical": true
+  },
+  {
+   "key": [
+    5171,
+    "mf24_zone8",
+    "lt23:E1@0.5"
+   ],
+   "copies_export": 149,
+   "copies_frozen": 149,
+   "timely_export": 0.5805555555555556,
+   "timely_frozen": 0.5805555555555556,
+   "identical": true
+  },
+  {
+   "key": [
+    5172,
+    "mf24_base",
+    "lifetime_rule"
+   ],
+   "copies_export": 11,
+   "copies_frozen": 11,
+   "timely_export": 0.4041666666666667,
+   "timely_frozen": 0.4041666666666667,
+   "identical": true
+  },
+  {
+   "key": [
+    5172,
+    "mf24_base",
+    "lt23:E1@0.5"
+   ],
+   "copies_export": 114,
+   "copies_frozen": 114,
+   "timely_export": 0.4791666666666667,
+   "timely_frozen": 0.4791666666666667,
+   "identical": true
+  },
+  {
+   "key": [
+    5172,
+    "mf24_zone8",
+    "lifetime_rule"
+   ],
+   "copies_export": 62,
+   "copies_frozen": 62,
+   "timely_export": 0.16805555555555557,
+   "timely_frozen": 0.16805555555555557,
+   "identical": true
+  },
+  {
+   "key": [
+    5172,
+    "mf24_zone8",
+    "lt23:E1@0.5"
+   ],
+   "copies_export": 149,
+   "copies_frozen": 149,
+   "timely_export": 0.24305555555555555,
+   "timely_frozen": 0.24305555555555555,
+   "identical": true
+  }
+ ],
+ "all_identical": true
+}

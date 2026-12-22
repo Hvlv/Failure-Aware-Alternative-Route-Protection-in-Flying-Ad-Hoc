@@ -1,0 +1,28 @@
+{
+ "ns3env/exp23/strat26.py": "f01d67be2bd076bc0f2cd9fbd3d00e7814791a74fe76bda9bbea1a1760c3d232",
+ "ns3env/exp23/suite26.py": "45923c95ce4883fdb76fd11bd78b52c97484aa998e8f7a559cf91080a15f9bea",
+ "ns3env/exp23/pools26.py": "470491e572900223543cc1874c5da5a1188d2f5e338f71fc1adee5add161d81e",
+ "ns3env/exp23/analysis26.py": "cdb485fbc5f9bff4fb139a8d71c5a37e5ec17ccce4dce6f077def73c126ccec4",
+ "ns3env/exp23/test26.py": "92dcfcdad5866a535dc45daafeefab5fd9290e116160a63b7b847d860f0b5c08",
+ "docs/27_bse1_design_predeclared.md": "07b4290568a5ad4b14511b68b1f8bf422d75a089f34dc4cc16b348d479119b64",
+ "ns3env/exp23/strat23.py": "cbeb26e39cd77d44e4ae2622ca02f6e0b5235ecb08a67f80b39f43c916b255f6",
+ "docs/23_cal23.json": "52f241645b3cc3d580702f4f2e6c99ab20b67edaa8c73e3bbe68e82c9cd060de",
+ "ns3env/exp23/pred23.py": "c4cddaf1232667c686e239693aab7ea5c5bbe3e97bafed8c779baf6168d20ce1",
+ "ns3env/exp23/fanet_ns3.hpp": "c1f400c2765ffed6d9608bb879aee34f3394e5166bf46f6d35fd10062b546a59",
+ "pre_A1": {
+  "ns3env/exp23/strat26.py": "22b2e0fe43ecc10091924dd5afe72627306a1f7ea33081b9e58456acfda0265a",
+  "ns3env/exp23/suite26.py": "4f93ffbdc23b4bf022bc1bd30075842325b6dafdade374ee85873b4ad6b0e27e",
+  "ns3env/exp23/analysis26.py": "863de680aaad46eab769c901941be1a24f364403f25f789ee0a32d01fd49534d",
+  "docs/27_bse1_design_predeclared.md": "41fe64b3b77648d4ecbf72de8474cd08a97ec897bed5c8e850aae31f4fb47972"
+ },
+ "ns3env/exp23/analysis26_posthoc.py": "9746c0bd8fce00f2d3b53a103a10814507ebeca05852186e762c38ab308f01e1",
+ "ns3env/exp23/analysis27_feat.py": "4cf1b7019230bde2d5f1f001e6c31a4d5698e0357213f11d82cf96b14e9f5005",
+ "tools/post_review_checks.py": "960a50cf49ba7ca982bae635cbcbeddae9051f7a9f90bd8d201fd4950a7a09d8",
+ "docs/27_bse1_results.md": "797ffa7597519c51b02fef20e15c5549618a6128a48e477d4c6a95127f24111c",
+ "docs/27_bse1_cells.csv": "112eab7af0dd7556f338a34ec681f94f0abbe1ab5bc51de24e9957aebabeb607",
+ "docs/27_bse1_posthoc_message_level.md": "30cd6f4b8cca9cc5490792697ad47e7d477eb0d773870a4f52311227c61b0f92",
+ "docs/27_feature_ablation.md": "05890b9a981ac8eabc5bca2411d71d73558061fb84af172714a832e42b350da3",
+ "docs/27_post_review_checks.md": "b56ed9db587df80b904730d3e316e809f447d12cb5a87ba65a471ef12ba986bf",
+ "ns3env/exp23/repro26_check.py": "5aa7e769e404af8ae207b1e3cc8690b5fc6d0b2dc841b34f42849a49f4a21c29",
+ "docs/27_repro_reference.json": "6fefba4cb09a518b8badffa37605fc93b820e9f7010cbe077a253f7aa6ced46a"
+}

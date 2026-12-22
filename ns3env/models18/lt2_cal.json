@@ -1,0 +1,62 @@
+{
+ "features": {
+  "D": {
+   "keep": true,
+   "rule1_would_keep": false,
+   "rescues": 2596,
+   "precision": 0.412,
+   "flagged": 6302
+  },
+  "E": {
+   "keep": false,
+   "rule1_would_keep": false,
+   "w": 1.0,
+   "rescues": 4579,
+   "precision": 0.313,
+   "flagged": 14616
+  },
+  "Y": {
+   "keep": false,
+   "rule1_would_keep": false,
+   "tau": 0.5,
+   "rescues": 1833,
+   "precision": 0.326,
+   "flagged": 5618
+  },
+  "O": {
+   "keep": false,
+   "rule1_would_keep": false,
+   "rescues": 0,
+   "precision": null,
+   "flagged": 0
+  }
+ },
+ "rand": {
+  "1": {
+   "mf24": 0.0832,
+   "mf96": 0.1742,
+   "mf144": 0.2639,
+   "single": 0.4982
+  },
+  "2": {
+   "mf24": 0.1251,
+   "mf96": 0.2698,
+   "mf144": 0.2712,
+   "single": 0.5395
+  },
+  "1b": {
+   "mf24": 0.0939,
+   "mf96": 0.1175,
+   "mf144": 0.1317,
+   "single": 0.4693
+  },
+  "2b": {
+   "mf24": 0.108,
+   "mf96": 0.1326,
+   "mf144": 0.1562,
+   "single": 0.55
+  }
+ },
+ "fit_pool": "DIAG2_FIT 5031-5040",
+ "rule": "docs/18 section 5"
+}

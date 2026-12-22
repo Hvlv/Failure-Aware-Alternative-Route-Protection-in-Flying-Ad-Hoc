@@ -1,0 +1,5 @@
+workload,backups_with_theta0,share_rejected_by_whole_route_L>=T,share_if_delivery_time_3x,share_if_10x,share_if_30x,share_with_A_M_below_1s
+single,422,0.0,0.00474,0.01422,0.01896,0.2678
+mf24,4665,0.00021,0.00043,0.00386,0.01651,0.3153
+mf96,16824,0.00042,0.00588,0.02532,0.09599,0.3345
+mf144,26318,0.00061,0.01075,0.05472,0.18755,0.3292

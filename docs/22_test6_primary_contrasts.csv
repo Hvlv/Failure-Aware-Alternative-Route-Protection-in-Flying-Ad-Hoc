@@ -1,0 +1,4 @@
+scenario,variant,reference,seeds,diff_on_time,ci_lo,ci_hi,p_perm,diff_copies_per_msg,diff_primary_path_on_time,holm_p,reading
+zone8,lt22:th1:CQ5,lt22:th1:none,20,0.0314,0.0053,0.0603,0.0378,0.0873,-0.0024,0.1134,not demonstrated
+zone8,lt22:th1:CQ5x,lt22:th1:none,20,0.0222,-0.0048,0.0522,0.1614,0.0492,0.0049,0.3228,not demonstrated
+zone8,lt22:th1:CQ5,lt22:th1:R3,20,-0.0138,-0.0415,0.0132,0.3335,-0.008,-0.0278,0.3335,not demonstrated

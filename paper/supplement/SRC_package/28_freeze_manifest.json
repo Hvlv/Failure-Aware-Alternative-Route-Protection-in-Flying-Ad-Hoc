@@ -1,0 +1,11 @@
+{
+ "written": "2026-12-20 21:41:08 +0300",
+ "note": "hashed BEFORE the first SRC-pool run; analysis28.py is written while the run is in progress, before any SRC result is looked at; its rules are those of the design document",
+ "files": {
+  "docs/28_srctrl_design_predeclared.md": "11260c2e1ba11952a68c9eccff45f4350246fc07868045b0110fb0abba0b5e4f",
+  "ns3env/exp23/strat28.py": "3ffc098e40281fbc3fc506d112aa650164f9b639d7ccd68b9236915cec156229",
+  "ns3env/exp23/suite28.py": "75524b82587aa7022a407d0a889eee88db9a4f2a389635a46ca482b9bf58e27b",
+  "ns3env/exp23/pools28.py": "e13f85cb2d14844102599cd403fb216f25ad9178c70f87b4a3967d36cf879bcc",
+  "ns3env/exp23/test28.py": "1fb0ebb97b95e970e49bdf1498557a63f0e9f70e0485f452d23c4f0641e03311"
+ }
+}

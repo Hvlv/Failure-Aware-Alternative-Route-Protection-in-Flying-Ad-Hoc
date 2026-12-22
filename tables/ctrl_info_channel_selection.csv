@@ -1,0 +1,17 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+hello_ch|r0,1,0,0,1,0,0,1,1,0,1,1
+hello_ch|r64|after_discovery,1,0,0,1,0,1,0,0,1,0,0
+hello_ch|r64|at_gen,10,4,3,5,3,10,9,8,10,9,9
+hello_ch|r64|prebuilt,11,5,4,5,3,11,11,11,11,11,11
+hello|r0,1,0,0,1,0,0,1,1,0,1,1
+hello|r64|after_discovery,1,0,0,1,0,0,1,1,0,1,1
+hello|r64|at_gen,11,5,3,6,3,10,9,8,10,9,8
+hello|r64|prebuilt,11,5,3,6,3,11,11,11,11,11,11
+oracle|r0,2,0,0,2,0,1,2,2,1,2,2
+oracle|r64|after_discovery,2,0,0,2,0,1,2,2,1,2,2
+oracle|r64|at_gen,12,4,2,6,2,12,11,9,12,11,10
+oracle|r64|prebuilt,12,4,2,6,2,12,12,12,12,12,12
+rreq_ch|r0,1,1,1,1,1,1,1,1,1,1,1
+rreq_ch|r64|after_discovery,1,1,1,1,1,1,1,1,1,1,1
+rreq_ch|r64|at_gen,1,1,1,1,1,1,1,1,1,1,1
+rreq_ch|r64|prebuilt,1,1,1,1,1,1,1,1,1,1,1

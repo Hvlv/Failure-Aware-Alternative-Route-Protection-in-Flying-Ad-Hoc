@@ -1,0 +1,5 @@
+wl,lost_mobility,lost_noroute,lost_routing,lost_congestion,lost_interference,late_wait,late_net
+single,0.500(86),0.105(19),0.000(40),nan(0),nan(0),0.000(19),nan(0)
+mf24,0.831(1226),0.451(412),0.012(486),0.000(15),0.000(7),0.000(107),nan(0)
+mf96,0.836(2882),0.312(2719),0.023(3947),0.192(203),0.023(172),0.000(494),0.000(1)
+mf144,nan(0),nan(0),nan(0),nan(0),nan(0),nan(0),nan(0)

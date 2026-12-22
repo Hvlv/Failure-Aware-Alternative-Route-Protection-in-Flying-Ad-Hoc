@@ -1,0 +1,5 @@
+workload,variant,reference,seeds,diff_on_time,ci_lo,ci_hi,p_perm,diff_copies_per_msg,diff_primary_path_on_time,holm_p,reading
+mf24,lt22:th1:RL,lt22:th1:none,20,0.0204,-0.0059,0.0544,0.3005,0.0226,0.0137,0.6501,not demonstrated
+mf24,lt22:th1:RL,lt22:th1:R1,20,0.0256,0.0031,0.0506,0.0547,-0.0044,0.0233,0.2188,not demonstrated
+mf96,lt22:th1:RL,lt22:th1:none,20,0.0258,-0.0134,0.0652,0.2167,0.0171,0.0136,0.6501,not demonstrated
+mf96,lt22:th1:RL,lt22:th1:R1,20,0.009,-0.0393,0.0559,0.7252,-0.0142,0.0064,0.7252,not demonstrated

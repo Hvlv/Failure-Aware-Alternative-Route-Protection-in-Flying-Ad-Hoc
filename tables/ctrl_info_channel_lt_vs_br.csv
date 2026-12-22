@@ -1,0 +1,17 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+hello_ch|r0,580,1,1,1,0,0,1,1,,573,574,573,0,0,0,1,1,580
+hello_ch|r64|after_discovery,575,1,1,1,0,0,1,1,,528,528,527,1,0,0,0,0,575
+hello_ch|r64|at_gen,574,11,13,11,0,2,11,12,,530,532,526,5,0,6,0,4,572
+hello_ch|r64|prebuilt,575,11,12,11,0,1,11,12,,525,514,507,10,0,1,0,17,569
+hello|r0,571,1,1,1,0,0,1,1,,564,565,564,0,0,0,1,1,571
+hello|r64|after_discovery,571,1,1,1,0,0,1,1,,522,523,522,0,0,0,1,1,571
+hello|r64|at_gen,571,11,12,11,0,1,11,13,,526,528,522,4,0,6,1,2,571
+hello|r64|prebuilt,571,11,12,11,0,1,11,13,,533,533,524,9,0,2,0,2,571
+oracle|r0,580,2,2,2,0,0,2,2,,579,580,578,1,0,0,1,1,580
+oracle|r64|after_discovery,580,2,2,2,0,0,2,2,,538,539,537,1,0,0,1,1,580
+oracle|r64|at_gen,580,13,13,13,0,0,13,13,,543,543,537,6,0,7,0,0,580
+oracle|r64|prebuilt,580,13,13,13,0,0,13,13,,545,545,534,11,0,2,0,0,580
+rreq_ch|r0,575,1,1,1,0,0,1,1,,575,575,574,1,0,0,0,0,575
+rreq_ch|r64|after_discovery,575,1,1,1,0,0,1,1,,536,536,535,1,0,0,0,0,575
+rreq_ch|r64|at_gen,363,1,1,1,0,0,1,1,,359,359,358,1,0,0,0,0,363
+rreq_ch|r64|prebuilt,248,1,1,1,0,0,1,1,,241,241,240,1,0,0,0,0,248

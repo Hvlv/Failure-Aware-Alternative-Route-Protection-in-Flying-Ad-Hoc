@@ -1,0 +1,7 @@
+wl,group,n,copy_on_time,msg_on_time
+single,0 shared,31,1.0,1.0
+single,>=1 shared,3,1.0,1.0
+mf24,0 shared,790,0.997,0.997
+mf24,>=1 shared,199,0.985,0.985
+mf96,0 shared,1890,0.953,0.953
+mf96,>=1 shared,422,0.915,0.915

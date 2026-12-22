@@ -1,0 +1,45 @@
+wl,variant,per_msg,rescue_rate
+mf24,TRIG,0.0266,0.37
+mf24,BOTH,0.0558,0.411
+mf24,R1,0.0357,0.189
+mf24,R2,0.073,0.192
+mf24,R1b,0.0411,0.177
+mf24,R2b,0.0622,0.195
+mf24,E,0.0971,0.196
+mf24,Y,0.0343,0.239
+mf24,LT (copies with A_M<1 s),0.0,nan
+mf24,TH05 (copies with A_M<1 s),0.0027,0.914
+mf24,TH0 (copies with A_M<1 s),0.0054,0.856
+mf96,TRIG,0.0304,0.514
+mf96,BOTH,0.0733,0.532
+mf96,R1,0.0735,0.25
+mf96,R2,0.1617,0.29
+mf96,R1b,0.0486,0.248
+mf96,R2b,0.08,0.289
+mf96,E,0.1573,0.332
+mf96,Y,0.0521,0.321
+mf96,LT (copies with A_M<1 s),0.0,nan
+mf96,TH05 (copies with A_M<1 s),0.0033,0.799
+mf96,TH0 (copies with A_M<1 s),0.006,0.668
+mf144,TRIG,0.0429,0.534
+mf144,BOTH,0.0909,0.516
+mf144,R1,0.1095,0.324
+mf144,R2,0.1601,0.389
+mf144,R1b,0.0559,0.325
+mf144,R2b,0.0914,0.369
+mf144,E,0.1952,0.349
+mf144,Y,0.0671,0.397
+mf144,LT (copies with A_M<1 s),0.0,nan
+mf144,TH05 (copies with A_M<1 s),0.0039,0.616
+mf144,TH0 (copies with A_M<1 s),0.0085,0.53
+single,TRIG,0.1923,0.28
+single,BOTH,0.3322,0.318
+single,R1,0.2011,0.189
+single,R2,0.3257,0.222
+single,R1b,0.1852,0.2
+single,R2b,0.3284,0.217
+single,E,0.0284,0.189
+single,Y,0.0,nan
+single,LT (copies with A_M<1 s),0.0,nan
+single,TH05 (copies with A_M<1 s),0.0038,1.0
+single,TH0 (copies with A_M<1 s),0.0077,0.955

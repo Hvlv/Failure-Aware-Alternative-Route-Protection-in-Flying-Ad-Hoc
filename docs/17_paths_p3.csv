@@ -1,0 +1,7 @@
+wl,strategy,failed_copies,lost_noroute,lost_mobility,lost_interference,lost_congestion,lost_routing,late_wait,late_net,lost_other
+mf24,lifetime_rule,5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+mf24,always_copy,25,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+mf96,lifetime_rule,125,0.0,0.0,0.688,0.312,0.0,0.0,0.0,0.0
+mf96,always_copy,1637,0.0,0.0,0.629,0.371,0.0,0.0,0.0,0.001
+mf96,no_shared_relays,184,0.0,0.163,0.62,0.217,0.0,0.0,0.0,0.0
+mf96,spatial_sep,122,0.0,0.238,0.525,0.238,0.0,0.0,0.0,0.0

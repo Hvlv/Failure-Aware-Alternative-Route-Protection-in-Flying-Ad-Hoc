@@ -1,0 +1,10 @@
+wl,vs,common,LT_only,other_only,LT_ontime,other_ontime,same_path
+single,no_shared_relays,30,1,0,1.0,0.967,0.7
+single,spatial_sep,28,0,0,1.0,1.0,0.607
+single,always_copy,31,0,0,1.0,1.0,0.968
+mf24,no_shared_relays,546,0,0,1.0,1.0,0.81
+mf24,spatial_sep,614,1,0,1.0,0.998,0.705
+mf24,always_copy,768,2,0,0.997,0.995,0.861
+mf96,no_shared_relays,1305,62,50,0.954,0.945,0.7
+mf96,spatial_sep,1034,40,44,0.955,0.958,0.79
+mf96,always_copy,1778,223,64,0.951,0.861,0.712

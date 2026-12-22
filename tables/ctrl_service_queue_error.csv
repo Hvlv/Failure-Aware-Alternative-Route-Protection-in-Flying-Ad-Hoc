@@ -1,0 +1,5 @@
+tag,hops,trueMean,hatMean,bias,mae,underShare,overShare,exactShare,corr
+oracle|r64|after_discovery|scale4,1050,0.0,0.0,0.0,0.0,0.0,0.0,1.0,
+oracle|r64|at_gen|scale2,1050,35.352380952380955,35.352380952380955,0.0,0.0,0.0,0.0,1.0,1.0
+oracle|r64|at_gen|scale4,1050,35.352380952380955,35.352380952380955,0.0,0.0,0.0,0.0,1.0,1.0
+oracle|r64|at_gen|scale8,1050,35.352380952380955,35.352380952380955,0.0,0.0,0.0,0.0,1.0,1.0

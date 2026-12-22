@@ -1,0 +1,5 @@
+workload,flagged,copy_sent,no_copy,on_time_when_copied,on_time_when_not_copied,rescued_share_of_copies,primary_would_have_been_ok_share,copy_failed_share,median_copy_minus_primary_delay_s_when_both_ok
+single,44,34,10,1.0,0.0,1.0,0.0,0.0,
+mf24,1209,989,220,0.995,0.014,0.992,0.003,0.005,0.006
+mf96,2889,2312,577,0.946,0.009,0.936,0.01,0.054,0.013
+all,4142,3335,807,0.961,0.01,0.953,0.008,0.039,0.0108

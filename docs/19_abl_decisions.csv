@@ -1,0 +1,7 @@
+wl,arm,share_msgs_different_decision_vs_PH,runs_identical,runs_total
+mf24,WR-T,0.0,90,90
+mf24,WR-D,0.01503,9,90
+mf96,WR-T,0.0,90,90
+mf96,WR-D,0.03188,3,90
+mf144,WR-T,0.0,90,90
+mf144,WR-D,0.04396,3,90

@@ -1,0 +1,4 @@
+wl,n,fail_rate,flagged,recall,precision,fail_share_with_candidate
+single,610,0.269,0.074,0.274,1.0,0.0
+mf24,7200,0.313,0.17,0.538,0.99,0.0
+mf96,28800,0.362,0.119,0.325,0.986,0.0

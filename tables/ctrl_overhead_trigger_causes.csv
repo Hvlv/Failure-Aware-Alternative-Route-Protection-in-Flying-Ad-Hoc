@@ -1,0 +1,9 @@
+tag,cause,n,flagged,missed
+hello|r0|helloload,range_drop,7,1,6
+hello|r0|helloload,collision_drop,0,0,0
+hello|r0|helloload,late,0,0,0
+hello|r0|helloload,other,0,0,0
+hello|r64|helloload,range_drop,29,7,22
+hello|r64|helloload,collision_drop,16,0,16
+hello|r64|helloload,late,0,0,0
+hello|r64|helloload,other,0,0,0

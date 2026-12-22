@@ -1,0 +1,5 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+hello_ch|r0|high,1,0,0,1,0,1,1,1,1,1,1
+hello_ch|r64|high,13,7,5,7,5,13,12,10,13,12,11
+rreq_ch|r0|high,1,1,1,1,1,1,1,1,1,1,1
+rreq_ch|r64|high,2,2,2,2,2,2,2,2,2,2,2

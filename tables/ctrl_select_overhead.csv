@@ -1,0 +1,5 @@
+tag,helloTx,helloBytes,helloAirtime,rreqTx,rrepTx,rreqBytes,rrepBytes,discStarted,discOK,discFail,rrepLost,discLatMean,discLatP95,ctrlAirShare,bcLossShare,viewAgeMean
+hello_ch|r0|forced,4573.6,2524627.2,10.098508800000328,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,0.005610282666666849,0.02535283496306099,1.290633236709031
+hello_ch|r64|at_gen|forced,4865.7,2685866.4,10.743465600000194,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,0.0059685920000001075,0.08376064796956509,1.2894313291000459
+oracle|r0|forced,0.0,,,0.0,,,,,,,,,,,,
+oracle|r64|at_gen|forced,0.0,,,0.0,,,,,,,,,,,,

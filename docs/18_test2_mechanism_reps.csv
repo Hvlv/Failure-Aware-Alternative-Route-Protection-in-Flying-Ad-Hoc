@@ -1,0 +1,19 @@
+wl,variant,per_msg,rescue_rate
+mf24,TRIG,0.0293,0.419
+mf24,BOTH,0.0587,0.425
+mf24,R1b,0.0407,0.161
+mf24,R2b,0.0637,0.188
+mf24,LT (copies with A_M<1 s),0.0,nan
+mf24,TH0 (copies with A_M<1 s),0.0053,0.858
+mf96,TRIG,0.0274,0.522
+mf96,BOTH,0.0679,0.556
+mf96,R1b,0.0498,0.247
+mf96,R2b,0.0787,0.298
+mf96,LT (copies with A_M<1 s),0.0,nan
+mf96,TH0 (copies with A_M<1 s),0.0063,0.698
+mf144,TRIG,0.0418,0.55
+mf144,BOTH,0.1031,0.511
+mf144,R1b,0.055,0.331
+mf144,R2b,0.0911,0.368
+mf144,LT (copies with A_M<1 s),0.0,nan
+mf144,TH0 (copies with A_M<1 s),0.0093,0.539

@@ -1,0 +1,4 @@
+workload,air_report_s,air_primary_s,air_aodv_s,report_over_primary,report_ms_per_msg
+mf24,3.316,3.491,0.996,0.95,4.605
+mf96,3.178,15.352,1.565,0.207,1.104
+mf144,3.049,23.39,2.175,0.13,0.706

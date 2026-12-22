@@ -1,0 +1,80 @@
+[
+ {
+  "test": "V2_saturation_single_link",
+  "seed": 1,
+  "rx": 6736,
+  "goodput_Mbps": 1.3795328
+ },
+ {
+  "test": "V2_saturation_single_link",
+  "seed": 2,
+  "rx": 6737,
+  "goodput_Mbps": 1.3797376000000001
+ },
+ {
+  "test": "V2_saturation_single_link",
+  "seed": 3,
+  "rx": 6740,
+  "goodput_Mbps": 1.380352
+ },
+ {
+  "test": "V3_hidden_terminal",
+  "rts": false,
+  "seed": 1,
+  "sent_each": 5000,
+  "rx_AB": 1985,
+  "rx_CB": 1973,
+  "agg_goodput_Mbps": 0.8105984,
+  "delivery_ratio": 0.3958
+ },
+ {
+  "test": "V3_hidden_terminal",
+  "rts": false,
+  "seed": 2,
+  "sent_each": 5000,
+  "rx_AB": 2019,
+  "rx_CB": 1927,
+  "agg_goodput_Mbps": 0.8081408,
+  "delivery_ratio": 0.3946
+ },
+ {
+  "test": "V3_hidden_terminal",
+  "rts": false,
+  "seed": 3,
+  "sent_each": 5000,
+  "rx_AB": 1850,
+  "rx_CB": 2011,
+  "agg_goodput_Mbps": 0.7907328,
+  "delivery_ratio": 0.3861
+ },
+ {
+  "test": "V3_hidden_terminal",
+  "rts": true,
+  "seed": 1,
+  "sent_each": 5000,
+  "rx_AB": 2146,
+  "rx_CB": 3087,
+  "agg_goodput_Mbps": 1.0717184,
+  "delivery_ratio": 0.5233
+ },
+ {
+  "test": "V3_hidden_terminal",
+  "rts": true,
+  "seed": 2,
+  "sent_each": 5000,
+  "rx_AB": 2264,
+  "rx_CB": 2947,
+  "agg_goodput_Mbps": 1.0672128,
+  "delivery_ratio": 0.5211
+ },
+ {
+  "test": "V3_hidden_terminal",
+  "rts": true,
+  "seed": 3,
+  "sent_each": 5000,
+  "rx_AB": 2752,
+  "rx_CB": 2510,
+  "agg_goodput_Mbps": 1.0776576,
+  "delivery_ratio": 0.5262
+ }
+]

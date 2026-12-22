@@ -1,0 +1,860 @@
+% Updated FANET manuscript. Existing MDPI Overleaf project: retain Definitions/.
+% Without the MDPI class the same source compiles as a conventional article.
+% V4.4 (2026-12-20): review edits (RQ2 wording, PAP/JPE, E1 coefficient reading, late-versus-lost, weighting wording), three new figures, MDPI front/back matter aligned with the networks manuscript.
+% V4.3 (2026-12-20): central question unified; SRC control; investigations section; related work extended.
+% V4.2: author names set by the authors (Hala Hattan Filimban; Walla Al-Eidarous). The university profile of the second author reads "Walla Mustafa Hussain AlEidarous"; keep or change the publication form. Corresponding author, e-mail addresses and statements are NOT set.
+\newif\ifmdpiformat
+\IfFileExists{Definitions/mdpi.cls}{\mdpiformattrue}{\mdpiformatfalse}
+\ifmdpiformat
+  \documentclass[journal,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage[margin=25mm]{geometry}
+  \usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,xcolor,url}
+  \usepackage[numbers,sort&compress]{natbib}
+  \usepackage[hidelinks]{hyperref}
+  \usepackage{float}
+\fi
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcommand{\LT}{\textsc{LT}}
+\newcommand{\Eone}{\textsc{LT+E1}}
+\newcommand{\TDR}{\mathrm{TDR}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{Pics/}{./}}
+\makeatletter
+\AtBeginDocument{\@ifundefined{UrlBreaks}{}{\g@addto@macro\UrlBreaks{\do\-\do\/}}}
+\makeatother
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\raggedbottom
+\newcommand{\papertitle}{Failure-Aware Alternative-Route Protection in Flying Ad Hoc Networks: A Comparative Evaluation of Packet Duplication and Route Replacement}
+\newcommand{\paperabstract}{Deadline-constrained flying ad hoc networks (FANETs) suffer from mobility, routing and contention failures. We ask how messages at risk of missing their deadline can be identified at the source, and how an alternative route should be used to protect them: by selective duplication or by route replacement. Trace-based diagnosis showed that a lifetime-based trigger (LT) flags only a minority of failures and led to E1, a logistic miss-probability score from eight observable features. In a frozen validation (VAL10: 43 seeds, seven scenarios, 2408 runs; ``pooled'' values are equal-weight means over the seven scenarios, paired by seed), E1-guided duplication (LT+E1) improved timely delivery by 2.58 percentage points (95\% CI: 1.70--3.45) over copy-count-matched random selection and by 3.36 points over LT. With identical trigger and candidate rules, replacement (BS+E1) delivered 1.17 points more than duplication on 43 fresh seeds (0.43--1.86) with 1.28 s/run less accounted airtime. A review-motivated control on 20 further seeds (840 runs) that source-routes every primary packet confirmed the replacement advantage under matched forwarding (0.99 points; 0.60--1.43), concentrated at the two highest loads. It also showed that forwarding mechanism mattered more than protection: source routing alone raised timely delivery by 19.5 points over stock AODV, whereas protecting messages on top of source-routed primaries added 1.6 (duplication) and 2.6 points (replacement). Earlier gains over stock AODV therefore combine protection with bypassing AODV route discovery. The results are limited to the simulated setting; E1 calibration was imperfect, and the value of risk-based selection under matched forwarding was not tested.}
+\ifmdpiformat
+  \Title{\papertitle}
+  % MDPI internal commands, as in the template of the networks manuscript (do not modify)
+  \firstpage{1}
+  \makeatletter\setcounter{page}{\@firstpage}\makeatother
+  \pubvolume{1}\issuenum{1}\articlenumber{0}\pubyear{2026}\copyrightyear{2026}
+  \datereceived{ }\daterevised{ }\dateaccepted{ }\datepublished{ }
+  \providecommand{\hreflink}[1]{}% older MDPI class versions do not define it
+  \hreflink{https://doi.org/}
+  \Author{Hala Hattan Filimban $^{1,*}$ and Walla Al-Eidarous $^{1,*}$}
+  \AuthorNames{Hala Hattan Filimban, Walla Al-Eidarous}
+  \address{$^{1}$ \quad Department of Computer and Network Engineering, College of Computing, Umm Al-Qura University, Makkah, Saudi Arabia}
+  \corres{Correspondence: hala.hfilimban@gmail.com (H.H.F.); wmeidarous@uqu.edu.sa (W.A.-E.)}
+  \abstract{\paperabstract}
+  \keyword{FANET; alternative-route protection; packet duplication; route replacement; AODV; failure prediction}
+\else
+  \title{\papertitle}
+  \author{Hala Hattan Filimban \and Walla Al-Eidarous}
+  \date{Department of Computer and Network Engineering, College of Computing,\\ Umm Al-Qura University, Makkah, Saudi Arabia}
+\fi
+\begin{document}
+\ifmdpiformat\else
+\maketitle
+\begin{abstract}\paperabstract\end{abstract}
+\noindent\textbf{Keywords:}\par\noindent FANET; alternative-route protection; packet duplication; route replacement; AODV; failure prediction
+\fi
+
+\section{Introduction}
+Flying ad hoc networks connect unmanned aerial vehicles (UAVs) through wireless links without requiring continuous fixed communication infrastructure. In a field-response application, a UAV may have to relay an urgent status message to a designated collection node through other UAVs. The relevant outcome is not simply whether the message eventually arrives, but whether it arrives within its useful time window. Rapid movement may invalidate a link, while contention and routing-state changes may disrupt delivery even when a physically connected path remains. These mechanisms are particularly important in reactive routing, where a valid route is not necessarily available when the application generates a message \cite{elbasioni2024,rfc3561}.
+
+Multiple paths and replication provide an opportunity to protect a message against failure of its primary path. However, an additional copy occupies radio and forwarding resources and can interfere with other messages. Existing mobility-aware and multipath routing schemes address different aspects of this problem, including link stability, spatial route separation and path selection \cite{ma2019vase,pu2018jarmrout,arafat2022qtar}. Adaptive duplication and prediction-triggered dual-path communication have also been investigated \cite{wu2021ccat,dong2026predictiveq,segura2022}. Consequently, neither routing diversity nor selective duplication alone establishes novelty.
+
+\textbf{Central research question.} \emph{How can messages at risk of delivery failure be identified at the source, and how should an alternative route be used to protect them: by selective duplication (primary plus one copy) or by route replacement (the alternative instead of the primary)?} We study this question for deadline-constrained messages in a simulated FANET with stock AODV as the primary routing protocol. It has two parts. \textbf{RQ1 (identification).} Does a locally observable failure-risk score identify messages that need protection better than a lifetime-based trigger and better than random selection with the same number of actions? \textbf{RQ2 (use of the alternative route).} Given an identical trigger, candidate generation and feasibility rules, how do duplication and replacement compare in timely delivery and radio cost, and how much of the difference depends on the forwarding mechanism of the \emph{primary} packet (stock AODV or an explicit source route, which the alternative packet already uses)?
+
+\textbf{How the study developed.} The questions were not all posed at the start, and we report the order in which they arose. The study began with a specific design: when the primary route was predicted to break, send one extra copy on an alternative route that is feasible within the deadline (deadline feasibility) and has a longer predicted lifetime than the primary (mobility diversity). This lifetime-based rule (LT) is the baseline throughout. Rather than assuming that LT identifies all important failures, we measured which failures it detects (Section~\ref{sec:investigation}, I1). Traces showed that routing-state losses and waiting before MAC transmission are not represented by geometric link lifetime. Several single-signal triggers (relay routing state, own routing state, queue length) were then tried and were not demonstrated to help (I2); alternative delay estimators did not help either (I5). These negative results led to the failure-probability score E1, which combines eight observable features (I6) and answers RQ1. After the confirmatory validation of E1-guided duplication (VAL10), a review question was raised that was not part of the original plan: is duplication needed at all, or does the same trigger work equally well when the alternative replaces the primary? This is RQ2. It was tested on fresh seeds (BSE) and, because replacement and copies are forwarded by explicit source routes while the primary uses AODV, followed by a control that equalizes the forwarding mechanism (SRC, Section~\ref{sec:src}); the latter was added in version~4.3 of this manuscript in response to the review. It confirmed the replacement advantage under matched forwarding, but it also showed that source-routing every primary raises timely delivery by far more than any protection does, which limits how the gains over stock AODV should be read.
+
+The contributions are (i) a trace-based diagnosis of why a lifetime-only trigger leaves most primary failures unprotected, including the investigations that did not work; (ii) a source-side failure-risk score (E1) built from observable state, validated on independent seeds against lifetime-only and copy-count-matched random triggers; (iii) a controlled comparison of duplication and replacement under identical decision rules, with a forwarding-mechanism control; and (iv) an explicit classification of every result as confirmatory, exploratory or post-hoc. We do not claim first-ever selective protection or independent novelty of the individual components, and no published multipath routing protocol is implemented or compared here. The contribution is the combination of these components and the controlled empirical comparison that exposes its benefits and limits, not the invention of logistic prediction, selective duplication or route replacement.
+
+\section{Related Work}
+\subsection{Mobility and route lifetime}
+Su et al. \cite{su2001} used mobility prediction to anticipate topology changes and reconstruct routes before expected disruption. Taleb et al. \cite{taleb2007} examined stable routing using predicted link breakage in vehicular networks. These approaches motivate the conventional route lifetime defined by the shortest-lived constituent link. The VaSe-MRP protocol \cite{ma2019vase} considers velocity and path stability in FANETs; QTAR \cite{arafat2022qtar} uses topology-aware Q-learning. EDP \cite{wang2026edp} and LSTDA \cite{ali2023lstda} address mobility-aware connectivity and link stability/delay respectively. Geographic routing studies also use adaptive Kalman prediction, location/velocity estimation, modified GPSR forwarding, and mobility-prediction-based decisions \cite{wang2024kogpsr,zhang2023prediction,hosseinzadeh2024gpsr,wang2025mpqgrd}. Link-stability-aware energy-efficient routing is another related design direction \cite{hussain2024ieedlsa}. These works motivate using mobility information, but stability does not by itself imply that a particular packet will be delivered in time.
+
+\subsection{Multipath routing protocols}
+On-demand multipath routing for ad hoc networks is usually traced to AOMDV and SMR. AOMDV \cite{marina2006aomdv,marina2001aomdv} extends AODV so that one route discovery yields several loop-free, link-disjoint paths; its abstract reports ns-2 simulations with up to 40\% lower packet loss, 20--30\% lower routing overhead and, in many cases, more than twofold lower end-to-end delay than AODV. SMR \cite{lee2001smr} establishes several maximally disjoint routes in a source-routing setting and distributes packets over them with a per-packet allocation scheme. In both protocols the set of paths is a property of the flow's routing state, created during route discovery. In our setting the primary route is whatever stock AODV provides, and an alternative route is generated for each message from the reported-state graph at generation time, evaluated against its deadline and lifetime, and used only for messages assessed as at risk. The protocols are therefore complementary rather than competing in design: a multipath protocol could supply the primary route that our rule protects. We obtained the abstracts and survey descriptions of AOMDV and SMR but not their full texts (not read in full); we make no statement about how either protocol schedules traffic over its paths or handles route errors, and we did not implement them.
+
+Other multipath work is closer to our concern with redundancy and shared channels. MP-OLSR \cite{yi2008mpolsr} computes several paths at the source and splits traffic over them with multiple-description coding rather than duplicating packets; its authors attribute the limited gains of multipath routing in ad hoc networks to MAC-layer interdependence between routes (as stated in the arXiv version we read). Tsirigos and Haas \cite{tsirigos2004} analyse diversity coding over disjoint paths; their model assumes independent path failures, an assumption they present as an approximation, and finds that adding paths helps only above a threshold on path quality, so that a single path can be preferable otherwise; end-to-end delay is not analysed. Wang et al. \cite{wang2003multipath} discuss multipath routing in ad hoc networks in a book chapter that we could read only in part (not read in full). JarmRout \cite{pu2018jarmrout} considers route separation for resilience to regional interference, and Mustafa et al. \cite{mustafa2012jamming} address multipath resilience to correlated interference. These works motivate two features of our study: the cost that extra transmissions impose on a shared channel, which we measure as airtime, and the dependence between primary and backup failures, which we examine directly (I7).
+
+\subsection{Selective replication and adaptive duplication}
+CCAT \cite{wu2021ccat} adapts the number of copies to network connectivity. Predictive-Q dual-path routing \cite{dong2026predictiveq} incorporates interference and mobility prediction in UAV swarms. In cellular industrial communication, Segura et al. \cite{segura2022} investigate dynamic packet duplication, illustrating the reliability--redundancy trade-off in a different network architecture. Deadline-oriented routing in delay-tolerant networks addresses contact duration and deadline-constrained forwarding \cite{le2018tca,le2025dcr}. These are relevant precedents, not protocols reproduced end to end in our simulator. Our contribution is the controlled evaluation of a common per-message risk rule under duplication and replacement, not the invention of conditional multipath protection. The CCAT comparison is limited to its abstract and available introductory material; the other close-work descriptions are based on available article summaries and are not exhaustive feature audits.
+
+Learning-based FANET routing also uses predicted state. Zhang et al. \cite{zhang2022pap} (PAP) use an LSTM to predict the packet arrival of each UAV for routing, and their later joint-prediction protocol JPE \cite{zhang2024jpe} predicts the mobility, available buffer size and link expiration time of neighboring UAVs, so as to avoid high-mobility, high-traffic or weak-link nodes, and combines these in an entropy-weight multi-metric decision. Both choose a next hop; neither decides, for an individual message, whether it needs protection or whether an alternative route should accompany or replace the primary. These two descriptions rest on the abstracts only (not read in full).
+
+\subsection{Delay and routing-state information}
+AODV discovers a route on demand and maintains routing entries whose validity can change during forwarding \cite{rfc3561}. El-Basioni \cite{elbasioni2024} demonstrates the relevance of tuning reactive routing for FANET data collection. Li et al. \cite{li2013} study end-to-end delay metrics in multiradio multichannel networks; their work motivated our investigation of queue- and service-time-aware delay estimation. Islam et al. \cite{islam2010} used queue length, medium-access delay and transmission time to rank paths in a static IEEE 802.11s mesh. Their evaluation measured network performance. The accuracy of packet-level delay estimates under UAV mobility remains a separate empirical question.
+
+\subsection{Implemented baselines and published protocols discussed only}\label{sec:related-status}
+Table~\ref{tab:related} separates what is implemented in our experiments from what is only discussed. The implemented baselines are the strategies of Table~\ref{tab:strategies}: stock AODV forwarding without protection (PO), the lifetime rule (LT), always-copy (AC), two selection-rule comparators that borrow ideas from the literature (node-disjoint earliest arrival, NSR; maximum spatial separation, SS), better-single replacement (BS), and the random-selection controls. None of them is an implementation of a published multipath protocol. In particular, we did not implement AOMDV, SMR, MP-OLSR, JarmRout, CCAT, Predictive-Q or the scheme of Segura et al., and we report no result that compares our method with any of them; the table does not imply that our method outperforms or reproduces them.
+
+\begin{table}[!htbp]
+\caption{Published work and its status in this study. ``Implemented'' means that a strategy of Table~\ref{tab:strategies} runs in our simulator; it does not mean that the published protocol was reproduced. The table records relevant ideas; it does not imply a complete feature-by-feature novelty search.}
+\label{tab:related}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.20\linewidth}YYp{0.22\linewidth}@{}}
+\toprule
+Work & Relevant idea & Relationship to this study & Status here\\
+\midrule
+Su et al.; Taleb et al. \cite{su2001,taleb2007} & Mobility prediction and route lifetime & Basis of the conventional whole-route lifetime used by LT & Idea used in LT; protocols not implemented\\
+AOMDV \cite{marina2006aomdv,marina2001aomdv} & AODV extension with link-disjoint multiple paths from one discovery & Could supply the primary route that our rule protects; path set fixed at discovery, ours per message & Discussed only (not read in full); not implemented\\
+SMR \cite{lee2001smr} & Maximally disjoint source routes; per-packet allocation & Source-route forwarding is also used for our alternatives; no risk-based trigger described in the abstract & Discussed only (not read in full); not implemented\\
+MP-OLSR \cite{yi2008mpolsr} & Multipath source routing with coded splitting; recovery & Reports MAC interdependence of routes, relevant to our airtime results & Discussed only; not implemented\\
+Tsirigos and Haas \cite{tsirigos2004} & Analytical delivery ratio of diversity coding over independent paths & Independence assumption examined in I7 & Discussed only\\
+VaSe-MRP; QTAR \cite{ma2019vase,arafat2022qtar} & Velocity/stability and topology-aware routing & Mobility context and link-stability motivation & Discussed only\\
+JarmRout \cite{pu2018jarmrout} & Spatially separated multipath routing & Source of the separation idea behind SS and of the reference packet size and radio rate & SS comparator implemented; protocol not implemented\\
+CCAT; Predictive-Q \cite{wu2021ccat,dong2026predictiveq} & Adaptive copies and predictive dual-path routing & Closest replication-related motivation & Discussed only\\
+Zhang et al. (PAP, JPE) \cite{zhang2022pap,zhang2024jpe} & LSTM prediction of packet arrival, mobility, buffer size and link expiry for next-hop selection & Predicted state is also used here, but to flag the risk of one message and protect it, not to choose a next hop & Discussed only (abstracts)\\
+Segura et al. \cite{segura2022} & Dynamic duplication in cellular networks & Comparison of ideas, not cellular protocol reproduction & Discussed only\\
+Li et al.; El-Basioni \cite{li2013,elbasioni2024} & Delay metrics and AODV behavior & Motivation for diagnostic experiments (I5) & Queue-based delay estimate implemented; protocols not\\
+This study & Failure-risk trigger with feasible alternative route; duplication versus replacement & Paired comparisons with action-count and forwarding-mechanism controls & Implemented\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Proposed Framework}
+\subsection{System and information model}
+The network comprises 15 mobile nodes, with the last-indexed node designated as the common gateway (the destination identity is fixed, not its position). A source generates a 512-byte application message at time $t_0$ with relative deadline $D=2$ s. The primary packet is transmitted using stock AODV over UDP. If the decision rule admits a second copy, it is sent immediately on an explicitly selected source route over the same ad hoc Wi-Fi devices. A copy and its original carry the same message identifier; only the first destination arrival within the deadline contributes to successful delivery. There is no replication at intermediate nodes and no cancellation of an already transmitted copy. In the later BS+E1 policy, the same admission and route-selection rules instead submit only the alternative packet; otherwise the original is submitted to AODV.
+
+Each UAV generates a 48-byte flooded state report every 2 s. Reports carry position, velocity, queue and additional available routing/channel state. The source knows its own current position, velocity, queue and AODV entry; for other nodes it uses only the latest received reports. For a report at $t_i$, the position used in the decision is
+\begin{equation}
+\widehat{\boldsymbol x}_i(t_0) =
+\boldsymbol x_i(t_i)+(t_0-t_i)\boldsymbol v_i(t_i)+\boldsymbol\epsilon_i,
+\qquad \boldsymbol\epsilon_i\sim\mathcal N(\boldsymbol 0,3^2 I).
+\end{equation}
+The source uses the most recent velocity without future information. Nodes without a report are excluded from the observed connectivity graph. True positions and routing entries of other nodes are available to the simulator for forwarding and diagnosis, not to the replication decision. Report losses and age thus affect route estimates.
+
+\subsection{Primary estimate and backup candidates}
+The observed undirected graph contains an edge when the estimated distance is at most $R=300$ m. If the source has an UP AODV entry for the gateway, its next hop is used and the remainder of the path is estimated through a minimum-hop search over this graph, provided the resulting path does not return to the source. Otherwise, a minimum-hop source-to-gateway estimate is used. Breadth-first search visits neighbours in ascending node-index order. The estimated route $P$ is not necessarily the route subsequently used by AODV. If no estimate exists, the original packet is still submitted to normal AODV discovery, but no copy is admitted.
+
+A candidate pool $\mathcal B$ is generated by computing shortest paths after removing each primary edge, removing each primary intermediate node, and successively excluding the relays of node-disjoint alternatives. Duplicate paths and $P$ itself are removed. This construction is finite and deterministic; it does not enumerate all possible simple paths. Candidate evaluation uses the same reported state as the primary estimate.
+
+\subsection{Lifetime and deadline feasibility}
+For a link from $i$ to $j$, let $\boldsymbol r=\widehat{\boldsymbol x}_i-\widehat{\boldsymbol x}_j$ and $\boldsymbol u=\widehat{\boldsymbol v}_i-\widehat{\boldsymbol v}_j$. Under constant relative velocity, the exit time from the communication radius is obtained by solving
+\begin{equation}
+\|\boldsymbol r+\boldsymbol u\ell\|^2=R^2.
+\end{equation}
+For an initially in-range link with non-negligible relative motion, the nonnegative exit root is
+\begin{equation}
+\widehat{\ell}_{ij}=
+\frac{-b+\sqrt{b^2-4ac}}{2a},\quad
+a=\boldsymbol u^\top\boldsymbol u,\quad
+b=2\boldsymbol r^\top\boldsymbol u,\quad c=\boldsymbol r^\top\boldsymbol r-R^2.
+\end{equation}
+An out-of-range link has zero lifetime; an in-range link with $a<10^{-12}$ is treated as having infinite lifetime. The implementation uses a numerically stable form of the quadratic root. The capped lifetime of a route $X=(x_0,\ldots,x_H)$ is
+\begin{equation}
+\widehat L(X)=\min\{30\ \mathrm{s},\min_{1\leq h\leq H}\widehat\ell_{x_{h-1},x_h}\}.
+\end{equation}
+Capping is used for ranking and the mobility advantage, not for individual link survival.
+
+For a sender $x_{h-1}$ with observed queue length $\widehat q_{x_{h-1}}$, the predicted hop time and cumulative completion time are
+\begin{equation}
+\widehat d_h=d_0(1+\widehat q_{x_{h-1}}),\quad
+e_h(X)=\sum_{k=1}^{h}\widehat d_k,\quad
+\widehat T(X)=e_H(X),\qquad d_0=2.81\ \mathrm{ms}.
+\end{equation}
+We measured $d_0$ on an unloaded ns-3 link. Following the queue and service-time approach of Li et al. \cite{li2013}, we count the packets ahead plus the packet being sent. We did not implement the EFD equation of Islam et al. \cite{islam2010}. This approximate MAC delay excludes explicit AODV discovery and ARP waiting times. The per-hop and deadline feasibility indicators are
+\begin{equation}
+S(X)=\mathbf 1\{\widehat\ell_{x_{h-1},x_h}\geq e_h(X)\ \forall h\},\qquad
+F(X)=S(X)\mathbf 1\{\widehat T(X)\leq D\}.
+\end{equation}
+Per-hop survival requires a link to last only until its own hop completes, unlike a rule requiring every link to survive for the full predicted route duration. It is a prediction, not a delivery guarantee. Since the decision and copy submission occur at generation, the remaining deadline is $D$ in the final implementation.
+
+\subsection{Lifetime-based selective protection (LT)}
+Define the primary mobility risk and the mobility advantage of backup $B$ as
+\begin{equation}
+r_{\mathrm{LT}}=1-S(P),\qquad A_M(B,P)=\widehat L(B)-\widehat L(P).
+\end{equation}
+The original risk trigger tests the primary's per-hop survival; the deadline check is applied to candidate feasibility. Define
+\begin{equation}
+\mathcal E(P)=\{B\in\mathcal B:F(B)=1,\ A_M(B,P)\geq\theta_M\},\qquad \theta_M=1\ \mathrm{s}.
+\end{equation}
+LT sends the original and, only if $r_{\mathrm{LT}}=1$ and $\mathcal E(P)$ is nonempty, a single copy along $B^*$ maximizing $A_M$ (ties: smallest $\widehat T$). The margin measures a predicted lifetime difference rather than statistical independence of failures. It may favour paths with shared relays.
+
+\subsection{Failure-probability extension (E1)}
+The diagnostic investigation in Section~\ref{sec:investigation} showed that the lifetime trigger cannot account for all packet losses. E1 predicts the probability of missing the deadline, including a dropped message, using eight features available when the source makes its decision (Table~\ref{tab:features}). This is not a predictor of exact packet arrival time.
+
+\begin{table}[!htbp]
+\caption{Eight features of E1. Queue, age and channel summaries exclude the destination; own state is used when available and other-node state comes from reports.}
+\label{tab:features}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}Y@{}}
+\toprule Feature & Definition\\
+\midrule
+Hop count & Number of links in $P$\\
+Sum queue & Sum of observed sender queue lengths on $P$\\
+Maximum queue & Largest observed sender queue length on $P$\\
+Source route flag & 1 if the source has no UP AODV entry to the gateway\\
+Relay report flag & 1 if an intermediate relay with a received report indicates no UP route\\
+Graph fallback flag & 1 if $P$ is estimated using the graph fallback rather than the local AODV next hop\\
+Mean report age & Mean age of reports along senders of $P$; source age is zero\\
+Maximum busy estimate & Maximum locally available reported channel-busy fraction along senders of $P$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With feature vector $\boldsymbol z$, the logistic model is
+\begin{equation}
+p_{\mathrm{miss}}=\frac{1}{1+\exp[-(w_0+\sum_{j=1}^8 w_j(z_j-\mu_j)/\sigma_j)]}.
+\end{equation}
+The model was fitted using 35,125 routed message records from primary-only runs without protection interventions on six development seeds (5171--5176; FIT5), with label 1 for a primary not received within 2 s and 0 otherwise. Feature scaling was fitted on development data. The model uses an $L_2$ penalty of 1 on the eight slopes (not the intercept); the archived coefficients are in the supplementary configuration. A threshold $\tau=0.5$ was selected before validation: the lowest tested value in $\{0.4,0.5,0.6,0.7\}$ resulting in at most 0.12 extra E1 copies per message averaged over the base and localized-congestion development scenarios (observed 0.102).
+
+E1 supplements rather than replaces LT. A message is eligible for E1 only when $\mathcal E(P)\ne\varnothing$ and the original LT trigger is false. The final decision is
+\begin{equation}
+c_{\mathrm{LT+E1}}=\mathbf1\{\mathcal E(P)\ne\varnothing\}
+\mathbf1\{r_{\mathrm{LT}}=1\ \lor\ p_{\mathrm{miss}}\geq\tau\}.
+\end{equation}
+The same $B^*$ and all feasibility checks are retained. No alternative route is created solely from a high risk score. BS+E1 uses the same indicator, candidate ranking and gates, but replaces rather than duplicates the original. The logistic output is interpreted as a risk score, not a calibrated probability of counterfactual failure.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 8mm, every node/.style={font=\footnotesize}, fanetstep/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,text width=50mm,fill=blue!5}, fanetdecision/.style={fanetstep,fill=orange!12}, arr/.style={-{Latex[length=2mm]},semithick}]
+\node[fanetstep] (msg) {Message generated\\Local state + received reports};
+\node[fanetstep,below=of msg] (graph) {Estimate primary path\\Generate distinct candidates};
+\node[fanetdecision,below=of graph] (gate) {Any candidate passing survival, deadline and $A_M\geq 1$ s?};
+\node[fanetstep,right=of gate,text width=27mm] (only) {Send original only\\via AODV};
+\node[fanetdecision,below=of gate] (risk) {Primary fails survival test\\or $p_{\rm miss}\geq 0.5$?};
+\node[fanetstep,below=of risk] (copy) {LT+E1: original + copy\\BS+E1: alternative only};
+\node[fanetstep,below=of copy] (out) {ns-3 delivery and logging\\First arrival within 2 s};
+\draw[arr] (msg)--(graph);
+\draw[arr] (graph)--(gate);
+\draw[arr] (gate)--node[above]{No}(only);
+\draw[arr] (gate)--node[right]{Yes}(risk);
+\draw[arr] (risk.east) -| node[pos=0.20,above]{No} (only.south);
+\draw[arr] (risk)--node[right]{Yes}(copy);
+\draw[arr] (copy)--(out);
+\draw[arr] (only.east) -- ++(0.3,0) |- (out.east);
+\end{tikzpicture}
+\caption{Source-side decision and separation of prediction from actual packet delivery. When no primary estimate exists, the original is submitted to AODV without a copy.}
+\label{fig:framework}
+\end{figure}
+
+\section{Experimental Methodology}
+\subsection{Network simulation and parameter provenance}
+Final evidence comes from ns-3.44 with Python bindings, using the native PHY/MAC, ARP and AODV mechanisms. The Python layer evaluates the decision rule. The custom source-route forwarding of copies uses the same Wi-Fi network; its raw packets include 28 additional bytes to match primary IPv4/UDP overhead. A source-routed replacement or copy bypasses AODV/ARP route discovery for that packet, an important difference discussed below. We distinguish literature-informed settings (LIT), development calibration (CAL), implementation choices (IMPL), and simulator defaults (DEF). Literature-informed settings are not claims of a full replication of JarmRout or QTAR.
+
+\begin{table}[!htbp]
+\caption{Final simulation parameters. The mean-velocity parameter ranges are not hard bounds on realized speed; the gateway is a designated mobile node.}
+\label{tab:params}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.33\linewidth}p{0.29\linewidth}Y@{}}
+\toprule Parameter & Setting & Origin\\
+\midrule
+UAVs / region & 15; $700\times700\times150$ m & CAL; topology exploration\\
+Mobility / mean speed & 3D Gauss--Markov; 10--40 m/s & LIT speed \cite{arafat2022qtar}; IMPL model settings\\
+Mobility step / $\alpha$ & 0.5 s; $0.75^{0.5}$ & IMPL\\
+Velocity, heading, pitch noise SD & 4 m/s; 0.15 rad; 0.08 rad & IMPL\\
+Observed range & 300 m & LIT \cite{pu2018jarmrout}\\
+Radio and PHY & IEEE 802.11b; 2 Mbps data, 1 Mbps control & LIT data rate \cite{pu2018jarmrout}; IMPL radio configuration\\
+Propagation / transmit power & Yans log-distance; exponent 3; 39 dBm & DEF propagation; CAL power for approximate range, not a recommended physical power\\
+MAC & DCF; RTS/CTS off; 500-packet queue, 0.5 s expiry & DEF / IMPL\\
+Primary forwarding & AODV, UDP & DEF; RFC~3561 \cite{rfc3561}\\
+Payload / deadline & 512 B; 2 s & LIT size \cite{pu2018jarmrout}; CAL deadline\\
+Report / position noise & 48 B every 2 s; SD 3 m & IMPL\\
+Delay / lifetime cap / margin & 2.81 ms; 30 s; 1 s & CAL / IMPL\\
+E1 threshold / warm-up / workload & 0.5; 5 s; 30 s & CAL / IMPL\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At a given seed the strategies share initial locations, mobility streams, source assignments, message times and configured random streams. Network outcomes may diverge when decisions alter packet events; paired simulation does not require identical collisions or contention draws once traces diverge. Foreground traffic comprises periodic streams with a random phase per source and aggregate rates 24, 96 or 144 messages/s. The 24-message/s case uses 8 sources (3 messages/s each); the higher-load cases use 12 sources (8 or 12 messages/s each), intentionally beyond the reference-rate case. The simulator continues after the foreground generation period to record late arrivals rather than conflating all non-arrivals at 30 s with loss.
+
+\subsection{Seven scenarios}
+The stress tests were specified before independent evaluation and were not selected based on the proposed strategy's performance. Table~\ref{tab:scenarios} identifies the changed condition relative to mf24 base. The localized-congestion scenario attempts eight background jobs per foreground message, with randomly spaced injection times and source/destination pairs within a 200-m radius of the volume centre; a background job requires an available physical path. This traffic is synthetic and common in design across strategies. The report-based decision layer does not see future background jobs.
+
+\begin{table}[!htbp]
+\caption{Final scenario definitions; all unchanged parameters follow Table~\ref{tab:params}.}
+\label{tab:scenarios}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.21\linewidth}p{0.17\linewidth}Y@{}}
+\toprule Scenario & Foreground rate & Change\\
+\midrule
+mf24 base & 24 msg/s & Reference traffic; AODV defaults\\
+mf24 zone8 & 24 msg/s & Localized synthetic background traffic\\
+mf24 hm & 24 msg/s & Mean-velocity range 30--60 m/s\\
+mf24 hl1 & 24 msg/s & AODV AllowedHelloLoss = 1; ActiveRouteTimeout = 1 s\\
+mf24 nohello & 24 msg/s & Disable AODV Hello; keep state reports\\
+mf96 base & 96 msg/s & Higher aggregate foreground load\\
+mf144 base & 144 msg/s & Highest aggregate foreground load\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Scenario-set averaging.} Unless stated otherwise, ``pooled'' results are equal-weight averages over the seven scenarios, paired by seed. For strategy $x$ and seed $k$ the pooled value is $\overline{\mathrm{TDR}}_{k,x}=\tfrac17\sum_{s=1}^{7}\mathrm{TDR}_{k,s,x}$, and a pooled contrast of strategies $a$ and $b$ is the mean over seeds of $\overline{\mathrm{TDR}}_{k,a}-\overline{\mathrm{TDR}}_{k,b}$ (Section~\ref{sec:protocol}). Equal weights prevent the higher-load scenarios, which generate four (mf96) and six (mf144) times as many messages per run as mf24, from dominating the average; a message-weighted average would emphasize them. The seed is the unit of replication, a pooled value is not a message-level proportion, and the seven scenarios are a fixed, purposively chosen set rather than a sample from a population of networks, so a pooled value describes this set only.
+
+\subsection{Comparison strategies}
+The algorithms in Table~\ref{tab:strategies} share the observed-state graph, primary estimate and candidate-generation rules where applicable. LT, AC, E1 and RND use the same lifetime-margin gate and selection. Node-disjoint and spatial policies share the deadline and per-hop checks, but impose different selection criteria (not the LT margin). BS tests replacement rather than duplication. These controlled comparators are not implementations of entire external routing protocols; none of AOMDV, SMR, MP-OLSR, JarmRout, CCAT or Predictive-Q is implemented (Section~\ref{sec:related-status}).
+
+\begin{table}[!htbp]
+\caption{Decision rules. Spatial separation is the symmetric mean nearest-intermediate-node distance; a direct route uses its link midpoint.}
+\label{tab:strategies}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}YY@{}}
+\toprule Strategy & Trigger & Action\\
+\midrule
+PO & None & Primary AODV only\\
+LT & Primary survival fails & One copy on feasible maximum-$A_M$ path, $A_M\geq1$ s\\
+AC & No risk trigger & Same LT backup whenever eligible\\
+NSR & LT trigger & Earliest predicted arrival among feasible node-disjoint paths\\
+SS & LT trigger & Maximum spatial separation among feasible node-disjoint paths\\
+BS & LT trigger & Replace primary with feasible maximum-$A_M$ path, $A_M>0$; no extra copy\\
+LT+E1 & LT trigger or E1 for eligible messages & Same LT backup gate and ranking\\
+BS+E1 & LT trigger or E1 for eligible messages & Same gate and ranking as LT+E1 ($A_M\geq1$ s); replace primary, no extra copy\\
+BS+RND & LT trigger or budget-matched random draw & As BS+E1 with random replacement (exploratory, Section~\ref{sec:bse})\\
+RND & LT trigger or budget-matched random draw & Same LT backup gate and ranking\\
+SR-PO & None & Every primary source-routed along the estimate $P$ (SRC control, Section~\ref{sec:src})\\
+LT+E1/SR & LT trigger or E1 for eligible messages & As LT+E1 with every primary source-routed along $P$ (SRC)\\
+BS+E1/SR & LT trigger or E1 for eligible messages & As BS+E1 with every primary source-routed along $P$ (SRC)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The random control retains the LT decision. For each scenario $s$ and seed $k$, the E1 run provides the number of additional E1 admissions $a_{ks}$ and the number of eligible messages $e_{ks}$. In the subsequent RND run, each eligible message receives an independent Bernoulli admission with probability $a_{ks}/e_{ks}$ (zero when $e_{ks}=0$, rounded to four decimals). Its eligible population can differ because traffic affects future state. Thus this is a comparator with a realized pooled copy-count tolerance, not an exact per-message or airtime match. The predeclared tolerance was $\left|\overline c_{\mathrm{RND}}-\overline c_{\mathrm{LT+E1}}\right|\leq0.015$ copies/message.
+
+\subsection{Endpoints and validation protocol}\label{sec:protocol}
+For message $m$ with generation time $t_m$, let $a_m$ denote its first destination arrival (infinite for no arrival). Timely delivery ratio and copy rate for a run of $M$ unique generated messages are
+\begin{equation}
+\TDR=\frac{1}{M}\sum_{m=1}^{M}\mathbf1\{a_m-t_m\leq D\},\qquad
+C=\frac{1}{M}\sum_{m=1}^{M}\mathbf1\{\text{extra copy submitted}\}.
+\end{equation}
+All generated messages are in the denominator, including messages without an estimated route. Additional metrics are rescue (primary misses and copy arrives on time in the same run), unnecessary copy (primary itself timely), both paths miss, and PHY airtime. Accounted airtime is the sum of measured transmission durations classified as primary, source-routed copy/replacement, AODV, ARP, state report, MAC control and other; separately classified background-data airtime is excluded from this sum. This aggregate in seconds/run is not a channel-utilization fraction; simultaneous transmissions may contribute separately. A BS replacement is therefore included in source-routed airtime but not in the extra-copy count.
+
+Development, exploratory testing and final validation use disjoint seed pools (Table~\ref{tab:seeds} in the Appendix lists them). The VAL10 sample size was determined using an earlier 20-seed study (TEST9) for planning only. Taking the upper 80\% confidence bounds of its paired standard deviations and a target pooled effect of 2 percentage points, the planning calculation at two-sided $\alpha=0.05/3$ and 80\% power required up to 43 seeds. VAL10 was fixed at seeds 5301--5343; no extension or result-dependent stopping was permitted. The total is $43\times7\times8=2408$ runs. The decision code, E1 coefficients, scenarios and analysis were frozen before validation.
+
+For comparator $b$, the seed-level contrast is
+\begin{equation}
+d_k(b)=\frac{1}{7}\sum_{s=1}^{7}
+\left[\TDR_{k,s,\mathrm{LT+E1}}-\TDR_{k,s,b}\right].
+\end{equation}
+This gives equal weight to each scenario, not to every packet in the combined dataset. Pairing is at seed level, with 43 observations rather than treating the 301 seed--scenario cells as independent. Inference uses 20,000 paired sign-flip permutations, 10,000 paired bootstrap resamples for 95\% intervals, and Holm-adjusted $p$-values. The permutation $p$-values are Monte Carlo estimates whose smallest attainable value is $1/20{,}001\approx5\times10^{-5}$; entries printed as 0.0001, and Holm-multiplied entries such as 0.0002, therefore mean $p\lesssim10^{-4}$ and are not exact. The primary family contains three pooled contrasts (RND, BS and LT); a positive contrast is supported when the adjusted $p<0.05$ and the interval excludes zero. The other four pooled comparisons form a secondary family, and per-scenario tests are exploratory with separate corrections across 21 and 28 contrasts. Non-significance is not interpreted as equivalence.
+
+\paragraph{Source-routing control (SRC).} BSE could not separate the effect of replacing the primary from the effect of forwarding mechanism: in BS+E1 the alternative is source-routed and the primary of a triggered message is removed from the channel, whereas in LT+E1 the primary stays under AODV. The control was therefore fixed (design file, hashed before the first run) as six arms on 20 fresh seeds (5501--5520), the seven scenarios and one run per cell, 840 runs. PO is stock AODV. SR-PO forwards every primary along the estimated primary route $P$ as an explicit source route and never protects. LT+E1 and BS+E1 are the unchanged stored strategies, re-run on the fresh seeds. LT+E1/SR and BS+E1/SR use the same trigger, candidate generation, gates and frozen E1 as LT+E1 and BS+E1, but forward every primary (kept or not) along $P$ as a source route, so that primary and alternative share the forwarding mechanism; messages without an estimate $P$ use stock AODV in all arms, and their share is reported. The predeclared primary contrast is LT+E1/SR minus BS+E1/SR (duplication versus replacement with matched forwarding). The secondary family (Holm over three) is SR-PO minus PO, LT+E1/SR minus SR-PO and BS+E1/SR minus SR-PO. Exploratory contrasts are LT+E1 minus BS+E1 (a repeat of BSE on fresh seeds), the interaction between trigger action and forwarding mechanism, and the effects of each arm against PO. The reading rule was fixed in advance: if the primary contrast favours replacement, the replacement advantage is not an artefact of bypassing AODV for the kept primary; if it is inconclusive or favours duplication while LT+E1 minus BS+E1 favours replacement, the BSE advantage is at least partly a forwarding-mechanism effect; and a non-zero SR-PO minus PO means that source routing itself changes delivery. With 20 seeds the 95\% interval of a pooled contrast is about $\pm1$ point, so SRC is a control of the forwarding confound and is not powered to resolve smaller effects. Source routes are not repaired en route, as in all earlier source-routed arms. Seeds were run in order and only seeds with all 42 cells would be analysed. The files are listed in the Reproducibility section.
+
+\section{Investigation and Method Development}
+\label{sec:investigation}
+This section records how the design of Section~3 was reached, including the attempts that did not work. Each investigation is reported in the same order: what was observed, how it was investigated, what the measurements showed, what solution was attempted, whether it worked and on what evidence, and how the outcome shaped the next design decision. The original simplified MATLAB implementation was used for geometric and mobility verification only; a fixed per-hop delay could not represent discovery, MAC contention and loss, so all evidence below comes from ns-3. The development seed pools are disjoint from the confirmatory pools (Table~\ref{tab:seeds}); statements in this section are exploratory or descriptive unless labelled otherwise. Table~\ref{tab:register} (Appendix) lists every investigation with its outcome.
+
+\subsection{I1. Why does the lifetime rule leave most primary failures unprotected?}\label{sec:i1}
+\textbf{Observed.} Earlier ns-3 experiments showed that LT could improve timely delivery over PO at a low copy rate, but did not establish superiority over alternative backup-selection policies.
+
+\textbf{Investigation.} We traced 219{,}660 messages from 180 diagnostic runs (seeds 5001--5010, oracle state, single-flow, mf24 and mf96 workloads, six strategies). Every primary-only failure was assigned a cause from MAC, IP and AODV logs and interpolated positions, and the same message was followed through the LT and always-copy runs.
+
+\textbf{Measurements.} 35.1\% of primary-only messages missed the deadline (12{,}835 of 36{,}610). Figure~\ref{fig:causes} summarizes the causes and the coverage of the LT flag. The causes were motion breaking a link (32.7\% of failures), AODV routing failure at a relay (34.9\%), no route at the source (24.5\%), late first transmission after waiting at the source (4.8\%), congestion (1.7\%) and interference (1.4\%). The share of failures flagged by the LT risk trigger was 82.8\% for motion failures but only 2.1\% for relay routing failures, 32.9\% for no-route failures and 17.9\% for congestion failures, and 36.2\% over all failures. Flagged messages were protected reliably: when LT fired and sent a copy, 96.1\% arrived on time, and the primary alone would have been on time in 0.8\% of these cases. Copies were not the problem either: 73.2\% of the 807 flagged messages that received no copy had candidates but none with a mobility advantage of at least 1 s, and 26.8\% had no feasible candidate. Finally, 15.1\% of primary failures occurred when no path existed at generation, and always-copy rescued 0.4\% of these.
+
+\textbf{Solution attempted.} None at this stage; the investigation was diagnostic.
+
+\textbf{Outcome and evidence.} The limit on LT is recall, not path quality: its flag is precise, but it sees what a kinematic lifetime model can see.
+
+\textbf{Consequence.} The design effort moved from choosing better backup paths to detecting the failures that the lifetime model cannot observe (I2, I5, I6).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{failure_causes.pdf}
+\caption{(a) Causes of primary-only failures and (b) the share of each cause that the lifetime rule (LT) flags, on the diagnostic runs of this subsection (seeds 5001--5010, 180 runs, 12,835 failures among 36,610 messages). Each failure has one assigned cause; the shares sum to 100\%.}\label{fig:causes}
+\end{figure}
+
+\subsection{I2. Can routing-state or queue signals trigger protection?}\label{sec:i2}
+\textbf{Observed.} Most unprotected failures were routing failures (I1). Before designing a trigger we asked whether they were caused by missing connectivity or by unusable routing state.
+
+\textbf{Investigation.} For primary-only messages we checked whether a physical path existed in the unit-disc graph at generation, and for relay failures at the moment of the drop, and recorded the AODV entry of the dropping relay.
+
+\textbf{Measurements.} A physical source-to-gateway path existed at generation for 86.3\% of no-route failures and 78.3\% of relay routing failures (a path from the dropping relay existed at the drop in 92.6\%). At the drop, the relay's gateway entry was UP in 37.2\% of cases, in route search in 21.8\%, DOWN in 10.5\% and in another state in 30.5\%. The root cause of invalid entries was not established.
+
+\textbf{Solutions attempted.} (a) A relay-state report: each UAV's own AODV gateway entry inside the existing 48-byte report (trigger RL), alone and combined with the source's own state (DRL); (b) a queue trigger for localized congestion (CQ5, and CQ5x with congestion-aware backup choice) in a purpose-built scenario; (c) a controlled relay-failure scenario created by changing AODV timer settings (primary-only runs, seeds 5101--5106).
+
+\textbf{Outcome and evidence.} None met the predeclared rule (Holm $p<0.05$, interval excluding zero). RL minus LT was $+3.0$ points (interval $+0.8$ to $+5.7$, Holm $p=0.14$) in mf24 and $+2.0$ ($-0.6$ to $+5.4$, Holm $p=0.65$) in a replication on fresh seeds; RL minus a copy-count-matched random flag was $+2.3$ points ($-0.7$ to $+5.7$) and $+2.6$ points ($+0.3$ to $+5.1$, Holm $p=0.22$) in the two experiments. CQ5 minus LT was $+3.1$ points ($+0.5$ to $+6.0$, Holm $p=0.11$) and CQ5 minus its matched random flag was $-1.4$ points ($-4.2$ to $+1.3$). RL cost 5--7\% more transmissions than LT. Even with the relays' true routing tables the flag would have caught only about 0.18 of failures at generation time, so routing state at generation is weakly informative. The controlled-failure scenario failed: none of the three timer settings lowered delivery, and two raised it (mf24 on-time 0.680 in the base against 0.688 with ActiveRouteTimeout $=1$ s, 0.775 with AllowedHelloLoss $=1$ and ActiveRouteTimeout $=1$ s, and 0.743 without Hello messages), at the price of more route-request and route-error traffic.
+
+\textbf{Consequence.} No single-signal trigger was adopted. The failure of the timer settings to create the intended failure was kept as information: the settings were later used as two perturbation scenarios (hl1, nohello), which proved to be easier, not harder, than the base. Routing state at generation was thus only weakly informative, and we turned to combining several observable features in one probability model (I6).
+
+\subsection{I3. Does probabilistic admission or correlated-failure estimation beat the lifetime flag at equal cost?}\label{sec:i3}
+\textbf{Observed.} The LT flag is precise (a flagged primary failed in 98.6--100\% of cases) but has low recall, so scoring every message for admission might use a copy budget better.
+
+\textbf{Investigation.} On the diagnostic seeds, Marginal-utility scores in the style of RAPID (a re-implementation of the idea on our features, not the protocol), a conditional score that accounts for correlated failure, a failure-probability score and random selection were compared with LT at one and three times LT's copy budget, with oracle and with locally observed state. A paced admission rule that had admitted no copies under heavy background load was replayed to find the cause.
+
+\textbf{Measurements.} Under oracle information and at a budget equal to LT's, the conditional score lost to LT by 4.8 points in mf96 (interval $-9.3$ to $-0.2$) and 4.7 points in mf144 ($-7.1$ to $-2.2$); random selection lost by 9.3 points in both. With 2.2--2.3 times LT's copies in mf96 the failure-probability score gained $+12.9$ points over primary-only against $+12.1$ for LT, which used 0.123 copies per message. Correlated and independence-based estimates ranked messages almost identically (rank correlation 0.9985--0.9999, Brier differences below 0.005). Joint failure of primary and copy exceeded independence by a factor of 1.30 (interval 1.17--1.47) in mf96 and 1.31 (1.22--1.44) in mf144, so the independence assumption of analytical multipath models \cite{tsirigos2004} is violated, but not in a way that changes which messages a score ranks highest. The paced rule was traced to its ten prior pseudo-scores, which kept the admission threshold above anything a loaded run produced.
+
+\textbf{Solution attempted.} The prior was removed (fix declared before the test seeds ran).
+
+\textbf{Outcome and evidence.} The fix restored admission under load and beat LT by 3.0 points (interval $+1.1$ to $+5.4$) at one synthetic background load (bg128); elsewhere it was indistinguishable from LT.
+
+\textbf{Consequence.} None of these scoring rules was adopted; LT remained the baseline and correlated-failure estimation was dropped. The result that LT is a high-precision, low-recall trigger directed the search toward better recall, which required better features (I6), not a better allocation of copies.
+
+\subsection{I4. Do the feasibility gates contribute independently?}\label{sec:i4}
+\textbf{Observed.} The method includes a per-hop survival check, a deadline check and a mobility-advantage margin ($\theta_M=1$ s), and it was unknown whether each deserves credit.
+
+\textbf{Investigation.} A 30-seed ablation (seeds 5071--5100; mf24, mf96, mf144) compared the per-hop check with a whole-route condition requiring the shortest link lifetime to exceed the predicted delivery time (WR-T) and with a deliberately stricter study-specific condition that every link lasts the entire remaining deadline (WR-D); the lifetime advantage was also lowered to zero.
+
+\textbf{Measurements.} All 712{,}800 message decisions of per-hop survival and WR-T matched. Selected backups had predicted delivery times of at most 0.30 s, so the whole-route condition would have rejected only 0.00--0.06\% of candidate backups even without the margin; the margin of 1 s alone made eligible lifetimes exceed predicted delivery times. WR-D changed 1.5\%, 3.2\% and 4.4\% of message decisions (mf24, mf96, mf144) and rejected about 15--16\% of LT copies; its on-time effect relative to per-hop survival was $-1.9$ points in mf24 (interval $-3.2$ to $-0.9$, Holm $p=0.001$), $-1.5$ in mf96 ($-2.9$ to $-0.2$, Holm $p=0.24$) and $+0.4$ in mf144 ($-0.7$ to $+1.5$). Lowering the lifetime advantage to zero did not establish an improvement.
+
+\textbf{Solution attempted and outcome.} No change was needed: no gate was shown to matter independently, and the stricter WR-D was not better.
+
+\textbf{Consequence.} Per-hop survival is retained as an explicit feasible-use condition and is not credited with an independent performance gain; the contribution is stated for the combination of trigger and gates (Section~\ref{sec:threats}). A comparison of the two survival rules would require a regime in which delivery times approach link lifetimes.
+
+\subsection{I5. Can a better delay estimate expose deadline misses?}\label{sec:i5}
+\textbf{Observed.} The original feasibility check estimates route delivery time from queue lengths ($d_0=2.81$ ms per hop). In all ten development conditions, every deadline miss was a message that this estimate called deadline-feasible or could not price.
+
+\textbf{Investigation.} Read-only MAC instrumentation on primary-only runs (FIT5 seeds 5171--5176, 30-s multi-flow workloads, ten scenario and report-period conditions) separated each message's delay into waiting before MAC transmission (AODV discovery, ARP, buffering), queue wait and service time, and recorded why lost messages were lost.
+
+\textbf{Measurements.} In mf24 base with 2-s reports, 65.0\% of messages were timely, 0.2\% late and 34.8\% lost, and 30.3 of those 34.8 percentage points were lost without any MAC attempt. Among delivered messages the mean delay was 28.0 ms against a predicted 6.0 ms, of which 17.0 ms was waiting before MAC transmission. In the three localized-congestion conditions the delivered-message delay was 126--235 ms against a predicted 13--20 ms.
+
+\textbf{Solutions attempted.} An expected-service-time estimator using exponentially weighted measurements, smoothed queue lengths, channel-busy corrections and shorter report intervals.
+
+\textbf{Outcome and evidence.} The estimator reduced the tendency to underestimate but had worse mean absolute error in four of six independent test conditions; smoothing and busy corrections gave no reliable improvement; reporting consumed channel time (3.0--3.3 s of report airtime per 30-s run), and shorter report periods did not raise timely delivery in mf24 base (0.578 at 0.5 s, 0.544 at 1 s and 0.650 at 2 s; descriptive, six seeds).
+
+\textbf{Consequence.} A delay estimate cannot represent packets that never reach the MAC. We therefore stopped trying to predict delay and modelled the probability of a deadline miss directly, which includes dropped messages (I6). No artificial delay was introduced to make the geometric gate appear effective.
+
+\subsection{I6. Why was E1 adopted?}\label{sec:i6}
+\textbf{Observed.} After I2--I5 no single signal predicted misses well, but each carried some information.
+
+\textbf{Investigation.} A logistic model of the miss probability with eight features available at the source (Table~\ref{tab:features}) was fitted on six seeds (FIT5) and evaluated on 20 independent seeds in six conditions (TEST7, ROC AUC against the original delay score), then integrated into LT on 20 further seeds in two scenarios (TEST8: E1 against LT and against a copy-count-matched random trigger), and finally in all seven scenarios (TEST9).
+
+\textbf{Measurements.} E1 improved ROC AUC by 0.025--0.077 in all six TEST7 conditions (Holm $p<0.001$); this was the only tested component that met the predefined integration criterion. In TEST8, LT+E1 beat the matched random trigger in localized congestion (+4.6 points, interval $+1.6$ to $+8.5$, Holm $p=0.017$) but not in the base scenario ($+2.2$, $-0.9$ to $+5.2$), and neither scenario showed an improvement over LT after correction (+3.7, $-0.5$ to $+7.6$, Holm $p=0.20$ in the base; $+4.6$, $+1.1$ to $+8.7$, Holm $p=0.054$ in localized congestion). TEST9 showed a pooled gain of about 2.2 points over LT and random, with one of fourteen scenario-specific primary tests supported.
+
+\textbf{Solution attempted and outcome.} E1 was integrated as an additional trigger (LT flag or $p_{\mathrm{miss}}\geq0.5$ for eligible messages) with the same backup gate and ranking. The mixed TEST8/TEST9 evidence did not establish the benefit; it justified a larger predeclared validation rather than choosing favourable scenarios.
+
+\textbf{Consequence.} E1, its coefficients and the threshold were frozen, and VAL10 (43 seeds, seven scenarios) was fixed as the confirmatory test (Section~\ref{sec:val}). The offline feature analysis and calibration, written after VAL10, are post-hoc (Section~\ref{sec:posthoc}).
+
+\paragraph{Late or lost?} Before E1 was defined as a miss-probability score, the target of the prediction had to be chosen. In the primary-only runs of VAL10 (43 seeds per scenario, equal scenario weights), 67.4\% of messages were timely, 0.9\% were delivered after the 2-s deadline and 31.7\% were never delivered (Figure~\ref{fig:latelost}); late delivery was between 0.5\% and 1.5\% in every scenario. A model of arrival delay therefore describes only a small part of the failures: most are losses, for which no delay exists, and the delay-estimation attempts of I5 gave no reliable improvement. (I5 reports 0.2\% late for one FIT5 condition, mf24 base; the seeds and the instrumentation differ from VAL10.) E1 predicts the probability of a miss, loss or lateness, instead. The deadline is fixed at 2 s throughout; with another deadline the late share would differ, and the results are not claimed for other deadlines.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.95\linewidth]{timely_late_lost.pdf}
+\caption{Outcome of messages without protection (primary only, VAL10, 43 seeds per scenario; per-run summaries; the last bar averages the seven scenarios with equal weight). Late delivery is about 1\% of messages; losses are about 32\%.}\label{fig:latelost}
+\end{figure}
+
+\subsection{I7. Why does an extra copy cost the primary, and does the benefit require duplication?}\label{sec:i7}
+\textbf{Observed.} Always-copy delivered more than E1-guided duplication in the five light-load scenarios but less in mf96 and mf144 (Section~\ref{sec:scenario}).
+
+\textbf{Investigation.} Paired runs with the same mobility isolated the effect of copying on the primary path; failure causes of primary and copy were classified; failures of the copy were examined with and without relays shared with the primary.
+
+\textbf{Measurements.} In diagnostic runs, always-copy lowered the primary path's own on-time rate by 9.9, 15.9 and 16.4 points in mf48, mf96 and mf144, with no detectable change in mf24 ($-0.4$ points). Shared relays did not raise copy failure under self-induced load (0.417 with and 0.419 without, mf144); they did under path-targeted background traffic (0.63 against 0.35, bg64). Alternative packets are forwarded by explicit source routes and skip AODV discovery, which can itself explain part of their benefit.
+
+\textbf{Solutions attempted.} (a) Restricting copies to messages that are eligible and triggered (E1); (b) replacing the primary by the alternative under the same trigger (BS+E1, Section~\ref{sec:bse}); (c) a control that source-routes the primary as well (Section~\ref{sec:src}).
+
+\textbf{Outcome and evidence.} (a) worked as shown in VAL10; (b) delivered 1.17 points more with 1.28 s/run less accounted airtime; the outcome of (c) is given in Section~\ref{sec:src}.
+
+\textbf{Consequence.} The central question became one of identification and use of the alternative route, with duplication as one option and replacement as the other.
+
+\section{Results}
+Table~\ref{tab:evidence} classifies every result of this section as confirmatory, exploratory or post-hoc; the subsection headings repeat the class where it matters.
+
+\begin{table}[!htbp]
+\caption{Evidential status of the results. ``Predeclared'' means that the design, endpoints, seeds and analysis were fixed and hashed before the data existed. Exploratory and post-hoc results generate hypotheses and are not used to support the central claims.}
+\label{tab:evidence}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.17\linewidth}YY@{}}
+\toprule Status & Results in this paper & Reading\\
+\midrule
+Confirmatory (predeclared primary) & VAL10: LT+E1 versus RND, BS and LT (Table~\ref{tab:main}). BSE: BS+E1 versus LT+E1 (Section~\ref{sec:bse}). SRC: LT+E1/SR versus BS+E1/SR (Section~\ref{sec:src}) & Holm-adjusted (VAL10) or single primary tests; SRC has 20 seeds and is a control\\
+Predeclared secondary & VAL10: PO, AC, NSR, SS contrasts. BSE: BS+E1 and LT+E1 versus BS. SRC: three secondary contrasts & Holm within family\\
+Exploratory & Scenario-level contrasts (Table~\ref{tab:scenarioresults}); BS+RND control (Amendment A1, written after the BSE primary result); SRC exploratory contrasts and costs; mechanism decomposition; all development investigations I1--I7 and the TEST4--TEST9 experiments & Descriptive or hypothesis generating; development results informed design and sample size\\
+Post-hoc & Offline feature-subset models; calibration and reliability; sensitivity tests; post-review checks (Section~\ref{sec:posthoc}) & Written after the confirmatory results were known; E1 and the threshold were not changed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Scenario verification}
+Before interpreting strategy effects, scenario behavior was measured on the primary-only runs using the predeclared checks. The fraction of messages whose actual route estimate contained a queue of at least three packets was 0.7\% in mf24 base, 24.6\% in zone8, 6.1\% in mf96, and 13.7\% in mf144. Timely delivery was lower in both higher-load cases. The high-mobility case increased the physical link-state change rate by 1.82 times and AODV route errors (RERR) by 1.64 times. For hl1 and nohello, route requests (RREQ) increased by 1.66 and 1.88 times and RERR by 1.86 and 2.15 times. All seven conditions met their applicable criteria. However, hl1 and nohello are routing-configuration perturbations, not necessarily harder settings: primary-only timely delivery increased compared with base. These results verify the intended scenario behavior without assuming poor delivery simply because a parameter changed.
+
+\subsection{Confirmatory timely-delivery results}\label{sec:val}
+Table~\ref{tab:main} presents the three predeclared primary contrasts. LT+E1 improved the equal-scenario average by 2.58, 2.81 and 3.36 percentage points over RND, BS and LT, respectively. All confidence intervals were positive, and all three Holm-adjusted values met the predetermined threshold. This supports the final pooled validation criterion. Figure~\ref{fig:forest} illustrates the three primary and four secondary effects.
+
+\begin{table}[!htbp]
+\caption{VAL10 paired pooled contrasts (43 seeds). Positive differences favour LT+E1. Intervals and effects are in percentage points. The primary three and secondary four contrasts were corrected separately.}
+\label{tab:main}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrl@{}}
+\toprule Comparator & Difference & 95\% CI & Holm $p$\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Confirmatory family}}\\
+RND & +2.58 & [1.70, 3.45] & 0.0001\\
+BS & +2.81 & [1.89, 3.81] & 0.0001\\
+LT & +3.36 & [2.48, 4.29] & 0.0001\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Secondary family}}\\
+PO & +7.16 & [5.82, 8.58] & 0.0002\\
+AC & -1.24 & [-2.33, -0.18] & 0.0308\\
+NSR & +3.03 & [2.00, 4.09] & 0.0002\\
+SS & +3.57 & [2.65, 4.51] & 0.0002\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.89\linewidth]{pooled_contrasts.pdf}
+\caption{Paired differences in timely delivery between LT+E1 and each comparator, averaged over the seven scenarios within seed. Points are means; lines are 95\% paired-bootstrap confidence intervals. Secondary comparisons use a separate Holm family.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Scenario-level behavior}\label{sec:scenario}
+\begin{table}[!htbp]
+\caption{Mean timely delivery (\%) by scenario on 43 independent seeds. These are descriptive mean values; bold identifies LT+E1, not statistical superiority.}
+\label{tab:scenarioresults}
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Scenario & PO & LT & RND & BS & AC & NSR & SS & LT+E1\\
+\midrule
+mf24 base & 73.48 & 75.37 & 78.69 & 77.32 & 84.19 & 77.60 & 75.67 & \textbf{80.91}\\
+mf24 zone8 & 52.24 & 54.59 & 58.74 & 56.07 & 64.22 & 55.93 & 55.51 & \textbf{60.66}\\
+mf24 hm & 69.19 & 75.56 & 73.99 & 74.79 & 81.77 & 74.63 & 72.75 & \textbf{76.46}\\
+mf24 hl1 & 79.39 & 81.49 & 81.55 & 81.24 & 86.11 & 81.50 & 82.12 & \textbf{83.60}\\
+mf24 nohello & 74.91 & 80.90 & 84.21 & 81.75 & 87.61 & 81.38 & 82.04 & \textbf{84.26}\\
+mf96 base & 66.72 & 69.38 & 67.67 & 69.20 & 70.22 & 69.58 & 68.72 & \textbf{72.93}\\
+mf144 base & 55.88 & 61.11 & 59.02 & 61.88 & 56.52 & 60.12 & 60.13 & \textbf{63.13}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+The VAL10 duplication policy has a positive mean contrast against each primary comparator in all seven cases (Table~\ref{tab:scenarioresults}), but only a subset of individual contrasts survives the exploratory 21-test correction: RND in mf96 and mf144, BS in zone8, and LT in base and zone8. In nohello, the observed advantage over RND is only 0.05 percentage points. In hl1 it is 2.05 points, with insufficient scenario-specific evidence after correction. Therefore, the pooled result cannot be generalized to each configuration.
+
+AC delivers more than LT+E1 in the five mf24 scenarios. Under the two higher foreground loads the order reverses: AC delivers 70.22\% on time versus 72.93\% for LT+E1 in mf96 (observed difference 2.71 points) and 56.52\% versus 63.13\% in mf144 (6.61 points). These are descriptive scenario means. They illustrate a load-sensitive trade-off, rather than universal superiority of either strategy.
+
+\subsection{Replication and airtime cost}
+\begin{table}[!htbp]
+\caption{Pooled performance and resource cost. Airtime is the accounted sum of PHY transmission durations per run, excluding separately classified background-data frames. Source-routed (SR) airtime includes BS replacements. All means, including copies per message, are pooled over the seven scenarios with equal weight per scenario (and per seed), not weighted by the number of messages.}
+\label{tab:cost}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule Strategy & Timely (\%) & Copies/msg & SR airtime (s) & Accounted (s)\\
+\midrule
+PO & 67.40 & 0 & 0 & 14.1\\
+LT & 71.20 & 0.0474 & 0.72 & 15.1\\
+NSR & 71.53 & 0.0528 & 0.79 & 15.1\\
+SS & 70.99 & 0.0522 & 0.98 & 15.2\\
+BS & 71.75 & 0 & 1.00 & 14.7\\
+RND & 71.98 & 0.1321 & 2.28 & 16.4\\
+AC & 75.81 & 0.4993 & 7.24 & 21.2\\
+LT+E1 & 74.56 & 0.1332 & 2.72 & 17.0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The random control met the budget tolerance: the copy-rate difference (RND $-$ LT+E1) was $-0.0011$ copies/message. At a comparable copy count the latter achieved higher timely delivery, but its source-routed airtime was 0.436 seconds higher per run (95\% CI: 0.319--0.552 s). This prevents an interpretation of equal radio-resource consumption. Compared with BS, LT+E1 needed 0.133 more copies per message and about 15\% more accounted airtime. AC submitted approximately 3.75 times as many copies as LT+E1; the latter used 73.3\% fewer copies while delivering 1.24 fewer percentage points on average. The highest-load result demonstrates a delivery--cost trade-off; it does not justify discarding AC in lower-load cases.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.89\linewidth]{delivery_cost.pdf}
+\caption{Pooled timely delivery against extra copies per generated message. Equal scenario weights and 43 seeds. The two panels distinguish delivery performance from replication cost; zero copies for BS denotes replacement rather than duplication.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Mechanism analysis}
+The per-message outcomes explain the additional delivery achieved by E1 without assuming that every sent copy is beneficial. On eligible messages, E1 discrimination (ROC AUC) ranged approximately 0.83--0.89 across the seven conditions. Extra E1 admissions rescued 1.6--3.3 additional messages per 100 generated messages compared with the random extra trigger in every scenario. A subsequent descriptive decomposition found that the pooled 2.58-point advantage over RND consisted of 2.29 points of additional rescues and 0.29 points of difference in primary-path delivery. Compared with LT, approximately 4.70 points of additional rescues were partially offset by a 1.34-point decrease in primary-path timely delivery. This latter difference includes load effects and divergent event histories; it is not a causal estimate of channel externality alone.
+
+Approximately 51--58\% of primary misses had no backup passing the evaluated candidate and lifetime/deadline gates. These cases bound the coverage of this particular scheme, not all possible replication methods. The observed 8.5\% of messages receiving an E1-only copy reached the deadline in about 90\% of cases, versus 46--54\% for the corresponding message identifiers in LT, RND and BS. This post-hoc subgroup is selected by the E1 policy; its outcome is descriptive rather than a randomized message-level causal estimate. BS uses the LT trigger instead of E1, so the BS contrast does not isolate duplication versus replacement under an identical learned trigger.
+
+
+\subsection{Independent comparison of duplication and replacement}\label{sec:bse}
+After VAL10, a separate experiment (the BS+E1 experiment, BSE) fixed the primary comparison before running 43 fresh seeds (5401--5443), seven scenarios and three strategies (903 runs). BS+E1 and LT+E1 share the LT-or-E1 trigger, candidate generation, ranking and $A_M\geq1$ s gate. BS retains its original LT trigger and positive-margin gate. The primary contrast is paired at seed level with equal scenario weights; secondary contrasts are Holm-adjusted over two tests. After the primary result was known, an exploratory amendment added BS+RND (301 runs), using the realized E1 replacement admission rate among eligible messages of the corresponding seed and scenario. This is an offline action-count control, not an exact airtime match. No VAL10 results were pooled with these new runs.
+
+\begin{table}[!htbp]
+\caption{Independent BSE experiment: pooled timely delivery and cost. BS+RND is exploratory. Airtime is accounted PHY seconds/run, excluding separately classified background traffic.}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule Strategy & TDR (\%) & Copies/msg & Repl./msg & Route air. & Total air.\\
+\midrule
+LT+E1 & 71.61 & 0.1276 & 0 & 2.591 & 16.753\\
+BS+E1 & 72.78 & 0 & 0.1365 & 2.626 & 15.472\\
+BS & 69.76 & 0 & 0.0653 & 0.960 & 14.706\\
+BS+RND & 70.21 & 0 & 0.1379 & 2.090 & 15.117\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{BSE paired contrasts in percentage points; 95\% bootstrap intervals. Adjusted $p$ for secondary and exploratory families; primary $p$ unadjusted.}
+\centering\small
+\begin{tabular}{lrrl}
+\toprule Contrast & Mean & 95\% CI & $p$\\\midrule
+BS+E1 minus LT+E1 & 1.17 & [0.43, 1.86] & 0.0037\\
+BS+E1 minus BS & 3.01 & [1.94, 4.13] & 0.0001\\
+LT+E1 minus BS & 1.85 & [0.80, 2.91] & 0.0019\\
+BS+E1 minus BS+RND & 2.57 & [1.64, 3.49] & 0.0001\\
+LT+E1 minus BS+RND & 1.40 & [0.61, 2.26] & 0.0010\\
+\bottomrule
+\end{tabular}
+\end{table}
+Replacement improved pooled delivery and reduced accounted airtime by 1.2812 s/run (95\% CI: 1.0017--1.5459), about 7.6\% of the 16.753 s/run of LT+E1 (the 1.17-point delivery gain is 1.6\% of its 71.61\%); the source-routed airtime difference was not distinguishable from zero. BS+RND and BS+E1 differed by only 0.0014 replacements/message (CI: -0.0025--0.0056, random minus E1), but their airtime differed. The exploratory comparison supports selection value beyond action count, not equal-resource superiority. Identical decision rules do not imply identical selected messages: interventions change subsequent queues and routing state. Message-level subgroup decompositions therefore cannot establish the mechanism of the pooled difference.
+
+\begin{table}[!htbp]
+\caption{Exploratory scenario contrasts: BS+E1 minus LT+E1 (percentage points), Holm correction over seven scenarios.}
+\centering\small
+\begin{tabular}{lrrr}\toprule Scenario & Mean & 95\% CI & Holm $p$\\\midrule
+mf24 base & -0.21 & [-2.06, 1.79] & 1.0000\\
+mf24 zone8 & 1.88 & [0.04, 3.89] & 0.2872\\
+mf24 hm & -0.08 & [-1.62, 1.47] & 1.0000\\
+mf24 hl1 & 0.55 & [-0.88, 1.92] & 1.0000\\
+mf24 nohello & 1.49 & [-1.09, 4.15] & 1.0000\\
+mf96 base & 1.86 & [0.43, 3.30] & 0.0984\\
+mf144 base & 2.68 & [1.38, 3.95] & 0.0017\\\bottomrule\end{tabular}
+\end{table}
+The observed advantage increases across the three base traffic settings, but only mf144 meets the scenario-level adjusted criterion. Traffic intensity and source count vary together; no interaction test establishes a causal load effect.
+
+\subsection{Source-routing control: duplication versus replacement under matched forwarding}\label{sec:src}
+This control was added in version~4.3 in response to the review finding that BSE could not separate the forwarding mechanism from the strategy (Section~\ref{sec:protocol} gives the predeclared design; the status is confirmatory for the primary contrast and secondary family, exploratory otherwise, Table~\ref{tab:evidence}). All 840 runs (20 seeds $\times$ 7 scenarios $\times$ 6 arms) completed; the stopping rule was not needed. About 6\% of messages have no primary-route estimate $P$ and use stock AODV in every arm. Tables~\ref{tab:srcarms} and~\ref{tab:srccontrasts} give the pooled results.
+
+\textbf{Strategy under matched forwarding.} In the predeclared primary contrast, duplication delivered 0.99 percentage points less than replacement when both source-route every primary packet (LT+E1/SR minus BS+E1/SR: $-0.99$, 95\% CI $-1.43$ to $-0.60$, $p<0.001$ by the permutation test; replacement better in 17 of 20 seeds). By the predeclared reading rule, the replacement advantage is therefore not an artefact of bypassing AODV for the kept primary. The exploratory repeat of the BSE contrast with AODV primaries on the fresh seeds gave $-1.11$ points ($-2.19$ to $0.00$, unadjusted $p=0.071$), close to the $-1.17$ of BSE, and the interaction between forwarding mechanism and strategy was $-0.12$ points ($-1.14$ to $+0.96$). The interval of the interaction is about $\pm1$ point wide, so a forwarding-dependent difference of that size cannot be excluded; non-significance is not equivalence.
+
+\textbf{Forwarding mechanism} (Figure~\ref{fig:srcarms}). Source routing alone, without any protection, raised pooled timely delivery from 65.31\% to 84.81\% (SR-PO minus PO: $+19.50$ points, 95\% CI $+16.35$ to $+22.97$, Holm $p<0.001$, positive in all 20 seeds); the post-hoc per-scenario differences ranged from $+13.7$ to $+24.6$ points (Table~\ref{tab:srcscen} and \texttt{docs/28\_srctrl\_posthoc.md}). Source-routing every primary delivered more than protecting selected messages with source-routed alternatives under AODV primaries (84.81\% against 72.61\% for LT+E1 and 73.73\% for BS+E1). This effect is much larger than any effect of protection in this paper. It follows that the gains over stock AODV reported in earlier sections (for instance $+7.16$ points of LT+E1 over PO in VAL10, and $+7.30$ for LT+E1 and $+8.42$ for BS+E1 over PO in SRC) combine the protective effect with the effect of sending the alternative packet without AODV route discovery; they are not estimates of the value of protection against a primary forwarded in the same way. The comparisons that hold the forwarding structure fixed (LT+E1 against random selection, LT and BS in VAL10; replacement against duplication in BSE and SRC) are not affected by this reading.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.62\linewidth]{src_arms.pdf}
+\caption{SRC control: timely delivery of the primary-only, duplication (LT+E1) and replacement (BS+E1) arms when the primary packet uses stock AODV and when it uses a source route (20 seeds, seven scenarios, equal scenario weights; Tables~\ref{tab:srcarms} and~\ref{tab:srccontrasts}).}\label{fig:srcarms}
+\end{figure}
+
+\textbf{Value of protection under matched forwarding.} Relative to the source-routed primary-only arm, protection added $+1.56$ points for duplication ($+1.14$ to $+1.95$, Holm $p<0.001$) and $+2.55$ points for replacement ($+1.97$ to $+3.01$, Holm $p<0.001$). These are the effects of E1-triggered protection that are free of the AODV-bypass component, and they are smaller than the effects against stock AODV by a factor of about three to five.
+
+\textbf{Load dependence (exploratory and post-hoc).} The pooled advantage of replacement is produced mainly at higher loads (Table~\ref{tab:srcscen}). In the five mf24 scenarios the contrast was between $+0.06$ and $+1.35$ points in favour of duplication, none supported after the Holm correction over seven scenarios (the smallest Holm $p$ is 0.14, localized congestion); in mf96 it was $-2.92$ points ($-4.07$ to $-1.78$, Holm $p<0.001$) and in mf144 $-6.52$ points ($-8.15$ to $-5.02$, Holm $p<0.001$). Post-hoc, duplication relative to source-routed primary-only was $-0.45$ points in mf96 ($-1.59$ to $+0.60$) and $-3.40$ points in mf144 ($-4.41$ to $-2.51$, lower in all 20 seeds), whereas replacement was $+2.47$ and $+3.13$ points. At light load both strategies improved on SR-PO by similar amounts (Table~\ref{tab:srcmeans}); at high load the extra copy competes with the primary traffic for the channel, consistent with the externality measurements of Section~\ref{sec:i7} (a mechanism that was not isolated here). Replacement used $2.33$ s/run ($+2.02$ to $+2.67$) less accounted airtime than duplication under matched forwarding and $1.62$ s/run ($+1.21$ to $+2.09$) less under AODV primaries.
+
+\textbf{Limits.} SRC has 20 seeds and resolves differences of about one point; source routes follow the estimate $P$ computed from reported state and are not repaired en route; and the control does not include a budget-matched random arm under matched forwarding, so the value of risk-based selection itself (as opposed to random selection) is supported only under AODV primaries (VAL10 and BSE). The size of the forwarding effect is specific to this simulator, in which a large part of the stock-AODV loss occurs before any MAC transmission (Section~\ref{sec:i5}) and the source-routed packets depend on the flooded state reports that every arm transmits; it does not show that source routing outperforms reactive routing in general.
+
+
+\begin{table}[!htbp]
+\caption{SRC: pooled mean timely delivery and cost per arm (20 seeds, seven scenarios, equal scenario weights). ``Source-routed primary'' is the share of messages whose primary packet was sent as a source route (messages without an estimate $P$ fall back to AODV; for BS+E1/SR replaced messages have no primary). Accounted airtime as in Table~\ref{tab:cost}.}
+\label{tab:srcarms}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule Arm & Timely (\%) & Copies/msg & Repl./msg & Source-routed primary & Airtime (s/run)\\
+\midrule
+PO & 65.31 & 0.0000 & 0.0000 & 0.000 & 14.266\\
+SR-PO & 84.81 & 0.0000 & 0.0000 & 0.937 & 16.478\\
+LT+E1 & 72.61 & 0.1266 & 0.0000 & 0.000 & 17.144\\
+BS+E1 & 73.73 & 0.0000 & 0.1403 & 0.000 & 15.520\\
+LT+E1/SR & 86.37 & 0.1261 & 0.0000 & 0.935 & 18.890\\
+BS+E1/SR & 87.36 & 0.0000 & 0.1248 & 0.809 & 16.565\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{SRC paired contrasts in percentage points of timely delivery (seed-level, equal scenario weights, 20 seeds; bootstrap 95\% intervals). The primary contrast is a single predeclared test; the secondary family is Holm-adjusted over three tests; the exploratory contrasts are unadjusted. Permutation $p$-values have a Monte Carlo floor of $5\times10^{-5}$.}
+\label{tab:srccontrasts}
+\centering\small
+\begin{tabular}{lrrl}
+\toprule Contrast & Mean & 95\% CI & $p$\\
+\midrule
+\multicolumn{4}{l}{\emph{Primary (matched forwarding)}}\\
+LT+E1/SR minus BS+E1/SR & $-$0.99 & [$-$1.43, $-$0.60] & 0.0002\\
+\multicolumn{4}{l}{\emph{Secondary (Holm)}}\\
+SR-PO minus PO & $+$19.50 & [$+$16.35, $+$22.97] & 0.0001\\
+LT+E1/SR minus SR-PO & $+$1.56 & [$+$1.14, $+$1.95] & 0.0001\\
+BS+E1/SR minus SR-PO & $+$2.55 & [$+$1.97, $+$3.01] & 0.0001\\
+\multicolumn{4}{l}{\emph{Exploratory}}\\
+LT+E1 minus BS+E1 (AODV primary) & $-$1.11 & [$-$2.19, $+$0.00] & 0.0710\\
+Interaction (forwarding $\times$ strategy) & $-$0.12 & [$-$1.14, $+$0.96] & 0.8254\\
+LT+E1 minus PO & $+$7.30 & [$+$5.75, $+$9.10] & $<0.0001$\\
+BS+E1 minus PO & $+$8.42 & [$+$6.49, $+$10.59] & $<0.0001$\\
+LT+E1/SR minus LT+E1 & $+$13.76 & [$+$11.73, $+$15.90] & $<0.0001$\\
+BS+E1/SR minus BS+E1 & $+$13.63 & [$+$11.35, $+$16.03] & $<0.0001$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{SRC by scenario, percentage points (20 seeds). LT+E1/SR minus BS+E1/SR is the exploratory per-scenario version of the primary contrast (Holm over seven). The two right columns are post-hoc paired contrasts with source-routed primary-only (unadjusted bootstrap 95\% intervals; written after the predeclared analysis was seen).}
+\label{tab:srcscen}
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrr@{}}
+\toprule Scenario & LT+E1/SR $-$ BS+E1/SR & Holm $p$ & 95\% CI & LT+E1/SR $-$ SR-PO & BS+E1/SR $-$ SR-PO\\
+\midrule
+mf24 base & $+$0.17 & 1.0000 & [$-$0.29, $+$0.66] & $+$3.24 [$+$2.59, $+$3.90] & $+$3.07 [$+$2.28, $+$3.87]\\
+mf24 zone8 & $+$1.35 & 0.1365 & [$+$0.26, $+$2.60] & $+$3.35 [$+$2.33, $+$4.42] & $+$2.01 [$+$1.17, $+$2.82]\\
+mf24 hm & $+$0.55 & 0.8784 & [$-$0.16, $+$1.44] & $+$5.97 [$+$5.06, $+$6.90] & $+$5.42 [$+$4.64, $+$6.23]\\
+mf24 hl1 & $+$0.38 & 1.0000 & [$-$0.34, $+$1.10] & $+$1.69 [$+$1.02, $+$2.44] & $+$1.32 [$+$1.03, $+$1.59]\\
+mf24 nohello & $+$0.06 & 1.0000 & [$-$0.18, $+$0.31] & $+$0.50 [$+$0.20, $+$0.79] & $+$0.44 [$+$0.24, $+$0.67]\\
+mf96 base & $-$2.92 & 0.0009 & [$-$4.07, $-$1.78] & $-$0.45 [$-$1.59, $+$0.60] & $+$2.47 [$+$0.84, $+$3.83]\\
+mf144 base & $-$6.52 & 0.0007 & [$-$8.15, $-$5.02] & $-$3.40 [$-$4.41, $-$2.51] & $+$3.13 [$+$1.75, $+$4.30]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{SRC: mean timely delivery (\%) per arm and scenario (descriptive; 20 seeds).}
+\label{tab:srcmeans}
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule Arm & mf24 base & zone8 & hm & hl1 & nohello & mf96 base & mf144 base\\
+\midrule
+PO & 71.99 & 52.50 & 63.60 & 77.51 & 73.42 & 61.28 & 56.85\\
+SR-PO & 89.37 & 75.36 & 84.70 & 91.19 & 92.19 & 85.91 & 74.95\\
+LT+E1 & 80.18 & 61.33 & 70.26 & 82.72 & 83.14 & 68.59 & 62.07\\
+BS+E1 & 79.83 & 60.98 & 73.55 & 84.73 & 83.58 & 69.49 & 63.92\\
+LT+E1/SR & 92.61 & 78.72 & 90.67 & 92.88 & 92.69 & 85.45 & 71.55\\
+BS+E1/SR & 92.44 & 77.37 & 90.12 & 92.51 & 92.64 & 88.38 & 78.08\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\subsection{Practical interpretation of effect sizes}
+\label{sec:effects}
+A difference of one percentage point corresponds to ten additional on-time messages per 1,000 generated messages. In these terms LT+E1 delivered about 26 more messages on time per 1,000 than copy-count-matched random selection, 34 more than LT and 72 more than primary-only forwarding (VAL10 pooled values in Section~\ref{sec:val}). Relative to the pooled primary-only value of 67.40\%, the 7.16-point gain over PO is a 10.6\% relative improvement, and the 3.36-point gain over LT (71.20\%) is 4.7\%. Per extra copy, LT+E1 (0.1332 copies per message) gained about 0.54 on-time messages per copy relative to PO, against about 0.17 for always-copy (0.4993 copies per message, gain 8.41 points); LT+E1 therefore retained about 85\% of the always-copy gain over PO with about 27\% of its copies, while always-copy remained 1.24 points higher in the pooled average (and lower in the two highest-load scenarios). In BSE, replacement delivered 12 more on-time messages per 1,000 than duplication (a 1.6\% relative gain over 71.61\%) and used 1.28 s/run less accounted airtime, 7.6\% of the 16.75 s/run of duplication. These are pooled values; per-copy figures divide pooled gains by message-weighted copy counts and are descriptive. Whether a gain of this size matters depends on the application: for an urgent status message, 34 additional on-time messages per 1,000 is a modest but not negligible reduction of missed deadlines (from 288 to 254 per 1,000 relative to LT), whereas differences of about one point are comparable in size to the interval half-width of the control experiment and should not be interpreted individually.
+
+\subsection{Post-hoc predictive and statistical checks}\label{sec:posthoc}
+Offline feature-subset models were fitted on FIT5 and evaluated on 122,873 routed primary-only messages from 20 independent TEST7 seeds (5181--5200). The full-model refit reproduced the frozen coefficients exactly. Table~\ref{tab:offline} shows that hop count and routing state account for most discrimination; queue, age and channel features provide a modest incremental gain. Full minus hop-plus-routing AUC was 0.014 (seed-paired CI: 0.008--0.019). No alternative model was deployed in the simulator.
+\begin{table}[!htbp]
+\caption{Post-hoc offline prediction on TEST7; not network-level ablation.}\label{tab:offline}
+\centering\small\begin{tabular}{lrr}\toprule Features & ROC AUC & Brier skill\\\midrule
+Hop only & 0.728 & 0.140\\Routing only & 0.612 & 0.046\\Queue only & 0.548 & -0.019\\Hop + routing & 0.750 & 0.175\\Hop + routing + queue & 0.753 & 0.179\\Full E1 & 0.762 & 0.179\\\bottomrule\end{tabular}
+\end{table}
+On 206,000 E1-eligible messages from the 301 VAL10 LT+E1 runs, observed primary misses were 31.37\% and mean predicted risk was 34.10\%. AUC was 0.865, Brier score 0.1357, Brier skill 0.370 and calibration slope 1.60. Precision and recall at 0.5 were 0.778 and 0.533. The score was too moderate at the extremes; Brier skill was 0.013 in hl1 and -0.091 in nohello. These labels are primary outcomes in the same duplication runs, not intervention-free counterfactual outcomes. The pooled descriptive analysis weights messages, unlike the seed-level delivery analysis. Neither the score nor threshold was changed.
+
+\begin{table}[!htbp]
+\caption{Reliability bins of E1 on the 206,000 eligible messages of the 301 VAL10 LT+E1 runs (descriptive, message-weighted; bin $(a,b]$ contains predicted risks above $a$ and up to $b$; no eligible message has predicted risk of 0.1 or less). Observed is the share whose primary packet missed the 2-s deadline in the same run. The counts are those plotted in Figure~\ref{fig:calibration}.}
+\label{tab:calbins}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule Predicted-risk bin & Messages & Mean predicted & Observed\\
+\midrule
+(0.1, 0.2] & 84,379 & 0.142 & 0.058\\
+(0.2, 0.3] & 39,366 & 0.277 & 0.166\\
+(0.3, 0.4] & 9,609 & 0.349 & 0.339\\
+(0.4, 0.5] & 28,425 & 0.463 & 0.544\\
+(0.5, 0.6] & 9,751 & 0.546 & 0.604\\
+(0.6, 0.7] & 16,236 & 0.656 & 0.776\\
+(0.7, 0.8] & 8,173 & 0.751 & 0.817\\
+(0.8, 1.0] & 10,061 & 0.871 & 0.920\\
+All bins & 206,000 & 0.341 & 0.314\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=6cm,y=5cm]
+\draw[->] (0,0)--(1.06,0) node[right]{\footnotesize Predicted};
+\draw[->] (0,0)--(0,1.08) node[above]{\footnotesize Observed};
+\foreach \x in {0,0.2,0.4,0.6,0.8,1}{\draw (\x,0)--(\x,-.015) node[below]{\scriptsize\x};\draw (0,\x)--(-.015,\x) node[left]{\scriptsize\x};}
+\draw[dashed,gray] (0,0)--(1,1);
+\draw[blue,thick] plot coordinates {(.142,.058) (.277,.166) (.349,.339) (.463,.544) (.546,.604) (.656,.776) (.751,.817) (.871,.920)};
+\foreach \x/\y in {.142/.058,.277/.166,.349/.339,.463/.544,.546/.604,.656/.776,.751/.817,.871/.920}{\fill[blue] (\x,\y) circle (1.5pt);}
+\end{tikzpicture}
+\caption{Descriptive reliability diagram on VAL10 LT+E1 eligible messages. Dashed line denotes ideal calibration; points are bin means; bin counts are in Table~\ref{tab:calbins} (smallest bin 8,173 messages, largest 84,379).}\label{fig:calibration}\end{figure}
+Paired $t$ and Wilcoxon sensitivity tests agreed with the primary sign-flip analysis for RND, LT and PO (Wilcoxon $p=5.9\times10^{-7}$, $4.4\times10^{-9}$ and $4.3\times10^{-12}$ respectively; seed-level skewness -0.01, 0.25 and 0.47). These are post-hoc sensitivity checks, not a replacement for the original multiplicity-adjusted inference.
+
+\section{Discussion}
+\textbf{Answer to the central question.} Messages at risk can be identified better by a score that combines observable route, queue, age and channel state than by link lifetime alone, and an alternative route is better used to replace the primary than to accompany it, in the evaluated simulator. The original motivation was reliability under changing topology and the cost of unnecessary duplication, with an alternative route that is feasible within the deadline and longer-lived than the primary. The experiments show that the lifetime rule is precise but incomplete (Section~\ref{sec:i1}): mobility prediction identifies links close to failure, while route discovery, stale routing state and congestion cause loss independently of whether the geometric link remains in range. Several single-signal remedies did not work (Sections~\ref{sec:i2}--\ref{sec:i5}), which led to E1. E1 extends detection with observed route, queue, age and channel features; it does not repair AODV or guarantee a backup path. Its benefit over copy-count-matched random selection and over LT is supported by the predeclared pooled comparisons (Section~\ref{sec:val}); the match is an important control against attributing an improvement solely to sending more packets. In practical terms the gain over LT corresponds to about 34 more on-time messages per 1,000 (Section~\ref{sec:effects}). Calibration is imperfect (Table~\ref{tab:calbins}): E1 is a ranking score, and its probabilities were too moderate at the extremes.
+
+\textbf{Duplication or replacement.} Replacing the primary with the alternative delivered more than adding it as a copy, with less accounted airtime, in BSE and again, with the forwarding mechanism equalized, in SRC (Sections~\ref{sec:bse} and~\ref{sec:src}). The advantage is concentrated at the two highest loads; in light load the strategies cannot be told apart with the available seeds. Relative to protection-free forwarding of the same kind, replacement helped in all seven scenarios, whereas duplication harmed delivery at the highest load (post-hoc). We interpret this as evidence that the extra copy has a cost that is absent under replacement, and that this cost grows with load; we did not isolate the mechanism.
+
+\textbf{The forwarding mechanism dominates.} The most consequential result of the control is not the strategy comparison but the size of the forwarding effect: source-routing the primary packet along a report-based route estimate raised timely delivery by 19.5 points over stock AODV, much more than any protection decision. Part of the gains attributed to alternative-route protection against the PO baseline in earlier sections therefore reflects the avoidance of AODV route discovery by the alternative packet, as the diagnosis of Section~\ref{sec:investigation} (I1, I5) already suggested: in the diagnostic runs most losses of stock AODV occurred before any MAC transmission (30.3 of 34.8 percentage points in mf24 base). The conclusions of this paper about alternative-route protection should be read as conclusions about selection and use of alternatives among arms with the same forwarding structure, and about the added value of protection over source-routed forwarding (+1.6 and +2.6 points), not as a claim that protection is the main lever for timeliness in FANETs with AODV. Whether a source-routed primary of this kind is realizable, because it assumes timely state reports and does not repair routes, is outside this study.
+
+The results also explain why some theoretically appealing components did not differentiate the original policy. The per-hop condition is logically less restrictive than requiring each link to survive for the full route duration, but the 1-s mobility margin and millisecond-scale predicted delivery time made those checks identical in the tested configurations. More detailed service-time estimation improved bias without a reliable reduction of absolute prediction error; shorter reporting intervals introduced overhead. Those observations constrain the contribution to the evaluated combination and the added trigger, rather than ascribing gain to per-hop survival or mobility diversity individually.
+
+Diagnostic logs indicate that about 20\% of LT copies share at least one relay. At mf144, copy failure rates with and without shared relays were approximately 0.417 and 0.419; under path-targeted background traffic they differed (0.63 versus 0.35). These descriptive comparisons neither establish nor exclude a structural-diversity effect. Per-hop and whole-route checks agreed on 712,800 decisions. The margin rejected 14--15\% of LT-flagged messages in two examined settings; neither margin nor deadline gate was independently removed.
+
+\subsection{Threats to validity and scope}\label{sec:threats}
+First, external validity is limited by design. The evaluation uses a single simulator, 15 mobile nodes in a $700\times700\times150$ m volume, one gateway as the only destination identity, IEEE 802.11b at 2 Mbps, a calibrated propagation setting, AODV as the primary protocol, a single Gauss--Markov mobility family, one 2-s deadline and 512-byte messages. The relatively high simulated transmit power reproduces the intended connectivity scale and is not a recommendation for real UAV hardware, and the observed unit-disc graph does not perfectly match interference-dependent PHY reception. The seven scenarios vary traffic, mobility speed and AODV timer settings but are one fixed set; scenario heterogeneity is large (primary-only timely delivery ranges from 52\% to 79\% across them, Table~\ref{tab:scenarioresults}), and the benefit of protection depends on load: always-copy outperforms E1-guided duplication at light load and underperforms it at the two highest loads. The E1 coefficients were estimated in this environment and are not claimed to transfer to other network sizes, radios, deadlines or routing protocols; a transfer would require refitting and revalidation. Alternative packets are forwarded by explicit source routes without en-route repair, which idealizes a deployable header and route-error mechanism (the SRC control equalizes forwarding but does not make it realistic). Results from real flights, other network sizes, a second simulator or other primary protocols are not available, and the SRC experiment has 20 seeds.
+
+Second, forwarding of alternatives uses explicit source routes while the primary of LT+E1 and BS+E1 uses native reactive AODV, so part of the benefit of any alternative packet may come from skipping AODV/ARP route discovery rather than from protection as such. The SRC control (Section~\ref{sec:src}) addresses this by source-routing the primary as well, so that duplication and replacement share a forwarding mechanism; it does so with 20 seeds, source routes without en-route repair, and a primary route estimate that is not always the route AODV would have chosen, and it cannot separate the benefit of a particular selected route from the benefit of the forwarding mechanism in the original arms. Equal action count is not equal airtime.
+
+
+Third, the final validation pools repeated scenarios by seed and is powered to detect effects around two percentage points at that pooled level. Individual scenario contrasts are much less precise. Models and scenario definitions were selected using earlier development evidence; independent seeds mitigate data reuse for the final inferential tests but do not imply independent design discovery. E1's coefficients are specific to the data-generation environment.
+
+Fourth, no final factorial ablation assigns the pooled improvement to per-hop survival, the deadline gate, the mobility margin, or any particular E1 feature. The observed margin redundancy, unsuccessful alternative triggers and incomplete root-cause diagnosis of AODV losses are retained as limitations. Offline feature-subset comparisons measure prediction, not closed-loop network performance. The literature search was targeted; some relevant studies were available only through abstracts or summaries (AOMDV, SMR, CCAT, PAP, JPE and the survey chapter by Wang et al. were not read in full), and a universal novelty claim cannot be supported. Our inference concerns the implemented method and controlled comparisons.
+
+A reported code audit found no temporal leakage in the inspected decision paths: other-node features use received reports, diagnostic true-state fields are excluded, and training labels come from primary-only runs. This is not a formal proof. Reports are 48-byte broadcast frames with rebroadcasts; source-routed frames use the same Wi-Fi queues and retries. Source-routed packets carry a fixed 28-byte payload field (message identifier, copy flag, hop count, position index, a route of up to 12 entries, generation time), so their size does not grow with route length (observed maximum nine nodes); this layout was read from the implementation and is a simulation convention, not a deployable header design. Decision computation takes zero simulated time; CPU cost and energy are not evaluated.
+
+Future work may evaluate the forwarding confound further with larger samples (SRC resolves effects of about one point only), add route repair for explicit source routes, compare equal-airtime policies, independently ablate feasibility gates, and evaluate larger networks, alternative deadlines and radio settings, real computation cost and energy. A standalone replacement protocol could be compared against published multipath routing protocols such as AOMDV or SMR, which were not implemented here.
+
+\section{Conclusion}
+We asked how messages at risk of delivery failure can be identified and how an alternative route should be used to protect them. Trace-based diagnosis showed that a lifetime-based trigger is precise but detects only a minority of failures, and that several single-signal alternatives and delay estimators did not improve it. E1, a locally observable failure-probability score, improved timely delivery relative to copy-count-matched random selection (+2.58 points) and LT (+3.36 points) in a frozen validation, with fewer copies than always-copy but lower pooled delivery. Under the same trigger and candidate rules, replacing the primary delivered 1.17 points more than duplicating it on fresh seeds and 0.99 points more with the forwarding mechanism equalized, with less accounted airtime; the advantage is concentrated at high load. The control also showed that source-routing every primary packet raised timely delivery by 19.5 points over stock AODV, so earlier gains against stock AODV combine protection with bypassing AODV route discovery, and the effect of protection on top of source-routed forwarding is smaller (+1.6 points for duplication, +2.6 points for replacement). These findings support failure-aware alternative-route decisions, with replacement preferred to duplication in this simulator, rather than a claim that duplication is necessary or that protection is the dominant lever for timeliness. They do not establish universal replacement superiority, independent benefits of every gate, the value of risk-based selection under matched forwarding, or performance against published multipath protocols, none of which was implemented. The scope is the evaluated simulator, scenarios and communication-cost definition.
+
+\section*{Reproducibility}
+The evaluations use Python and ns-3.44 (package \texttt{ns3==3.44.post0}); MATLAB is not required. A separate reproducibility package (stored results of about 1.2\,GB, therefore not part of the manuscript ZIP) contains the frozen configurations and E1 coefficients, the seed pools, the predeclared designs including amendment A1 and the SRC design, the stored per-message results of VAL10 (2,408 runs), of the BSE experiment (1,204 runs including BS+RND) and of the SRC control (840 runs), the raw simulator traces of VAL10 and BSE (those of the SRC runs, 207\,MB, are kept but are not needed by any table), the simulation and analysis scripts, the freeze manifests with verification scripts, and the notebook \texttt{FANET\_LT\_E1\_Reproduction\_v4\_3.ipynb}. The manuscript ZIP contains the small supplementary reports and the BSE and SRC code and designs. The SRC experiment is defined by \texttt{docs/\allowbreak{}28\_\allowbreak{}srctrl\_\allowbreak{}design\_\allowbreak{}predeclared.md}, \texttt{strat28.py}, \texttt{suite28.py}, \texttt{pools28.py}, \texttt{analysis28.py} (predeclared analysis) and \texttt{analysis28\_\allowbreak{}posthoc.py} (post-hoc per-scenario contrasts), with results in \texttt{docs/\allowbreak{}28\_\allowbreak{}srctrl\_\allowbreak{}results.md}, \texttt{docs/\allowbreak{}28\_\allowbreak{}srctrl\_\allowbreak{}cells.csv} and \texttt{docs/\allowbreak{}28\_\allowbreak{}srctrl\_\allowbreak{}posthoc.md}.
+
+What was checked, in a clean Python 3.12 environment on a Linux workstation (the Google Drive mount of the notebook was replaced by a test stub; this is not the Google Colab service): the 43 files frozen before VAL10 matched their recorded SHA-256 hashes; the BSE and SRC files matched their manifests; 10 of 10 re-run VAL10 jobs, 12 of 12 re-run BSE jobs, covering all seven scenarios, and 12 of 12 re-run SRC jobs, covering all six arms and all seven scenarios, were identical, message by message, to the stored results; regenerating the VAL10 tables from the stored data gave files identical to the reported ones, and the BSE tables, the BS+RND control, the post-hoc message-level table, the offline feature comparison and the calibration and sensitivity report regenerated byte for byte. In an earlier test of the notebook, a re-simulation of the 344-job mf24-base scenario of VAL10 matched all 43 stored seed-level results. Scripts recomputed every numeric cell of the VAL10 and BSE tables (Tables~\ref{tab:main}, \ref{tab:scenarioresults}, \ref{tab:cost} and \ref{tab:offline} and the two BSE tables) and the frozen coefficients of Appendix~\ref{app:model}, the four SRC tables and the numbers quoted in Section~\ref{sec:src}, the numbers quoted in Section~\ref{sec:investigation}, the effect-size arithmetic and the calibration counts from the stored files and compared them with the manuscript. Before the first SRC run, the strategy code was tested for identity: the unchanged strategies LT+E1 and BS+E1 reproduced stored BSE runs exactly (seed 5401, mf24 base), and the three new arms behaved as designed on a development seed.
+
+The notebook installs the package versions of the verified run (\texttt{ns3==3.44.post0} with cppyy 3.5.0, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, matplotlib 3.11.2, scikit-learn 1.10.0; file \texttt{requirements-tested.txt}) and prints a warning if it has to fall back to other versions.
+
+What was not checked: the notebook has not been executed on the actual Google Colab service; the complete re-simulation of all VAL10 runs and of the BSE and SRC runs was not repeated; the claims of Section~\ref{sec:related-status} about related work rest on the reading described there, and AOMDV, SMR, CCAT, PAP, JPE and the book chapter of Wang et al. were not read in full. Chronology of the files: the BSE design file and code were hashed before the 903 primary runs; amendment A1 (BS+RND, written after the primary result was known) then changed three code files and appended a section to the design file, and the pre-amendment code files were not archived, so their unchanged behaviour rests on the re-run of stored jobs. The SRC design, strategy, suite and pool files were hashed before the first SRC run; the SRC analysis script was hashed while the run was in progress and before any result was looked at; the post-hoc script and every statement labelled post-hoc were written after the predeclared SRC results were known. The artifacts are made available in the GitHub repository named in the Data Availability Statement; no DOI is claimed.
+
+
+\section*{Author Contributions}
+Conceptualization, H.H.F.; methodology, H.H.F.; software, H.H.F.; validation, H.H.F.; formal analysis, H.H.F.; investigation, H.H.F.; writing---original draft preparation, H.H.F.; writing---review and editing, H.H.F.; visualization, H.H.F.; supervision, W.A.-E. All authors have read and agreed to the submitted version of the manuscript.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Data Availability Statement}
+The code, configurations, seed pools, predeclared designs, analysis scripts and verification scripts described in the Reproducibility section are available at \url{https://github.com/Hvlv/Failure-Aware-Alternative-Route-Protection-in-Flying-Ad-Hoc}. Large raw simulator traces that are not part of the repository are available from the corresponding author on request.
+
+\section*{Conflicts of Interest}
+The authors declare no conflicts of interest.
+
+\ifmdpiformat\appendixtitles{yes}\appendixstart\appendix\else\appendix\fi
+\section{Frozen E1 model parameters}
+\label{app:model}
+\begin{table}[H]
+\caption{E1 standardization and coefficients, rounded for reporting; use the full-precision archived JSON when reproducing decisions. The unpenalized intercept is $-0.733430$.}
+\small\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule Feature & $\mu$ & $\sigma$ & $w$\\
+\midrule
+Hops & 2.136911 & 1.115515 & 0.857069\\
+Sum queue & 0.975117 & 4.617436 & -0.072039\\
+Max queue & 0.875359 & 3.981210 & 0.238387\\
+Source flag & 0.090904 & 0.287472 & -0.520880\\
+Relay flag & 0.080000 & 0.271293 & 0.044255\\
+Graph fallback & 0.104342 & 0.305703 & 0.694391\\
+Mean report age & 0.416493 & 0.432685 & 0.080062\\
+Max busy estimate & 0.296387 & 0.188067 & -0.008697\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Reading the coefficients}
+The weights belong to standardized features: each is the change in the log-odds of a deadline miss per standard deviation of the feature with the other seven held fixed. They are not marginal effects, and several features are strongly correlated, so single weights should not be read as causal. The following is descriptive and was computed from the 35,125 routed training messages (miss rate 0.348) without refitting; the full correlation matrix is in \texttt{docs/29\_e1\_\allowbreak feature\_\allowbreak correlation.md}. Hop count has the strongest association with a miss on its own ($r=0.42$) and the largest weight ($+0.857$); a longer route has more transmissions and more chances for an AODV state change or a mobility break (a plausible reading, not tested here). Hop count and mean report age correlate at $0.71$, because a longer route averages more reports, so the small age weight ($+0.080$) does not show that report age is unimportant. Sum and maximum queue length are nearly the same quantity ($r=0.98$) and receive weights of opposite sign ($-0.072$ and $+0.238$); the pair works as the maximum with a small correction and neither sign has a separate meaning. The source flag (no valid AODV entry at the source) has a negative weight ($-0.521$) although it is positively associated with a miss by itself ($r=+0.15$). The reason is that it never occurs without the graph fallback ($r=0.93$; all 3{,}193 messages with the flag also used the fallback). Among messages that used the fallback, those with the flag missed less often (57.1\%) than the 472 without it (80.9\%), so the negative weight is a correction to the fallback weight ($+0.694$) within that group, not a sign that having no route is safer. The maximum busy estimate has a weight near zero ($-0.009$); it correlates with the queue lengths ($0.39$--$0.40$) and with hop count ($0.23$), so most of its information is already carried by those features. No coefficient was changed.
+
+\section{Seed pools}
+\label{app:seeds}
+\begin{table}[H]
+\caption{Seed pools and their roles. All pools are disjoint; earlier development pools (not listed) were never reused.}\label{tab:seeds}
+\small\centering
+\begin{tabular}{@{}llrl@{}}
+\toprule Pool & Seeds & $n$ & Role\\
+\midrule
+FIT5 & 5171--5176 & 6 & training of the E1 model (primary-only runs)\\
+TEST7 & 5181--5200 & 20 & offline evaluation of predictors and feature subsets\\
+TEST8 & 5211--5230 & 20 & first integration test of E1 into LT (two scenarios)\\
+TEST9 & 5231--5250 & 20 & seven-scenario study; sample-size planning\\
+VAL10 & 5301--5343 & 43 & confirmatory comparison of LT+E1 (Sections 6.2--6.5)\\
+BSE & 5401--5443 & 43 & duplication versus replacement (Section 6.6)\\
+SRC & 5501--5520 & 20 & source-routing control, six arms (Section 6.7)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Investigation register}
+\label{app:register}
+\begin{table}[H]
+\caption{Register of the investigations of Section~\ref{sec:investigation}, including those that did not lead to an adopted method. All development results are exploratory.}\label{tab:register}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.05\linewidth}p{0.22\linewidth}Yp{0.17\linewidth}@{}}
+\toprule ID & Question & Evidence & Outcome\\
+\midrule
+I1 & Why does LT leave failures unprotected? & Flag precise (96.1\% on time when copied) but flags 36.2\% of failures; 82.8\% of motion, 2.1\% of relay routing failures & Search for better detection\\
+I2 & Can routing-state or queue signals trigger protection? & RL minus LT $+3.0$ and $+2.0$ points (Holm $p=0.14$, 0.65); CQ5 not better than matched random; timer-based failure scenario raised delivery & Not adopted\\
+I3 & Does probabilistic admission beat LT at equal cost? & Conditional and marginal-utility scores below LT at LT's budget; scores rank alike (rank correlation $\geq0.9985$); fixed paced rule gained only at bg128 & Not adopted\\
+I4 & Do feasibility gates contribute independently? & Per-hop and whole-route agreed on 712,800 decisions; stricter WR-D not better & Kept as conditions; no gain claimed\\
+I5 & Can a better delay estimate expose misses? & Every miss called feasible; 30.3 of 34.8 points of loss without a MAC attempt (mf24 base); service-time estimator worse in 4 of 6 conditions & Not adopted; led to E1\\
+I6 & Why E1? & AUC $+0.025$ to $+0.077$ (TEST7); TEST8 mixed; TEST9 pooled $\approx+2.2$ points & Adopted and frozen\\
+I7 & Why does a copy cost the primary; is duplication needed? & Primary on-time $-9.9$, $-15.9$, $-16.4$ points under always-copy (mf48--mf144); BSE $+1.17$ points for replacement; SRC (matched forwarding): replacement better by $0.99$ points (95\% CI $0.60$--$1.43$), but source routing alone gave $+19.5$ points & Section~\ref{sec:src}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% Author contributions, funding, conflicts, data availability contact and ORCIDs:
+% Confirm with the authors before submitting; do not invent these statements.
+\ifmdpiformat
+\reftitle{References}
+\bibliography{sn-bibliography}
+\PublishersNote{}
+\else
+\bibliographystyle{unsrtnat}
+\bibliography{sn-bibliography}
+\fi
+\end{document}

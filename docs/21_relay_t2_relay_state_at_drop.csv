@@ -1,0 +1,5 @@
+workload,n_routing_failures_with_drop_evidence,state_IN_SEARCH,state_DOWN,state_UP,state_other,physical_path_from_relay_to_gateway_at_drop,relay_forwarded_ok_in_previous_1s,relay_forwarded_ok_in_previous_5s,median_drop_time_after_generation_s
+single,40,0.025,0.55,0.4,0.025,0.9,0.0,0.3,0.037
+mf24,486,0.051,0.148,0.393,0.407,0.877,0.257,0.389,0.707
+mf96,3947,0.24,0.095,0.369,0.295,0.932,0.355,0.472,0.033
+all,4473,0.218,0.105,0.372,0.305,0.926,0.341,0.461,0.045

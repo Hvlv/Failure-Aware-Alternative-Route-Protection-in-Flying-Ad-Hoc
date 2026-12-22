@@ -1,0 +1,5 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+hello_ch|r0|forced,576,280,354,277,3,77,271,1,,565,565,569,1,4,270,5,10,570
+hello_ch|r64|at_gen|forced,574,286,350,280,6,70,248,13,,549,531,527,19,19,243,5,48,560
+oracle|r0|forced,580,304,369,304,0,65,304,2,,578,580,578,1,0,301,2,2,580
+oracle|r64|at_gen|forced,580,304,369,304,0,65,304,13,,559,540,537,22,13,267,2,31,580

@@ -1,0 +1,146 @@
+queue_info summary rows 480 message rows 29280
+             tag         strategy  n    TDR  TDR_ci  dTDR_vs_primary  dTDR_ci  seedsBetter  seedsWorse  copies  noRoute
+q=delayed0.1|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+q=delayed0.1|r64    lifetime_rule 10 0.8656  0.0535           0.0016   0.0037            1           0     0.1   0.0574
+q=delayed0.1|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+q=delayed0.1|r64 no_shared_relays 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+q=delayed0.1|r64      spatial_sep 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+q=delayed0.1|r64    better_single 10 0.8656  0.0535           0.0016   0.0037            1           0     0.0   0.0574
+q=delayed0.5|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+q=delayed0.5|r64    lifetime_rule 10 0.8656  0.0535           0.0016   0.0037            1           0     0.1   0.0574
+q=delayed0.5|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+q=delayed0.5|r64 no_shared_relays 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+q=delayed0.5|r64      spatial_sep 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+q=delayed0.5|r64    better_single 10 0.8656  0.0535           0.0016   0.0037            1           0     0.0   0.0574
+  q=delayed1|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+  q=delayed1|r64    lifetime_rule 10 0.8656  0.0535           0.0016   0.0037            1           0     0.1   0.0574
+  q=delayed1|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+  q=delayed1|r64 no_shared_relays 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+  q=delayed1|r64      spatial_sep 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+  q=delayed1|r64    better_single 10 0.8656  0.0535           0.0016   0.0037            1           0     0.0   0.0574
+     q=ideal|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+     q=ideal|r64    lifetime_rule 10 0.8705  0.0534           0.0066   0.0126            4           2     1.1   0.0557
+     q=ideal|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+     q=ideal|r64 no_shared_relays 10 0.8623  0.0567          -0.0016   0.0140            3           2     1.0   0.0623
+     q=ideal|r64      spatial_sep 10 0.8607  0.0554          -0.0033   0.0154            3           2     1.0   0.0639
+     q=ideal|r64    better_single 10 0.8754  0.0542           0.0115   0.0124            4           0     0.0   0.0557
+     q=local|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+     q=local|r64    lifetime_rule 10 0.8705  0.0534           0.0066   0.0126            4           2     1.1   0.0557
+     q=local|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+     q=local|r64 no_shared_relays 10 0.8623  0.0567          -0.0016   0.0140            3           2     1.0   0.0623
+     q=local|r64      spatial_sep 10 0.8607  0.0554          -0.0033   0.0154            3           2     1.0   0.0639
+     q=local|r64    better_single 10 0.8754  0.0542           0.0115   0.0124            4           0     0.0   0.0557
+      q=none|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+      q=none|r64    lifetime_rule 10 0.8656  0.0535           0.0016   0.0037            1           0     0.1   0.0574
+      q=none|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+      q=none|r64 no_shared_relays 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+      q=none|r64      spatial_sep 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+      q=none|r64    better_single 10 0.8656  0.0535           0.0016   0.0037            1           0     0.0   0.0574
+     q=table|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+     q=table|r64    lifetime_rule 10 0.8705  0.0534           0.0066   0.0126            4           2     1.1   0.0557
+     q=table|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+     q=table|r64 no_shared_relays 10 0.8623  0.0567          -0.0016   0.0140            3           2     1.0   0.0623
+     q=table|r64      spatial_sep 10 0.8607  0.0554          -0.0033   0.0154            3           2     1.0   0.0639
+     q=table|r64    better_single 10 0.8754  0.0542           0.0115   0.0124            4           0     0.0   0.0557
+  q=unloaded|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+  q=unloaded|r64    lifetime_rule 10 0.8656  0.0535           0.0016   0.0037            1           0     0.1   0.0574
+  q=unloaded|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+  q=unloaded|r64 no_shared_relays 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+  q=unloaded|r64      spatial_sep 10 0.8639  0.0545           0.0000   0.0000            0           0     0.1   0.0574
+  q=unloaded|r64    better_single 10 0.8656  0.0535           0.0016   0.0037            1           0     0.0   0.0574
+             tag  helloTx  helloBytes  helloAirtime  rreqTx  rrepTx  rreqBytes  rrepBytes  discStarted  discOK  discFail  rrepLost  discLatMean  discLatP95  ctrlAirShare  bcLossShare  viewAgeMean
+q=delayed0.1|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+q=delayed0.5|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+  q=delayed1|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+     q=ideal|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+     q=local|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+      q=none|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+     q=table|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+  q=unloaded|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+             tag  sent  failed  flagged  failedFlagged  recall  precision  flagRateOk  recall@m0  flagRate@m0  recall@m0.5  flagRate@m0.5  recall@m1  flagRate@m1  recall@m2  flagRate@m2  recall@m5  flagRate@m5  recall@m10  flagRate@m10
+q=delayed0.1|r64   575      48        1              1   0.021        1.0       0.000      0.021        0.002        0.521          0.101      0.562        0.165      0.604        0.292      0.792        0.569       0.917         0.779
+q=delayed0.5|r64   575      48        1              1   0.021        1.0       0.000      0.021        0.002        0.521          0.101      0.562        0.165      0.604        0.292      0.792        0.569       0.917         0.779
+  q=delayed1|r64   575      48        1              1   0.021        1.0       0.000      0.021        0.002        0.521          0.101      0.562        0.165      0.604        0.292      0.792        0.569       0.917         0.779
+     q=ideal|r64   575      48       12              6   0.125        0.5       0.011      0.125        0.021        0.521          0.115      0.562        0.184      0.604        0.306      0.792        0.574       0.917         0.791
+     q=local|r64   575      48       12              6   0.125        0.5       0.011      0.125        0.021        0.521          0.115      0.562        0.184      0.604        0.306      0.792        0.574       0.917         0.791
+      q=none|r64   575      48        1              1   0.021        1.0       0.000      0.021        0.002        0.521          0.099      0.562        0.165      0.604        0.292      0.792        0.569       0.917         0.779
+     q=table|r64   575      48       12              6   0.125        0.5       0.011      0.125        0.021        0.521          0.115      0.562        0.184      0.604        0.306      0.792        0.574       0.917         0.791
+  q=unloaded|r64   575      48        1              1   0.021        1.0       0.000      0.021        0.002        0.521          0.099      0.562        0.165      0.604        0.292      0.792        0.569       0.917         0.779
+             tag          cause  n  flagged  missed
+q=delayed0.1|r64     range_drop 28        1      27
+q=delayed0.1|r64 collision_drop 20        0      20
+q=delayed0.1|r64           late  0        0       0
+q=delayed0.1|r64          other  0        0       0
+q=delayed0.5|r64     range_drop 28        1      27
+q=delayed0.5|r64 collision_drop 20        0      20
+q=delayed0.5|r64           late  0        0       0
+q=delayed0.5|r64          other  0        0       0
+  q=delayed1|r64     range_drop 28        1      27
+  q=delayed1|r64 collision_drop 20        0      20
+  q=delayed1|r64           late  0        0       0
+  q=delayed1|r64          other  0        0       0
+     q=ideal|r64     range_drop 28        6      22
+     q=ideal|r64 collision_drop 20        0      20
+     q=ideal|r64           late  0        0       0
+     q=ideal|r64          other  0        0       0
+     q=local|r64     range_drop 28        6      22
+     q=local|r64 collision_drop 20        0      20
+     q=local|r64           late  0        0       0
+     q=local|r64          other  0        0       0
+      q=none|r64     range_drop 28        1      27
+      q=none|r64 collision_drop 20        0      20
+      q=none|r64           late  0        0       0
+      q=none|r64          other  0        0       0
+     q=table|r64     range_drop 28        6      22
+     q=table|r64 collision_drop 20        0      20
+     q=table|r64           late  0        0       0
+     q=table|r64          other  0        0       0
+  q=unloaded|r64     range_drop 28        1      27
+  q=unloaded|r64 collision_drop 20        0      20
+  q=unloaded|r64           late  0        0       0
+  q=unloaded|r64          other  0        0       0
+                                       n  flagged  breakErrMed
+tag              kind                                         
+q=delayed0.1|r64 delay_underestimate  17        1        0.071
+                 mobility_error       11        0       -0.372
+q=delayed0.5|r64 delay_underestimate  17        1        0.071
+                 mobility_error       11        0       -0.372
+q=delayed1|r64   delay_underestimate  17        1        0.071
+                 mobility_error       11        0       -0.372
+q=ideal|r64      delay_underestimate  17        5        0.071
+                 mobility_error       11        1       -0.372
+q=local|r64      delay_underestimate  17        5        0.071
+                 mobility_error       11        1       -0.372
+q=none|r64       delay_underestimate  17        1        0.071
+                 mobility_error       11        0       -0.372
+q=table|r64      delay_underestimate  17        5        0.071
+                 mobility_error       11        1       -0.372
+q=unloaded|r64   delay_underestimate  17        1        0.071
+                 mobility_error       11        0       -0.372
+             tag   n  LTcopies  BRreplaced  bothAct  onlyLT  onlyBR  sameBackupWhenBothAct  LTrisk  LTrescued  LTtimely  BRtimely  POtimely  LTonlyBackup  LTonlyPrimary  LTboth  LTneither  discordantTimely  samePrimary
+q=delayed0.1|r64 575         1           1        1       0       0                      1       1        NaN       528       528       527             1              0       0          0                 0          575
+q=delayed0.5|r64 575         1           1        1       0       0                      1       1        NaN       528       528       527             1              0       0          0                 0          575
+  q=delayed1|r64 575         1           1        1       0       0                      1       1        NaN       528       528       527             1              0       0          0                 0          575
+     q=ideal|r64 574        11          13       11       0       2                     11      12        NaN       530       532       526             5              0       6          0                 4          572
+     q=local|r64 574        11          13       11       0       2                     11      12        NaN       530       532       526             5              0       6          0                 4          572
+      q=none|r64 575         1           1        1       0       0                      1       1        NaN       528       528       527             1              0       0          0                 0          575
+     q=table|r64 574        11          13       11       0       2                     11      12        NaN       530       532       526             5              0       6          0                 4          572
+  q=unloaded|r64 575         1           1        1       0       0                      1       1        NaN       528       528       527             1              0       0          0                 0          575
+             tag  nAll  LTeqND  LTeqSS  NDeqSS  allSame  LTbackTimely  NDbackTimely  SSbackTimely  LTtimely  NDtimely  SStimely
+q=delayed0.1|r64     1       0       0       1        0             1             0             0         1         0         0
+q=delayed0.5|r64     1       0       0       1        0             1             0             0         1         0         0
+  q=delayed1|r64     1       0       0       1        0             1             0             0         1         0         0
+     q=ideal|r64    10       4       3       5        3            10             9             8        10         9         9
+     q=local|r64    10       4       3       5        3            10             9             8        10         9         9
+      q=none|r64     1       0       0       1        0             1             0             0         1         0         0
+     q=table|r64    10       4       3       5        3            10             9             8        10         9         9
+  q=unloaded|r64     1       0       0       1        0             1             0             0         1         0         0
+             tag  hops  trueMean  hatMean    bias    mae  underShare  overShare  exactShare  corr
+q=delayed0.1|r64  1040    35.267    0.615 -34.652 34.652       0.544      0.000       0.456 0.089
+q=delayed0.5|r64  1040    35.267    0.615 -34.652 34.652       0.544      0.000       0.456 0.089
+  q=delayed1|r64  1040    35.267    0.615 -34.652 34.652       0.544      0.000       0.456 0.089
+     q=ideal|r64  1045    35.160   35.160   0.000  0.000       0.000      0.000       1.000 1.000
+     q=local|r64  1045    35.160   35.156  -0.004  0.004       0.004      0.000       0.996 1.000
+      q=none|r64  1040    35.267    0.000 -35.267 35.267       0.554      0.000       0.446   NaN
+     q=table|r64  1045    35.160   35.161   0.001  0.009       0.004      0.003       0.993 1.000
+  q=unloaded|r64  1040    35.267    0.000 -35.267 35.267       0.554      0.000       0.446   NaN

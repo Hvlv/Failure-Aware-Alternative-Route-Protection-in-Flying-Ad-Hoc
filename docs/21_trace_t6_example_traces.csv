@@ -1,0 +1,57 @@
+workload,seed,msg,primary_outcome,source_node,planned_path,event,t_since_generation_s,node,copy_flag,detail
+mf24,5001,4,lost_routing,13,,GEN,-0.0,13,0,-1
+mf24,5001,4,lost_routing,13,,IPTX,-0.0,13,0,-1
+mf24,5001,4,lost_routing,13,,IPTX,1.748,13,0,-1
+mf24,5001,4,lost_routing,13,,L3DROP,2.752,7,0,2 10.1.0.2 IN_SEARCH
+mf24,5001,4,lost_routing,13,,ACKED,2.753,13,0,7 10.1.0.2 IN_SEARCH
+mf24,5001,6,late_wait,7,,GEN,-0.0,7,0,-1
+mf24,5001,6,late_wait,7,,IPTX,-0.0,7,0,-1
+mf24,5001,6,late_wait,7,,IPTX,1.92,7,0,-1
+mf24,5001,6,late_wait,7,,IPTX,1.923,1,0,-1
+mf24,5001,6,late_wait,7,,ACKED,1.923,7,0,1 10.1.0.1 UP
+mf24,5001,6,late_wait,7,,IPTX,1.936,0,0,-1
+mf24,5001,6,late_wait,7,,ACKED,1.936,1,0,0 10.1.0.9 UP
+mf24,5001,6,late_wait,7,,IPTX,1.947,8,0,-1
+mf24,5001,6,late_wait,7,,ACKED,1.948,0,0,8 10.1.0.3 UP
+mf24,5001,6,late_wait,7,,IPTX,1.95,2,0,-1
+mf24,5001,6,late_wait,7,,ACKED,1.95,8,0,2 10.1.0.6 UP
+mf24,5001,6,late_wait,7,,IPTX,1.953,5,0,-1
+mf24,5001,6,late_wait,7,,ACKED,1.967,2,0,5 10.1.0.15 UP
+mf24,5001,6,late_wait,7,,IPDELIVER,2.397,14,0,-1
+mf24,5001,6,late_wait,7,,ACKED,2.397,5,0,14 - -
+mf24,5001,12,lost_routing,13,,GEN,-0.0,13,0,-1
+mf24,5001,12,lost_routing,13,,IPTX,-0.0,13,0,-1
+mf24,5001,12,lost_routing,13,,IPTX,1.415,13,0,-1
+mf24,5001,12,lost_routing,13,,L3DROP,2.423,7,0,2 10.1.0.2 IN_SEARCH
+mf24,5001,12,lost_routing,13,,ACKED,2.423,13,0,7 10.1.0.2 IN_SEARCH
+mf24,5001,28,lost_noroute,13,13-7-1-0-8-2-5-11-14,GEN,-0.0,13,0,-1
+mf24,5001,28,lost_noroute,13,13-7-1-0-8-2-5-11-14,IPTX,-0.0,13,0,-1
+mf24,5001,28,lost_noroute,13,13-7-1-0-8-2-5-11-14,IPTX,0.748,13,0,-1
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,GEN,0.0,4,0,-1
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,IPTX,0.0,4,0,-1
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,IPTX,0.003,8,0,-1
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,ACKED,0.003,4,0,8 10.1.0.3 UP
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,IPTX,0.005,2,0,-1
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,ACKED,0.006,8,0,2 10.1.0.4 UP
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,IPTX,0.008,3,0,-1
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,ACKED,0.008,2,0,3 10.1.0.6 UP
+mf24,5001,34,lost_mobility,4,4-8-2-3-5-11-14,MACDROP,0.056,3,0,2 5
+mf24,5001,36,lost_noroute,13,13-7-1-0-8-2-5-11-14,GEN,-0.0,13,0,-1
+mf24,5001,36,lost_noroute,13,13-7-1-0-8-2-5-11-14,IPTX,-0.0,13,0,-1
+mf24,5001,36,lost_noroute,13,13-7-1-0-8-2-5-11-14,IPTX,0.415,13,0,-1
+mf24,5001,37,lost_mobility,1,1-0-8-2-5-11-14,GEN,0.0,1,0,-1
+mf24,5001,37,lost_mobility,1,1-0-8-2-5-11-14,IPTX,0.0,1,0,-1
+mf24,5001,37,lost_mobility,1,1-0-8-2-5-11-14,MACDROP,0.031,1,0,2 4
+mf24,5001,64,late_wait,8,,GEN,-0.0,8,0,-1
+mf24,5001,64,late_wait,8,,IPTX,-0.0,8,0,-1
+mf24,5001,64,late_wait,8,,IPTX,3.467,8,0,-1
+mf24,5001,64,late_wait,8,,IPTX,3.472,10,0,-1
+mf24,5001,64,late_wait,8,,ACKED,3.472,8,0,10 10.1.0.2 UP
+mf24,5001,64,late_wait,8,,IPTX,3.484,1,0,-1
+mf24,5001,64,late_wait,8,,ACKED,3.484,10,0,1 10.1.0.14 UP
+mf24,5001,64,late_wait,8,,IPTX,3.487,13,0,-1
+mf24,5001,64,late_wait,8,,ACKED,3.487,1,0,13 10.1.0.12 UP
+mf24,5001,64,late_wait,8,,IPTX,3.489,11,0,-1
+mf24,5001,64,late_wait,8,,ACKED,3.49,13,0,11 10.1.0.15 UP
+mf24,5001,64,late_wait,8,,IPDELIVER,3.492,14,0,-1
+mf24,5001,64,late_wait,8,,ACKED,3.492,11,0,14 - -

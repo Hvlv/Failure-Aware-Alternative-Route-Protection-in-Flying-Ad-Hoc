@@ -1,0 +1,9 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+mac=2M|ph0|ifs0|r0,1,0,0,1,0,0,1,1,0,1,1
+mac=2M|ph0|ifs0|r64,10,4,3,5,3,10,9,8,10,9,9
+mac=3M|ph40|ifs58|r0,2,0,0,2,0,1,2,2,1,2,2
+mac=3M|ph40|ifs58|r64,10,6,4,5,4,9,8,8,9,8,8
+mac=3M|r0,1,0,0,1,0,0,1,1,0,1,1
+mac=3M|r64,12,6,4,7,4,12,11,10,12,11,10
+mac=6M|r0,2,0,0,2,0,1,2,2,1,2,2
+mac=6M|r64,13,6,5,7,4,13,12,11,13,12,11

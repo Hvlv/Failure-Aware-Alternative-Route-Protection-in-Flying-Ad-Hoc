@@ -1,0 +1,11 @@
+workload,scenario,feature,messages,flag_rate,recall_of_primary_failures,precision,extra_flags_not_in_LT_per_msg,primary_fail_share_among_extra,copy_rescue_rate_among_extra_with_feasible_backup,extra_copies_per_msg_if_flag_used
+mf24,base,f_D,6595,0.091,0.199,0.453,0.0911,0.454,0.445,0.0412
+mf24,base,f_RL,6595,0.094,0.2,0.443,0.0925,0.439,0.415,0.0453
+mf24,base,f_RLo,6595,0.064,0.187,0.606,0.0632,0.602,0.407,0.0302
+mf24,base,f_O,6595,0.098,0.232,0.491,0.0973,0.488,0.451,0.045
+mf24,base,DRL,6595,0.153,0.298,0.407,0.151,0.405,0.396,0.0731
+mf96,base,f_D,26252,0.089,0.2,0.655,0.0881,0.656,0.616,0.039
+mf96,base,f_RL,26252,0.078,0.171,0.64,0.0767,0.637,0.631,0.0329
+mf96,base,f_RLo,26252,0.054,0.151,0.817,0.0522,0.815,0.619,0.0235
+mf96,base,f_O,26252,0.117,0.296,0.734,0.1148,0.732,0.631,0.0536
+mf96,base,DRL,26252,0.132,0.274,0.602,0.1307,0.601,0.618,0.0584

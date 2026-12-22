@@ -1,0 +1,17 @@
+tag,cause,n,flagged,missed
+hello_ch|r0|forced,range_drop,7,1,6
+hello_ch|r0|forced,collision_drop,0,0,0
+hello_ch|r0|forced,late,0,0,0
+hello_ch|r0|forced,other,0,0,0
+hello_ch|r64|at_gen|forced,range_drop,28,6,22
+hello_ch|r64|at_gen|forced,collision_drop,20,0,20
+hello_ch|r64|at_gen|forced,late,0,0,0
+hello_ch|r64|at_gen|forced,other,0,0,0
+oracle|r0|forced,range_drop,2,2,0
+oracle|r0|forced,collision_drop,0,0,0
+oracle|r0|forced,late,0,0,0
+oracle|r0|forced,other,0,0,0
+oracle|r64|at_gen|forced,range_drop,20,6,14
+oracle|r64|at_gen|forced,collision_drop,23,0,23
+oracle|r64|at_gen|forced,late,0,0,0
+oracle|r64|at_gen|forced,other,0,0,0

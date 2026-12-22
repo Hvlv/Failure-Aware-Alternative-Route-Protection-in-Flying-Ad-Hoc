@@ -1,0 +1,5 @@
+workload,variant,reference,seeds,diff_on_time,ci_lo,ci_hi,p_perm,diff_copies_per_msg,diff_primary_path_on_time
+mf24,lt22:th1:none,primary_only,20,0.0231,-0.0203,0.0665,0.3201,0.026,0.0031
+mf24,lt22:th1:RL,primary_only,20,0.0435,-0.0015,0.0872,0.0779,0.0487,0.0167
+mf96,lt22:th1:none,primary_only,20,0.0032,-0.02,0.027,0.7979,0.0383,-0.028
+mf96,lt22:th1:RL,primary_only,20,0.029,-0.0182,0.0777,0.2585,0.0553,-0.0143

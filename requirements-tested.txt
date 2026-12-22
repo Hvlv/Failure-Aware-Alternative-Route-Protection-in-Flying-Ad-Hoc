@@ -1,0 +1,9 @@
+# Package versions of the verified clean-environment run (Python 3.12, Linux x86_64), V4.2.1.
+# ns-3 comes as a pip wheel with cppyy bindings; install with:  python -m pip install -r requirements-tested.txt
+ns3==3.44.post0
+cppyy==3.5.0
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.10.0

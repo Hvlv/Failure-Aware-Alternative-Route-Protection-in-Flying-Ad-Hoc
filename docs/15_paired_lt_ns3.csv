@@ -1,0 +1,16 @@
+suite,r,comparison,diff_timely_2s,ci95_lo,ci95_hi
+normal,0,lifetime_rule - better_single,-0.0207,-0.04,-0.0036
+normal,0,lifetime_rule - no_shared_relays,-0.0072,-0.0164,0.002
+normal,0,lifetime_rule - spatial_sep,-0.0036,-0.0187,0.0105
+congested_burst,16,lifetime_rule - better_single,-0.0328,-0.0557,-0.0107
+congested_burst,16,lifetime_rule - no_shared_relays,-0.0148,-0.0443,0.0148
+congested_burst,16,lifetime_rule - spatial_sep,-0.0164,-0.0393,0.0066
+congested_burst,64,lifetime_rule - better_single,0.009,-0.0115,0.0279
+congested_burst,64,lifetime_rule - no_shared_relays,0.0107,-0.0164,0.0377
+congested_burst,64,lifetime_rule - spatial_sep,0.0131,-0.0033,0.0287
+congested_burst,128,lifetime_rule - better_single,0.0107,-0.0107,0.0377
+congested_burst,128,lifetime_rule - no_shared_relays,-0.0057,-0.0287,0.0131
+congested_burst,128,lifetime_rule - spatial_sep,0.0025,-0.0131,0.0172
+congested_uniform,256,lifetime_rule - better_single,-0.0238,-0.0525,-0.0
+congested_uniform,256,lifetime_rule - no_shared_relays,-0.0107,-0.0328,0.0098
+congested_uniform,256,lifetime_rule - spatial_sep,-0.0205,-0.0418,-0.0016

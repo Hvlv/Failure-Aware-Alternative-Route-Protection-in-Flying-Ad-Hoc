@@ -1,0 +1,44 @@
+overhead summary rows 120 message rows 7320
+                tag         strategy  n    TDR  TDR_ci  dTDR_vs_primary  dTDR_ci  seedsBetter  seedsWorse  copies  noRoute
+ hello|r0|helloload     primary_only 10 0.9246  0.0403           0.0000   0.0000            0           0     0.0   0.0639
+ hello|r0|helloload    lifetime_rule 10 0.9246  0.0403           0.0000   0.0000            0           0     0.1   0.0639
+ hello|r0|helloload      always_copy 10 0.9262  0.0376           0.0016   0.0067            2           1    28.9   0.0639
+ hello|r0|helloload no_shared_relays 10 0.9262  0.0396           0.0016   0.0037            1           0     0.1   0.0639
+ hello|r0|helloload      spatial_sep 10 0.9262  0.0396           0.0016   0.0037            1           0     0.1   0.0639
+ hello|r0|helloload    better_single 10 0.9262  0.0396           0.0016   0.0037            1           0     0.0   0.0639
+hello|r64|helloload     primary_only 10 0.8623  0.0470           0.0000   0.0000            0           0     0.0   0.0639
+hello|r64|helloload    lifetime_rule 10 0.8672  0.0451           0.0049   0.0097            3           1     1.1   0.0639
+hello|r64|helloload      always_copy 10 0.8951  0.0380           0.0328   0.0241            7           2    28.9   0.0639
+hello|r64|helloload no_shared_relays 10 0.8656  0.0455           0.0033   0.0074            3           1     1.1   0.0639
+hello|r64|helloload      spatial_sep 10 0.8672  0.0451           0.0049   0.0097            3           1     1.1   0.0639
+hello|r64|helloload    better_single 10 0.8656  0.0431           0.0033   0.0133            4           2     0.0   0.0639
+                tag  helloTx  helloBytes  helloAirtime  rreqTx  rrepTx  rreqBytes  rrepBytes  discStarted  discOK  discFail  rrepLost  discLatMean  discLatP95  ctrlAirShare  bcLossShare  viewAgeMean
+ hello|r0|helloload   4520.5   2495316.0         9.981     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.026        1.224
+hello|r64|helloload   4861.6   2683603.2        10.734     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.081        1.224
+                tag  sent  failed  flagged  failedFlagged  recall  precision  flagRateOk  recall@m0  flagRate@m0  recall@m0.5  flagRate@m0.5  recall@m1  flagRate@m1  recall@m2  flagRate@m2  recall@m5  flagRate@m5  recall@m10  flagRate@m10
+ hello|r0|helloload   571       7        1              1   0.143      1.000       0.000      0.143        0.002        0.286          0.096      0.286        0.161      0.571        0.292      0.714        0.567       0.857         0.783
+hello|r64|helloload   571      45       13              7   0.156      0.538       0.011      0.156        0.023        0.511          0.119      0.556        0.180      0.600        0.299      0.800        0.574       0.933         0.786
+                tag          cause  n  flagged  missed
+ hello|r0|helloload     range_drop  7        1       6
+ hello|r0|helloload collision_drop  0        0       0
+ hello|r0|helloload           late  0        0       0
+ hello|r0|helloload          other  0        0       0
+hello|r64|helloload     range_drop 29        7      22
+hello|r64|helloload collision_drop 16        0      16
+hello|r64|helloload           late  0        0       0
+hello|r64|helloload          other  0        0       0
+                                          n  flagged  breakErrMed
+tag                 kind                                         
+hello|r0|helloload  delay_underestimate   1        1       0.0970
+                    mobility_error        6        0      -8.8935
+hello|r64|helloload delay_underestimate  20        7       0.0675
+                    mobility_error        9        0      -2.7430
+                tag   n  LTcopies  BRreplaced  bothAct  onlyLT  onlyBR  sameBackupWhenBothAct  LTrisk  LTrescued  LTtimely  BRtimely  POtimely  LTonlyBackup  LTonlyPrimary  LTboth  LTneither  discordantTimely  samePrimary
+ hello|r0|helloload 571         1           1        1       0       0                      1       1        NaN       564       565       564             0              0       0          1                 1          571
+hello|r64|helloload 571        11          12       11       0       1                     11      13        NaN       529       528       526             4              0       6          1                 5          571
+                tag  nAll  LTeqND  LTeqSS  NDeqSS  allSame  LTbackTimely  NDbackTimely  SSbackTimely  LTtimely  NDtimely  SStimely
+ hello|r0|helloload     1       0       0       1        0             0             1             1         0         1         1
+hello|r64|helloload    11       5       3       6        3            10             9             9        10         9         9
+                tag  hops  trueMean  hatMean  bias  mae  underShare  overShare  exactShare  corr
+ hello|r0|helloload  1034     0.001    0.001   0.0  0.0         0.0        0.0         1.0   1.0
+hello|r64|helloload  1034    35.348   35.348   0.0  0.0         0.0        0.0         1.0   1.0

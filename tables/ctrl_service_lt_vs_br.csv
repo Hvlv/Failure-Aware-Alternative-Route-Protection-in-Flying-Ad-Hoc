@@ -1,0 +1,5 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+oracle|r64|after_discovery|scale4,580,2,2,2,0,0,2,2,,538,539,537,1,0,0,1,1,580
+oracle|r64|at_gen|scale2,580,25,29,25,0,4,25,32,,548,550,537,11,0,14,0,2,580
+oracle|r64|at_gen|scale4,580,47,54,47,0,7,47,61,,554,557,537,17,0,30,0,5,580
+oracle|r64|at_gen|scale8,580,70,83,70,0,13,70,99,,556,556,537,19,1,50,0,6,580

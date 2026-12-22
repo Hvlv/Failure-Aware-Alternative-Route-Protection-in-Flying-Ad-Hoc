@@ -1,0 +1,105 @@
+{
+ "note": "Reference outcomes of 10 VAL10 jobs read from the stored runs (docs/25); digest = sha256 of per-message outcomes (see repro25_check.py)",
+ "jobs": [
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "primary_only",
+   "n_msgs": 720,
+   "n_timely": 669,
+   "n_copies": 0,
+   "digest": "75e510312062cf7a72d12411c54ba2348520ca842f67f039d7f3ca5bebf27e7c"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "lifetime_rule",
+   "n_msgs": 720,
+   "n_timely": 679,
+   "n_copies": 12,
+   "digest": "48f00ac80ec5f58d5ef8fd29059bd27cb5c32db6a63af592357b91b65284cd4b"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "lt23:E1@0.5",
+   "n_msgs": 720,
+   "n_timely": 703,
+   "n_copies": 67,
+   "digest": "83baca5d3b113df4bee3a6d2534ddb5b07ea61aad47638aeab34653b153a41f5"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "always_copy",
+   "n_msgs": 720,
+   "n_timely": 697,
+   "n_copies": 454,
+   "digest": "1448d6a84f2800213fdb5bd7014731b8f5b210bfc344af8e14ac208b87256662"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "no_shared_relays",
+   "n_msgs": 720,
+   "n_timely": 697,
+   "n_copies": 17,
+   "digest": "99795d827e4a1135a7e90ae74094ae8484db6a288006f78402c01a59a68024ab"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "spatial_sep",
+   "n_msgs": 720,
+   "n_timely": 693,
+   "n_copies": 15,
+   "digest": "d99b447667e8ecf1a49b5434c1afd5d5f743ddca8782ba684f1c18845f6e2e8c"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "better_single",
+   "n_msgs": 720,
+   "n_timely": 681,
+   "n_copies": 0,
+   "digest": "5fc4a31ae30782a6637700f2c7b41b024713e86040560d7e77805393fa1623f0"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "lt23:RND@0.1175",
+   "n_msgs": 720,
+   "n_timely": 666,
+   "n_copies": 71,
+   "digest": "a535dc93627d773d7af4f65b3dc8eb3014e61432e2d5044ca78e90cdf55b667f"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf24",
+   "scenario": "hl1",
+   "strategy": "lt23:E1@0.5",
+   "n_msgs": 720,
+   "n_timely": 700,
+   "n_copies": 58,
+   "digest": "30938b3f18bec82d76ffa83970af3cb4261a57e0433445a3666e06ba377d0f7e"
+  },
+  {
+   "seed": 5301,
+   "workload": "mf96",
+   "scenario": "base",
+   "strategy": "lt23:E1@0.5",
+   "n_msgs": 2880,
+   "n_timely": 2539,
+   "n_copies": 358,
+   "digest": "aee7ec7a5426c0f7e31d7c99b665a2a8853575896fd3a1541839eb5e202cc752"
+  }
+ ]
+}

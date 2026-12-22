@@ -1,0 +1,146 @@
+mac summary rows 480 message rows 29280
+                  tag         strategy  n    TDR  TDR_ci  dTDR_vs_primary  dTDR_ci  seedsBetter  seedsWorse  copies  noRoute
+   mac=2M|ph0|ifs0|r0     primary_only 10 0.9393  0.0318           0.0000   0.0000            0           0     0.0   0.0492
+   mac=2M|ph0|ifs0|r0    lifetime_rule 10 0.9393  0.0318           0.0000   0.0000            0           0     0.1   0.0492
+   mac=2M|ph0|ifs0|r0      always_copy 10 0.9295  0.0395          -0.0098   0.0158            1           3    28.0   0.0525
+   mac=2M|ph0|ifs0|r0 no_shared_relays 10 0.9410  0.0309           0.0016   0.0037            1           0     0.1   0.0492
+   mac=2M|ph0|ifs0|r0      spatial_sep 10 0.9410  0.0309           0.0016   0.0037            1           0     0.1   0.0492
+   mac=2M|ph0|ifs0|r0    better_single 10 0.9410  0.0309           0.0016   0.0037            1           0     0.0   0.0492
+  mac=2M|ph0|ifs0|r64     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+  mac=2M|ph0|ifs0|r64    lifetime_rule 10 0.8705  0.0534           0.0066   0.0126            4           2     1.1   0.0557
+  mac=2M|ph0|ifs0|r64      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+  mac=2M|ph0|ifs0|r64 no_shared_relays 10 0.8623  0.0567          -0.0016   0.0140            3           2     1.0   0.0623
+  mac=2M|ph0|ifs0|r64      spatial_sep 10 0.8607  0.0554          -0.0033   0.0154            3           2     1.0   0.0639
+  mac=2M|ph0|ifs0|r64    better_single 10 0.8754  0.0542           0.0115   0.0124            4           0     0.0   0.0557
+ mac=3M|ph40|ifs58|r0     primary_only 10 0.9377  0.0340           0.0000   0.0000            0           0     0.0   0.0508
+ mac=3M|ph40|ifs58|r0    lifetime_rule 10 0.9393  0.0318           0.0016   0.0037            1           0     0.2   0.0508
+ mac=3M|ph40|ifs58|r0      always_copy 10 0.9410  0.0309           0.0033   0.0093            2           1    28.4   0.0508
+ mac=3M|ph40|ifs58|r0 no_shared_relays 10 0.9410  0.0314           0.0033   0.0049            2           0     0.2   0.0508
+ mac=3M|ph40|ifs58|r0      spatial_sep 10 0.9410  0.0314           0.0033   0.0049            2           0     0.2   0.0508
+ mac=3M|ph40|ifs58|r0    better_single 10 0.9410  0.0314           0.0033   0.0049            2           0     0.0   0.0508
+mac=3M|ph40|ifs58|r64     primary_only 10 0.8770  0.0415           0.0000   0.0000            0           0     0.0   0.0492
+mac=3M|ph40|ifs58|r64    lifetime_rule 10 0.8803  0.0383           0.0033   0.0049            2           0     1.0   0.0492
+mac=3M|ph40|ifs58|r64      always_copy 10 0.9082  0.0314           0.0311   0.0224            8           1    28.6   0.0574
+mac=3M|ph40|ifs58|r64 no_shared_relays 10 0.8787  0.0399           0.0016   0.0037            1           0     1.0   0.0492
+mac=3M|ph40|ifs58|r64      spatial_sep 10 0.8787  0.0399           0.0016   0.0037            1           0     1.0   0.0492
+mac=3M|ph40|ifs58|r64    better_single 10 0.8852  0.0414           0.0082   0.0062            5           0     0.0   0.0492
+            mac=3M|r0     primary_only 10 0.9361  0.0364           0.0000   0.0000            0           0     0.0   0.0541
+            mac=3M|r0    lifetime_rule 10 0.9361  0.0364           0.0000   0.0000            0           0     0.1   0.0541
+            mac=3M|r0      always_copy 10 0.9328  0.0360          -0.0033   0.0074            1           3    28.0   0.0525
+            mac=3M|r0 no_shared_relays 10 0.9377  0.0357           0.0016   0.0037            1           0     0.1   0.0541
+            mac=3M|r0      spatial_sep 10 0.9377  0.0357           0.0016   0.0037            1           0     0.1   0.0541
+            mac=3M|r0    better_single 10 0.9377  0.0357           0.0016   0.0037            1           0     0.0   0.0541
+           mac=3M|r64     primary_only 10 0.8590  0.0525           0.0000   0.0000            0           0     0.0   0.0525
+           mac=3M|r64    lifetime_rule 10 0.8689  0.0439           0.0098   0.0138            6           1     1.6   0.0541
+           mac=3M|r64      always_copy 10 0.8934  0.0457           0.0344   0.0352            6           2    28.7   0.0623
+           mac=3M|r64 no_shared_relays 10 0.8623  0.0457           0.0033   0.0121            3           1     1.2   0.0541
+           mac=3M|r64      spatial_sep 10 0.8607  0.0467           0.0016   0.0117            2           1     1.2   0.0541
+           mac=3M|r64    better_single 10 0.8656  0.0459           0.0066   0.0138            4           2     0.0   0.0525
+            mac=6M|r0     primary_only 10 0.9295  0.0363           0.0000   0.0000            0           0     0.0   0.0525
+            mac=6M|r0    lifetime_rule 10 0.9311  0.0349           0.0016   0.0037            1           0     0.2   0.0525
+            mac=6M|r0      always_copy 10 0.9328  0.0324           0.0033   0.0074            3           1    28.3   0.0525
+            mac=6M|r0 no_shared_relays 10 0.9328  0.0334           0.0033   0.0049            2           0     0.2   0.0525
+            mac=6M|r0      spatial_sep 10 0.9328  0.0334           0.0033   0.0049            2           0     0.2   0.0525
+            mac=6M|r0    better_single 10 0.9328  0.0334           0.0033   0.0049            2           0     0.0   0.0525
+           mac=6M|r64     primary_only 10 0.8607  0.0525           0.0000   0.0000            0           0     0.0   0.0541
+           mac=6M|r64    lifetime_rule 10 0.8689  0.0469           0.0082   0.0083            4           0     1.3   0.0525
+           mac=6M|r64      always_copy 10 0.9066  0.0354           0.0459   0.0378            8           1    28.7   0.0475
+           mac=6M|r64 no_shared_relays 10 0.8672  0.0490           0.0066   0.0061            4           0     1.3   0.0525
+           mac=6M|r64      spatial_sep 10 0.8656  0.0512           0.0049   0.0057            3           0     1.3   0.0541
+           mac=6M|r64    better_single 10 0.8672  0.0464           0.0066   0.0082            3           0     0.0   0.0541
+                  tag  helloTx  helloBytes  helloAirtime  rreqTx  rrepTx  rreqBytes  rrepBytes  discStarted  discOK  discFail  rrepLost  discLatMean  discLatP95  ctrlAirShare  bcLossShare  viewAgeMean
+   mac=2M|ph0|ifs0|r0   4573.6   2524627.2        10.099     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.025        1.291
+  mac=2M|ph0|ifs0|r64   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+ mac=3M|ph40|ifs58|r0   4428.4   2444476.8         6.696     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.004        0.018        1.273
+mac=3M|ph40|ifs58|r64   4718.2   2604446.4         7.134     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.004        0.073        1.282
+            mac=3M|r0   4433.3   2447181.6         6.526     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.004        0.016        1.279
+           mac=3M|r64   4827.7   2664890.4         7.106     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.004        0.071        1.309
+            mac=6M|r0   4434.8   2448009.6         3.264     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.002        0.009        1.295
+           mac=6M|r64   4724.3   2607813.6         3.477     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.002        0.060        1.287
+                  tag  sent  failed  flagged  failedFlagged  recall  precision  flagRateOk  recall@m0  flagRate@m0  recall@m0.5  flagRate@m0.5  recall@m1  flagRate@m1  recall@m2  flagRate@m2  recall@m5  flagRate@m5  recall@m10  flagRate@m10
+   mac=2M|ph0|ifs0|r0   580       7        1              1   0.143      1.000       0.000      0.143        0.002        0.429          0.102      0.429        0.160      0.429        0.293      0.429        0.572       0.857         0.786
+  mac=2M|ph0|ifs0|r64   575      48       12              6   0.125      0.500       0.011      0.125        0.021        0.521          0.115      0.562        0.184      0.604        0.306      0.792        0.574       0.917         0.791
+ mac=3M|ph40|ifs58|r0   579       7        2              2   0.286      1.000       0.000      0.286        0.003        0.286          0.093      0.429        0.161      0.429        0.292      0.571        0.570       0.857         0.779
+mac=3M|ph40|ifs58|r64   580      45       13              7   0.156      0.538       0.011      0.156        0.022        0.600          0.122      0.667        0.191      0.711        0.324      0.867        0.581       0.956         0.790
+            mac=3M|r0   577       6        1              1   0.167      1.000       0.000      0.167        0.002        0.500          0.099      0.500        0.163      0.500        0.296      0.667        0.565       0.667         0.785
+           mac=3M|r64   578      54       15              8   0.148      0.533       0.013      0.148        0.026        0.481          0.116      0.537        0.185      0.593        0.310      0.741        0.573       0.907         0.787
+            mac=6M|r0   578      11        2              2   0.182      1.000       0.000      0.182        0.003        0.364          0.099      0.455        0.164      0.455        0.287      0.545        0.559       0.818         0.775
+           mac=6M|r64   577      52       14              6   0.115      0.429       0.015      0.115        0.024        0.481          0.120      0.577        0.192      0.615        0.305      0.827        0.574       0.942         0.797
+                  tag          cause  n  flagged  missed
+   mac=2M|ph0|ifs0|r0     range_drop  7        1       6
+   mac=2M|ph0|ifs0|r0 collision_drop  0        0       0
+   mac=2M|ph0|ifs0|r0           late  0        0       0
+   mac=2M|ph0|ifs0|r0          other  0        0       0
+  mac=2M|ph0|ifs0|r64     range_drop 28        6      22
+  mac=2M|ph0|ifs0|r64 collision_drop 20        0      20
+  mac=2M|ph0|ifs0|r64           late  0        0       0
+  mac=2M|ph0|ifs0|r64          other  0        0       0
+ mac=3M|ph40|ifs58|r0     range_drop  7        2       5
+ mac=3M|ph40|ifs58|r0 collision_drop  0        0       0
+ mac=3M|ph40|ifs58|r0           late  0        0       0
+ mac=3M|ph40|ifs58|r0          other  0        0       0
+mac=3M|ph40|ifs58|r64     range_drop 32        6      26
+mac=3M|ph40|ifs58|r64 collision_drop 13        1      12
+mac=3M|ph40|ifs58|r64           late  0        0       0
+mac=3M|ph40|ifs58|r64          other  0        0       0
+            mac=3M|r0     range_drop  6        1       5
+            mac=3M|r0 collision_drop  0        0       0
+            mac=3M|r0           late  0        0       0
+            mac=3M|r0          other  0        0       0
+           mac=3M|r64     range_drop 30        6      24
+           mac=3M|r64 collision_drop 24        2      22
+           mac=3M|r64           late  0        0       0
+           mac=3M|r64          other  0        0       0
+            mac=6M|r0     range_drop 11        2       9
+            mac=6M|r0 collision_drop  0        0       0
+            mac=6M|r0           late  0        0       0
+            mac=6M|r0          other  0        0       0
+           mac=6M|r64     range_drop 28        6      22
+           mac=6M|r64 collision_drop 24        0      24
+           mac=6M|r64           late  0        0       0
+           mac=6M|r64          other  0        0       0
+                                            n  flagged  breakErrMed
+tag                   kind                                         
+mac=2M|ph0|ifs0|r0    delay_underestimate   1        1       0.0990
+                      mobility_error        6        0      -7.6345
+mac=2M|ph0|ifs0|r64   delay_underestimate  17        5       0.0710
+                      mobility_error       11        1      -0.3720
+mac=3M|ph40|ifs58|r0  delay_underestimate   2        2       0.0985
+                      mobility_error        5        0      -9.6350
+mac=3M|ph40|ifs58|r64 delay_underestimate  19        4       0.0590
+                      mobility_error       13        2      -1.0020
+mac=3M|r0             delay_underestimate   1        1       0.0980
+                      mobility_error        5        0      -2.2720
+mac=3M|r64            delay_underestimate  18        5       0.0590
+                      mobility_error       12        1      -6.8360
+mac=6M|r0             delay_underestimate   2        2       0.0990
+                      mobility_error        9        0      -5.6210
+mac=6M|r64            delay_underestimate  20        5       0.0585
+                      mobility_error        8        1      -0.5330
+                  tag   n  LTcopies  BRreplaced  bothAct  onlyLT  onlyBR  sameBackupWhenBothAct  LTrisk  LTrescued  LTtimely  BRtimely  POtimely  LTonlyBackup  LTonlyPrimary  LTboth  LTneither  discordantTimely  samePrimary
+   mac=2M|ph0|ifs0|r0 580         1           1        1       0       0                      1       1        NaN       573       574       573             0              0       0          1                 1          580
+  mac=2M|ph0|ifs0|r64 574        11          13       11       0       2                     11      12        NaN       530       532       526             5              0       6          0                 4          572
+ mac=3M|ph40|ifs58|r0 579         2           2        2       0       0                      2       2        NaN       573       574       572             1              0       0          1                 1          579
+mac=3M|ph40|ifs58|r64 580        10          11       10       0       1                     10      12        NaN       537       540       535             3              0       6          1                 5          579
+            mac=3M|r0 577         1           1        1       0       0                      1       1        NaN       571       572       571             0              0       0          1                 1          577
+           mac=3M|r64 576        16          13       13       3       0                     13      16        NaN       529       527       523             7              0       8          1                 8          567
+            mac=6M|r0 578         2           2        2       0       0                      2       2        NaN       568       569       567             1              0       0          1                 1          578
+           mac=6M|r64 577        13          15       13       0       2                     13      14        NaN       529       529       525             5              0       8          0                 8          573
+                  tag  nAll  LTeqND  LTeqSS  NDeqSS  allSame  LTbackTimely  NDbackTimely  SSbackTimely  LTtimely  NDtimely  SStimely
+   mac=2M|ph0|ifs0|r0     1       0       0       1        0             0             1             1         0         1         1
+  mac=2M|ph0|ifs0|r64    10       4       3       5        3            10             9             8        10         9         9
+ mac=3M|ph40|ifs58|r0     2       0       0       2        0             1             2             2         1         2         2
+mac=3M|ph40|ifs58|r64    10       6       4       5        4             9             8             8         9         8         8
+            mac=3M|r0     1       0       0       1        0             0             1             1         0         1         1
+           mac=3M|r64    12       6       4       7        4            12            11            10        12        11        10
+            mac=6M|r0     2       0       0       2        0             1             2             2         1         2         2
+           mac=6M|r64    13       6       5       7        4            13            12            11        13        12        11
+                  tag  hops  trueMean  hatMean  bias  mae  underShare  overShare  exactShare  corr
+   mac=2M|ph0|ifs0|r0  1056     0.002    0.002   0.0  0.0         0.0        0.0         1.0   1.0
+  mac=2M|ph0|ifs0|r64  1045    35.160   35.160   0.0  0.0         0.0        0.0         1.0   1.0
+ mac=3M|ph40|ifs58|r0  1048     0.004    0.004   0.0  0.0         0.0        0.0         1.0   1.0
+mac=3M|ph40|ifs58|r64  1057    34.942   34.942   0.0  0.0         0.0        0.0         1.0   1.0
+            mac=3M|r0  1045     0.003    0.003   0.0  0.0         0.0        0.0         1.0   1.0
+           mac=3M|r64  1045    35.217   35.217   0.0  0.0         0.0        0.0         1.0   1.0
+            mac=6M|r0  1047     0.000    0.000   0.0  0.0         0.0        0.0         1.0   NaN
+           mac=6M|r64  1055    34.945   34.945   0.0  0.0         0.0        0.0         1.0   1.0

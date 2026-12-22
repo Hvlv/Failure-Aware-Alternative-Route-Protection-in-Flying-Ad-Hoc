@@ -1,0 +1,81 @@
+parameter,value,unit,tag,source_and_exact_location,justification_or_status
+numUAVs,15,count,CAL,Kim et al. tested 5-30 (not PDF-verified); literature protocols use 50-100 (Pu 2018; Arafat 2022; Dong 2026),"15-UAV base case; BELOW the 50-100 range of the surveyed protocol papers, so a density sweep is mandatory"
+areaX,700.0,m,CAL,none (JarmRout 1000 m 2D; QTAR 2000 m; Dong 2026 1000 m),scaled for 15 UAVs; swept with density
+areaY,700.0,m,CAL,none (as areaX),scaled for 15 UAVs; swept with density
+areaZ,150.0,m,CAL,none (QTAR altitude band 100-300 m = 200 m; Dong 2026 50 m),150 m band chosen; not from a paper
+communicationRange,300.0,m,LIT,"Pu 2018 (JarmRout), p.4: 300 m; QTAR Table II uses 250 m",disc model d<=R; 250 m run as sensitivity
+simTime,120.0,s,IMPL,none (JarmRout 3000 s; Dong 2026 50 s),traffic window; trace is extended beyond it
+dt,0.1,s,IMPL,none (Dong 2026 uses 1 s),mobility sample step; positions interpolated linearly between samples
+speedMin,10.0,m/s,LIT,Arafat 2022 (QTAR) Table II: 10-40 m/s,Dong 2026 uses 20-70 m/s (sensitivity)
+speedMax,40.0,m/s,LIT,Arafat 2022 (QTAR) Table II: 10-40 m/s,see speedMin
+speedStd,4.0,m/s,IMPL,none,random term of the speed process
+gmAlpha,0.75,1/s lag,IMPL,none; Dong 2026 uses correlation 0.5 (1 s step),defined for a 1 s lag; per-step alpha = gmAlpha**dt
+headingStd,0.15,rad,IMPL,none,"0.4 gave tight loops, 0.15 kept"
+pitchStd,0.08,rad,IMPL,none,keeps altitude change small
+pitchMean,0.0,rad,IMPL,none,level flight
+perHopDelay,0.35,s,CAL,none; NOT literature-derived,legacy fixed hop delay used only by the T0 baseline and as a sensitivity grid value
+mobilityThreshold,1.0,s,CAL,none; pilot value,"theta_M, swept; not frozen"
+messageIntervalSec,2.0,s,IMPL,JarmRout CBR 1-3 pkt/s per flow (below this range on purpose),offered-load sweep variable
+destinationUAV,-1,index,IMPL,none,single gateway destination = last UAV
+messageDeadline,2.0,s,CAL,none,"predeclared deadline grid, identical for all strategies"
+maxExtraCopies,1,count,LIT,Dong 2026 (Predictive-Q-Dual): a packet splits at most once,one extra copy
+txTime,0.002048,s,LIT,Pu 2018 (JarmRout) Table IV: 512 B at 2 Mbps = 2.048 ms; transmission time only,no PHY header or MAC overhead
+macAccessMax,0.002,s,CAL,none (placeholder),first-attempt backoff window; swept
+retryLimit,3,count,IMPL,none,retransmissions after first attempt
+carrierSenseRange,-1.0,m,IMPL,none,equal to communication range; no hidden terminals or collisions
+backoffCapExp,3,exp,IMPL,none,backoff window doubles per retry up to 2**3
+collisions,False,bool,IMPL,none,switch: False = T0 baseline (no collisions); True = interference model of netsim.py (STRESS and sensitivity runs)
+slotTime,1.3e-05,s,LIT,"802.11p 10 MHz: slot 13 us, SIFS 32 us, DIFS 58 us (arXiv:1612.03449 Table 1; consistent with Eckhoff & Sommer 2012 Table I); IEEE 802.11-2020 text itself NOT read; JarmRout does not state it (it names 802.11 with RTS/CTS)",backoff slot and carrier-sense vulnerable window; used only when collisions=True
+cwMin,15,slots,LIT,"802.11p aCWmin = 15 (Eckhoff & Sommer 2012 Tables I/II, secondary source quoting the standard; standard text not read)",contention window; doubles per retry up to 2**backoffCapExp; used only when collisions=True
+interferenceRange,-1.0,m,IMPL,none,a transmitter within this distance of a receiver corrupts reception; equal to communicationRange
+cwCapExp,6,exp,LIT,"802.11p aCWmax = 1023 (Eckhoff & Sommer 2012); (15+1) x 2**6 = 1024 = aCWmax+1, so 6 doublings; standard text not read",contention window doubles up to 2**cwCapExp; used only when collisions=True
+infoModel,oracle,enum,IMPL,"A oracle; B Hello beacons (QTAR Eqs.13-14 interval rule, Arafat 2022 p.7); C RREQ position collection (JarmRout, Pu 2018, velocity added by us)",how the source learns node states; replaces manually assigned information ages
+helloTau,0.5,-,LIT,Arafat 2022 (QTAR) Table II: tau = 0.5,Hello interval = tau x L_HT
+linkCap,30.0,s,LIT,"Dong 2026 (Predictive-Q-Dual): link lifetime capped at 30 s (read via a fetch tool's account, not the text)",caps L_HT and zero-relative-speed links
+helloMin,0.1,s,IMPL,none,lower bound of the Hello interval (= one mobility step)
+delayModel,backlog,enum,IMPL,none,"'unloaded': hop = txTime + mean access; 'backlog': adds sender backlog x (txTime + mean access), backlog read from the simulator (idealised queue knowledge)"
+primaryPolicy,shortest,enum,IMPL,none,"'shortest' = min-hop primary (T0); 'feasible_first' = shortest among routes that pass the hop-survival and deadline checks, else shortest"
+noRoutePolicy,fail,enum,IMPL,none,'fail' = no primary route -> message fails at once; 'wait' = re-select every pollInterval until the deadline
+pollInterval,0.1,s,IMPL,none,re-selection period of the wait policy
+extraBudget,-1,hops,IMPL,none,per-run cap on extra copy hops (planned route hops); -1 = unlimited; used by the budget-matched runs
+tieBreak,bg_first,enum,IMPL,none,"order of packets that become ready at exactly the same instant at one node: 'bg_first' = job-creation order with background added first (legacy T0 order), 'fg_first' = foreground added before same-instant background, 'random' = fixed random key per (message, copy type); a stress-design confound found by the burstiness experiment"
+traceSlack,5.0,s,IMPL,none,extra trace so late packets can finish
+radioRate,2000000.0,bit/s,LIT,Pu 2018 (JarmRout) Table IV: radio data rate 2 Mbps (NB: below the 3 Mbit/s minimum rate of 802.11p 10 MHz channels; Eckhoff & Sommer 2012 Table I lists 3-27 Mbit/s),air time of control packets = phyOverhead + 8*bytes/radioRate; consistent with txTime (512 B at 2 Mbps)
+phyOverhead,0.0,s,IMPL,"802.11p OFDM 10 MHz preamble 32 us + SIGNAL 8 us = 40 us (secondary sources only, not read in the standard)",default 0 so that txTime stays the JarmRout value; 40 us used in the MAC sensitivity run
+helloBase,12,bytes,IMPL,none,"Hello header: sender id, sequence number, interval, entry count"
+helloEntry,36,bytes,IMPL,"none (QTAR lists the fields: position, velocity, energy, mobility model, queuing delay; no byte sizes)",one table entry = node id 4 + position 3x4 + velocity 3x4 + queue length 4 + timestamp 4 = 36 B
+helloMode,gossip,enum,IMPL,QTAR (Arafat 2022) sends Hello to two-hop neighbours; full-table gossip is our extension so that multi-hop state reaches the source,'gossip': each Hello carries the sender's whole table (newest entry wins); 'self': own entry only (one-hop knowledge)
+helloExpireK,3.0,x interval,IMPL,"OLSR convention: neighbour hold time = 3 x Hello interval (RFC 3626; recalled, not re-read)",a neighbour is dropped from the table after 3 intervals without a Hello
+helloIsolated,1.0,s,IMPL,none,Hello interval of a node that has no neighbour
+helloJitter,0.1,fraction,IMPL,"OLSR uses a jitter of interval/4 (RFC 3626; recalled, not re-read)",+/-10% uniform jitter on the Hello interval avoids synchronised beacons
+warmStart,True,bool,IMPL,none,tables start converged at t=0 (steady-state start); first Hello intervals are optimistic
+rreqBase,19,bytes,LIT,"Pu 2018 (JarmRout) Fig. 2: S_id 4, D_id 4, pkt_seq 2, C_hop 1, L_qt 4, T_ld 4 = 19 B fixed part",route request / reply fixed part
+rreqNode,36,bytes,IMPL,"JarmRout Fig. 2: 4 B per node in H_route and 4 B per node in P_coord (2D); we add 3D position, velocity and queue length",per recorded node: id 4 + position 12 + velocity 12 + queue 4 + timestamp 4 = 36 B
+rreqJitter,0.001,s,IMPL,none,random delay before a node rebroadcasts a route request (avoids synchronised rebroadcasts)
+rreqWait,0.02,s,IMPL,JarmRout defines t_wait but the text read here gives no value,destination waits this long after the first RREQ copy before it replies
+rrepPaths,2,count,LIT,Pu 2018 (JarmRout) p.6: number of paths limited to two,"paths returned in the reply; JarmRout sends one reply per path, we send ONE reply carrying both [IMPL deviation]"
+rreqDupMax,3,count,IMPL,JarmRout rebroadcasts a duplicate RREQ only if its hop count is not larger than the cached one; the cap is ours,at most this many rebroadcasts per node and request
+rreqTimeout,0.5,s,IMPL,none,a discovery without reply after this time has failed
+rreqRetry,0.25,s,IMPL,none,wait policy: a failed discovery is repeated after this time while the deadline allows
+queueInfo,ideal,enum,IMPL,QTAR (Arafat 2022) keeps neighbour queuing delay in its neighbour table via Hello; MAC delay from ACK timing (EWMA),"'ideal' true queues now; 'delayed' true queues queueAge ago; 'local' own queue exact, others unloaded; 'table' own exact, others from the view (Hello/RREP entries); 'none' all unloaded"
+queueAge,0.5,s,IMPL,none,age of the queue lengths in 'delayed'
+ctrlPriority,fifo,enum,IMPL,802.11p EDCA gives management/safety traffic higher access categories (Eckhoff & Sommer 2012 Table II: AIFSN 2 for AC_VO vs 6 for AC_BE); the mapping of Hello/RREQ to a category is our choice,'fifo': control packets queue with data (conservative); 'high': control packets are served before queued data
+serviceScale,1.0,factor,IMPL,none (diagnostic only; 1.0 = methodology),multiplies the sender-backlog term of the predicted hop delay: h*(1+serviceScale*q); used ONLY in the controlled side experiment that tests whether under-predicted service time explains missed failures; never tuned for the comparison
+forceTrigger,False,bool,IMPL,none (diagnostic only; False = methodology),"treats every primary as at risk for the four trigger-based strategies, so that the quality of each strategy's BACKUP SELECTION can be compared on all messages instead of on the few that the trigger flags; never used for the strategy comparison itself"
+injectCtrl,none,enum,IMPL,none,'hello': run the Hello exchange on the channel (load only) while the decision uses another information model; isolates the overhead effect of control traffic from the information-quality effect
+ifs,0.0,s,IMPL,802.11p DIFS = SIFS + 2 slots = 58 us; AIFS[AC_BE] = SIFS + 6 slots = 110 us (Eckhoff & Sommer 2012 Table I/II; arXiv:1612.03449 Table 1),"idle time a sender waits before its backoff starts (collisions=True only); default 0 = legacy behaviour, 58 us in the MAC sensitivity run"
+replicaTiming,prebuilt,enum,IMPL,none,'prebuilt': legacy table-driven replicas at generation time; 'at_gen': replicas injected at generation (independent background traffic); 'after_discovery': injected when the foreground message has its route (replicas that need discovery)
+seed,1,int,IMPL,protocol,"calibration seeds 1-10; final evaluation 30 NEW seeds, untouched"
+bgReplicationLevel_r,"grid 0,16,64,256,512",copies/message,IMPL,none: STRESS design,"replication-based background traffic, identical for all strategies; copies follow routes of the backup pool of the TRUE graph"
+bgSpread,burst | uniform | random,-,IMPL,none: STRESS design,"start times of the r copies: all at generation time (burst), evenly over the next message interval (uniform), random over it (random); the burstiness experiment tests which one drives congestion"
+fgMessageInterval,2.0 (LIT-REF side) / grid,s,IMPL,LIT-REF: JarmRout CBR 1-3 pkt/s per flow; QTAR 2 Mbps CBR,axis A of the congestion design
+deadlineGrid,"0.05,0.1,0.25,0.5,1,2",s,CAL,none,"predeclared, identical for all strategies, fixed before the final runs; 2 s is the T0 value"
+thetaMGrid,"0,0.5,1,2,5",s,CAL,none; pilot 1 s,"swept on calibration seeds, then frozen"
+helloMaxInterval,tau x linkCap = 15,s,IMPL,derived: QTAR interval rule with the Predictive-Q-Dual 30 s cap,isolated or slow-relative-motion nodes beacon at most this rarely
+rreqSearchTime,2 x hops(dest) x hop_mean,s,IMPL,"JarmRout names a wait time; its value was not recorded here, so none is used","flood/reply air time is analytic (not injected into the simulator), optimistic under load"
+hopMean,txTime + mean first access delay,s,IMPL,derived,predicted unloaded hop time; backlog model adds sender backlog x hopMean
+linkDisseminationToSource,"instantaneous, lossless",-,IMPL,none,optimistic simplification of how Hello reports reach the source; Hello air time not injected
+calibrationSeeds,1-10,list,IMPL,protocol,development and calibration only
+regressionSeeds,9001-9100,list,IMPL,protocol,validation of the port; never used for tuning
+finalSeeds,"to be drawn from 1001-1030, unused",list,IMPL,protocol,"30 new seeds, untouched until the design is frozen"
+trafficWindow,120,s,IMPL,none (JarmRout 3000 s; Dong 2026 50 s),experiments now use the full 120 s window (the first sweep used 10 s)

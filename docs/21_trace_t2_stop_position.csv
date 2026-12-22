@@ -1,0 +1,6 @@
+cause,n,stopped_before_any_hop,after_1_hop,after_2_hops,after_3plus_hops,mean_planned_hops
+lost_mobility,4194,0.109,0.462,0.254,0.175,2.78
+lost_routing,4473,0.353,0.373,0.181,0.092,2.81
+lost_noroute,3150,1.0,0.0,0.0,0.0,2.1
+lost_congestion,218,0.252,0.312,0.298,0.138,3.01
+lost_interference,179,0.687,0.218,0.067,0.028,3.02

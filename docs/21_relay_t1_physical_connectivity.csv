@@ -1,0 +1,17 @@
+workload,cause,n,physical_path_at_generation,physical_path_at_some_instant_within_deadline
+single,lost_noroute,19,0.895,0.947
+single,lost_routing,40,0.875,0.95
+single,lost_mobility,86,0.93,0.942
+single,late_wait,19,0.316,0.474
+mf24,lost_noroute,412,0.818,0.959
+mf24,lost_routing,486,0.7,0.887
+mf24,lost_mobility,1226,0.894,0.945
+mf24,late_wait,107,0.318,0.766
+mf96,lost_noroute,2719,0.869,0.95
+mf96,lost_routing,3947,0.793,0.927
+mf96,lost_mobility,2882,0.859,0.927
+mf96,late_wait,494,0.5,0.798
+all,lost_noroute,3150,0.863,0.951
+all,lost_routing,4473,0.783,0.923
+all,lost_mobility,4194,0.871,0.932
+all,late_wait,620,0.463,0.782

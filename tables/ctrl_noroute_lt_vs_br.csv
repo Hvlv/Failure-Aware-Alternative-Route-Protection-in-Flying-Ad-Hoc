@@ -1,0 +1,7 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+hello_ch|r0|wait,597,1,1,1,0,0,1,1,,580,581,580,0,0,0,1,1,597
+hello_ch|r64|wait,593,11,13,11,0,2,11,12,,543,545,539,5,0,6,0,4,591
+hello|r0|wait,588,1,1,1,0,0,1,1,,577,578,577,0,0,0,1,1,588
+hello|r64|wait,588,11,12,11,0,1,11,13,,539,541,535,4,0,6,1,2,588
+rreq_ch|r0|wait,594,0,0,0,0,0,0,0,,594,594,594,0,0,0,0,0,594
+rreq_ch|r64|wait,590,0,0,0,0,0,0,0,,585,585,585,0,0,0,0,0,590

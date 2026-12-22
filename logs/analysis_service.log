@@ -1,0 +1,78 @@
+service summary rows 240 message rows 14640
+                              tag         strategy  n    TDR  TDR_ci  dTDR_vs_primary  dTDR_ci  seedsBetter  seedsWorse  copies  noRoute
+oracle|r64|after_discovery|scale4     primary_only 10 0.8803  0.0463           0.0000   0.0000            0           0     0.0   0.0492
+oracle|r64|after_discovery|scale4    lifetime_rule 10 0.8820  0.0442           0.0016   0.0037            1           0     0.2   0.0492
+oracle|r64|after_discovery|scale4      always_copy 10 0.9164  0.0324           0.0361   0.0173            8           0    30.4   0.0492
+oracle|r64|after_discovery|scale4 no_shared_relays 10 0.8836  0.0430           0.0033   0.0049            2           0     0.2   0.0492
+oracle|r64|after_discovery|scale4      spatial_sep 10 0.8836  0.0430           0.0033   0.0049            2           0     0.2   0.0492
+oracle|r64|after_discovery|scale4    better_single 10 0.8836  0.0430           0.0033   0.0049            2           0     0.0   0.0492
+         oracle|r64|at_gen|scale2     primary_only 10 0.8803  0.0463           0.0000   0.0000            0           0     0.0   0.0492
+         oracle|r64|at_gen|scale2    lifetime_rule 10 0.8984  0.0420           0.0180   0.0103            7           0     2.5   0.0492
+         oracle|r64|at_gen|scale2      always_copy 10 0.9164  0.0324           0.0361   0.0164            9           0    30.4   0.0492
+         oracle|r64|at_gen|scale2 no_shared_relays 10 0.8951  0.0429           0.0148   0.0103            6           0     2.5   0.0492
+         oracle|r64|at_gen|scale2      spatial_sep 10 0.8951  0.0450           0.0148   0.0103            6           0     2.5   0.0492
+         oracle|r64|at_gen|scale2    better_single 10 0.9016  0.0425           0.0213   0.0124            7           0     0.0   0.0492
+         oracle|r64|at_gen|scale4     primary_only 10 0.8803  0.0463           0.0000   0.0000            0           0     0.0   0.0492
+         oracle|r64|at_gen|scale4    lifetime_rule 10 0.9082  0.0388           0.0279   0.0111            9           0     4.7   0.0492
+         oracle|r64|at_gen|scale4      always_copy 10 0.9164  0.0324           0.0361   0.0164            9           0    30.4   0.0492
+         oracle|r64|at_gen|scale4 no_shared_relays 10 0.9049  0.0413           0.0246   0.0127            8           0     4.6   0.0492
+         oracle|r64|at_gen|scale4      spatial_sep 10 0.9049  0.0435           0.0246   0.0127            8           0     4.6   0.0492
+         oracle|r64|at_gen|scale4    better_single 10 0.9131  0.0354           0.0328   0.0135            9           0     0.0   0.0492
+         oracle|r64|at_gen|scale8     primary_only 10 0.8803  0.0463           0.0000   0.0000            0           0     0.0   0.0492
+         oracle|r64|at_gen|scale8    lifetime_rule 10 0.9115  0.0363           0.0311   0.0129            9           0     7.0   0.0492
+         oracle|r64|at_gen|scale8      always_copy 10 0.9164  0.0324           0.0361   0.0164            9           0    30.4   0.0492
+         oracle|r64|at_gen|scale8 no_shared_relays 10 0.9033  0.0419           0.0230   0.0148            8           0     6.9   0.0492
+         oracle|r64|at_gen|scale8      spatial_sep 10 0.9016  0.0435           0.0213   0.0124            8           0     6.9   0.0492
+         oracle|r64|at_gen|scale8    better_single 10 0.9115  0.0342           0.0311   0.0140            9           0     0.0   0.0492
+                              tag  helloTx  rreqTx
+oracle|r64|after_discovery|scale4      0.0     0.0
+         oracle|r64|at_gen|scale2      0.0     0.0
+         oracle|r64|at_gen|scale4      0.0     0.0
+         oracle|r64|at_gen|scale8      0.0     0.0
+                              tag  sent  failed  flagged  failedFlagged  recall  precision  flagRateOk  recall@m0  flagRate@m0  recall@m0.5  flagRate@m0.5  recall@m1  flagRate@m1  recall@m2  flagRate@m2  recall@m5  flagRate@m5  recall@m10  flagRate@m10
+oracle|r64|after_discovery|scale4   580      43        2              2   0.047      1.000       0.000      0.047        0.003        0.535          0.098      0.605        0.160      0.628        0.278      0.814        0.553       0.977         0.791
+         oracle|r64|at_gen|scale2   580      43       32             16   0.372      0.500       0.030      0.372        0.055        0.581          0.126      0.605        0.188      0.628        0.322      0.837        0.569       0.977         0.795
+         oracle|r64|at_gen|scale4   580      43       61             24   0.558      0.393       0.069      0.558        0.105        0.605          0.162      0.605        0.228      0.674        0.347      0.860        0.581       0.977         0.797
+         oracle|r64|at_gen|scale8   580      43       99             26   0.605      0.263       0.136      0.605        0.171        0.605          0.233      0.628        0.297      0.674        0.412      0.860        0.626       0.977         0.812
+                              tag          cause  n  flagged  missed
+oracle|r64|after_discovery|scale4     range_drop 20        2      18
+oracle|r64|after_discovery|scale4 collision_drop 23        0      23
+oracle|r64|after_discovery|scale4           late  0        0       0
+oracle|r64|after_discovery|scale4          other  0        0       0
+         oracle|r64|at_gen|scale2     range_drop 20       14       6
+         oracle|r64|at_gen|scale2 collision_drop 23        2      21
+         oracle|r64|at_gen|scale2           late  0        0       0
+         oracle|r64|at_gen|scale2          other  0        0       0
+         oracle|r64|at_gen|scale4     range_drop 20       20       0
+         oracle|r64|at_gen|scale4 collision_drop 23        4      19
+         oracle|r64|at_gen|scale4           late  0        0       0
+         oracle|r64|at_gen|scale4          other  0        0       0
+         oracle|r64|at_gen|scale8     range_drop 20       20       0
+         oracle|r64|at_gen|scale8 collision_drop 23        6      17
+         oracle|r64|at_gen|scale8           late  0        0       0
+         oracle|r64|at_gen|scale8          other  0        0       0
+                                                        n  flagged  breakErrMed
+tag                               kind                                         
+oracle|r64|after_discovery|scale4 delay_underestimate  19        2        0.073
+                                  mobility_error        1        0       -0.075
+oracle|r64|at_gen|scale2          delay_underestimate  19       14        0.073
+                                  mobility_error        1        0       -0.075
+oracle|r64|at_gen|scale4          delay_underestimate  19       19        0.073
+                                  mobility_error        1        1       -0.075
+oracle|r64|at_gen|scale8          delay_underestimate  19       19        0.073
+                                  mobility_error        1        1       -0.075
+                              tag   n  LTcopies  BRreplaced  bothAct  onlyLT  onlyBR  sameBackupWhenBothAct  LTrisk  LTrescued  LTtimely  BRtimely  POtimely  LTonlyBackup  LTonlyPrimary  LTboth  LTneither  discordantTimely  samePrimary
+oracle|r64|after_discovery|scale4 580         2           2        2       0       0                      2       2        NaN       538       539       537             1              0       0          1                 1          580
+         oracle|r64|at_gen|scale2 580        25          29       25       0       4                     25      32        NaN       548       550       537            11              0      14          0                 2          580
+         oracle|r64|at_gen|scale4 580        47          54       47       0       7                     47      61        NaN       554       557       537            17              0      30          0                 5          580
+         oracle|r64|at_gen|scale8 580        70          83       70       0      13                     70      99        NaN       556       556       537            19              1      50          0                 6          580
+                              tag  nAll  LTeqND  LTeqSS  NDeqSS  allSame  LTbackTimely  NDbackTimely  SSbackTimely  LTtimely  NDtimely  SStimely
+oracle|r64|after_discovery|scale4     2       0       0       2        0             1             2             2         1         2         2
+         oracle|r64|at_gen|scale2    23      11      11      13        8            23            21            21        23        21        21
+         oracle|r64|at_gen|scale4    42      19      18      28       14            42            41            41        42        41        41
+         oracle|r64|at_gen|scale8    60      32      33      38       26            60            58            58        60        59        58
+                              tag  hops  trueMean  hatMean  bias  mae  underShare  overShare  exactShare  corr
+oracle|r64|after_discovery|scale4  1050     0.000    0.000   0.0  0.0         0.0        0.0         1.0   NaN
+         oracle|r64|at_gen|scale2  1050    35.352   35.352   0.0  0.0         0.0        0.0         1.0   1.0
+         oracle|r64|at_gen|scale4  1050    35.352   35.352   0.0  0.0         0.0        0.0         1.0   1.0
+         oracle|r64|at_gen|scale8  1050    35.352   35.352   0.0  0.0         0.0        0.0         1.0   1.0

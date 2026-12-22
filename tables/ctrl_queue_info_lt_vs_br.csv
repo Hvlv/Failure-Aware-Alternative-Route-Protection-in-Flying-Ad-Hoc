@@ -1,0 +1,9 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+q=delayed0.1|r64,575,1,1,1,0,0,1,1,,528,528,527,1,0,0,0,0,575
+q=delayed0.5|r64,575,1,1,1,0,0,1,1,,528,528,527,1,0,0,0,0,575
+q=delayed1|r64,575,1,1,1,0,0,1,1,,528,528,527,1,0,0,0,0,575
+q=ideal|r64,574,11,13,11,0,2,11,12,,530,532,526,5,0,6,0,4,572
+q=local|r64,574,11,13,11,0,2,11,12,,530,532,526,5,0,6,0,4,572
+q=none|r64,575,1,1,1,0,0,1,1,,528,528,527,1,0,0,0,0,575
+q=table|r64,574,11,13,11,0,2,11,12,,530,532,526,5,0,6,0,4,572
+q=unloaded|r64,575,1,1,1,0,0,1,1,,528,528,527,1,0,0,0,0,575

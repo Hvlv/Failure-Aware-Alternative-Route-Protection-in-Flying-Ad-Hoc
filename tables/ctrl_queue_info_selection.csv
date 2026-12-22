@@ -1,0 +1,9 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+q=delayed0.1|r64,1,0,0,1,0,1,0,0,1,0,0
+q=delayed0.5|r64,1,0,0,1,0,1,0,0,1,0,0
+q=delayed1|r64,1,0,0,1,0,1,0,0,1,0,0
+q=ideal|r64,10,4,3,5,3,10,9,8,10,9,9
+q=local|r64,10,4,3,5,3,10,9,8,10,9,9
+q=none|r64,1,0,0,1,0,1,0,0,1,0,0
+q=table|r64,10,4,3,5,3,10,9,8,10,9,9
+q=unloaded|r64,1,0,0,1,0,1,0,0,1,0,0

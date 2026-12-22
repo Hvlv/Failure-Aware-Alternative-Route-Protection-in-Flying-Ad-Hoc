@@ -1,0 +1,77 @@
+select summary rows 240 message rows 14640
+                       tag         strategy  n    TDR  TDR_ci  dTDR_vs_primary  dTDR_ci  seedsBetter  seedsWorse  copies  noRoute
+        hello_ch|r0|forced     primary_only 10 0.9393  0.0318           0.0000   0.0000            0           0     0.0   0.0492
+        hello_ch|r0|forced    lifetime_rule 10 0.9295  0.0395          -0.0098   0.0158            1           3    28.0   0.0525
+        hello_ch|r0|forced      always_copy 10 0.9295  0.0395          -0.0098   0.0158            1           3    28.0   0.0525
+        hello_ch|r0|forced no_shared_relays 10 0.9311  0.0413          -0.0082   0.0185            3           5    50.0   0.0508
+        hello_ch|r0|forced      spatial_sep 10 0.9131  0.0383          -0.0262   0.0193            2           7    50.0   0.0508
+        hello_ch|r0|forced    better_single 10 0.9311  0.0321          -0.0082   0.0100            1           5     0.0   0.0508
+hello_ch|r64|at_gen|forced     primary_only 10 0.8639  0.0545           0.0000   0.0000            0           0     0.0   0.0574
+hello_ch|r64|at_gen|forced    lifetime_rule 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+hello_ch|r64|at_gen|forced      always_copy 10 0.9033  0.0360           0.0393   0.0236            8           0    28.6   0.0541
+hello_ch|r64|at_gen|forced no_shared_relays 10 0.9148  0.0417           0.0508   0.0347            9           1    49.7   0.0574
+hello_ch|r64|at_gen|forced      spatial_sep 10 0.9049  0.0398           0.0410   0.0309            7           1    49.1   0.0541
+hello_ch|r64|at_gen|forced    better_single 10 0.8738  0.0318           0.0098   0.0414            5           4     0.0   0.0541
+          oracle|r0|forced     primary_only 10 0.9475  0.0317           0.0000   0.0000            0           0     0.0   0.0492
+          oracle|r0|forced    lifetime_rule 10 0.9475  0.0291           0.0000   0.0055            1           1    30.4   0.0492
+          oracle|r0|forced      always_copy 10 0.9475  0.0291           0.0000   0.0055            1           1    30.4   0.0492
+          oracle|r0|forced no_shared_relays 10 0.9393  0.0367          -0.0082   0.0100            1           5    50.4   0.0492
+          oracle|r0|forced      spatial_sep 10 0.9180  0.0358          -0.0295   0.0121            0           9    50.4   0.0492
+          oracle|r0|forced    better_single 10 0.9508  0.0293           0.0033   0.0049            2           0     0.0   0.0492
+  oracle|r64|at_gen|forced     primary_only 10 0.8803  0.0463           0.0000   0.0000            0           0     0.0   0.0492
+  oracle|r64|at_gen|forced    lifetime_rule 10 0.9164  0.0324           0.0361   0.0164            9           0    30.4   0.0492
+  oracle|r64|at_gen|forced      always_copy 10 0.9164  0.0324           0.0361   0.0164            9           0    30.4   0.0492
+  oracle|r64|at_gen|forced no_shared_relays 10 0.9230  0.0403           0.0426   0.0201            9           0    50.0   0.0492
+  oracle|r64|at_gen|forced      spatial_sep 10 0.9131  0.0367           0.0328   0.0175            9           0    50.0   0.0492
+  oracle|r64|at_gen|forced    better_single 10 0.8852  0.0345           0.0049   0.0271            6           2     0.0   0.0492
+                       tag  helloTx  helloBytes  helloAirtime  rreqTx  rrepTx  rreqBytes  rrepBytes  discStarted  discOK  discFail  rrepLost  discLatMean  discLatP95  ctrlAirShare  bcLossShare  viewAgeMean
+        hello_ch|r0|forced   4573.6   2524627.2        10.099     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.025        1.291
+hello_ch|r64|at_gen|forced   4865.7   2685866.4        10.743     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006        0.084        1.289
+          oracle|r0|forced      0.0         NaN           NaN     0.0     NaN        NaN        NaN          NaN     NaN       NaN       NaN          NaN         NaN           NaN          NaN          NaN
+  oracle|r64|at_gen|forced      0.0         NaN           NaN     0.0     NaN        NaN        NaN          NaN     NaN       NaN       NaN          NaN         NaN           NaN          NaN          NaN
+                       tag  sent  failed  flagged  failedFlagged  recall  precision  flagRateOk  recall@m0  flagRate@m0  recall@m0.5  flagRate@m0.5  recall@m1  flagRate@m1  recall@m2  flagRate@m2  recall@m5  flagRate@m5  recall@m10  flagRate@m10
+        hello_ch|r0|forced   580       7        1              1   0.143      1.000       0.000      0.143        0.002        0.429          0.102      0.429        0.160      0.429        0.293      0.429        0.572       0.857         0.786
+hello_ch|r64|at_gen|forced   575      48       12              6   0.125      0.500       0.011      0.125        0.021        0.521          0.115      0.562        0.184      0.604        0.306      0.792        0.574       0.917         0.791
+          oracle|r0|forced   580       2        2              2   1.000      1.000       0.000      1.000        0.003        1.000          0.098      1.000        0.160      1.000        0.278      1.000        0.553       1.000         0.791
+  oracle|r64|at_gen|forced   580      43       13              6   0.140      0.462       0.013      0.140        0.022        0.558          0.114      0.605        0.171      0.628        0.305      0.837        0.566       0.977         0.795
+                       tag          cause  n  flagged  missed
+        hello_ch|r0|forced     range_drop  7        1       6
+        hello_ch|r0|forced collision_drop  0        0       0
+        hello_ch|r0|forced           late  0        0       0
+        hello_ch|r0|forced          other  0        0       0
+hello_ch|r64|at_gen|forced     range_drop 28        6      22
+hello_ch|r64|at_gen|forced collision_drop 20        0      20
+hello_ch|r64|at_gen|forced           late  0        0       0
+hello_ch|r64|at_gen|forced          other  0        0       0
+          oracle|r0|forced     range_drop  2        2       0
+          oracle|r0|forced collision_drop  0        0       0
+          oracle|r0|forced           late  0        0       0
+          oracle|r0|forced          other  0        0       0
+  oracle|r64|at_gen|forced     range_drop 20        6      14
+  oracle|r64|at_gen|forced collision_drop 23        0      23
+  oracle|r64|at_gen|forced           late  0        0       0
+  oracle|r64|at_gen|forced          other  0        0       0
+                                                 n  flagged  breakErrMed
+tag                        kind                                         
+hello_ch|r0|forced         delay_underestimate   1        1       0.0990
+                           mobility_error        6        0      -7.6345
+hello_ch|r64|at_gen|forced delay_underestimate  17        5       0.0710
+                           mobility_error       11        1      -0.3720
+oracle|r0|forced           delay_underestimate   2        2       0.0975
+oracle|r64|at_gen|forced   delay_underestimate  19        6       0.0730
+                           mobility_error        1        0      -0.0750
+                       tag   n  LTcopies  BRreplaced  bothAct  onlyLT  onlyBR  sameBackupWhenBothAct  LTrisk  LTrescued  LTtimely  BRtimely  POtimely  LTonlyBackup  LTonlyPrimary  LTboth  LTneither  discordantTimely  samePrimary
+        hello_ch|r0|forced 576       280         354      277       3      77                    271       1        NaN       565       565       569             1              4     270          5                10          570
+hello_ch|r64|at_gen|forced 574       286         350      280       6      70                    248      13        NaN       549       531       527            19             19     243          5                48          560
+          oracle|r0|forced 580       304         369      304       0      65                    304       2        NaN       578       580       578             1              0     301          2                 2          580
+  oracle|r64|at_gen|forced 580       304         369      304       0      65                    304      13        NaN       559       540       537            22             13     267          2                31          580
+                       tag  nAll  LTeqND  LTeqSS  NDeqSS  allSame  LTbackTimely  NDbackTimely  SSbackTimely  LTtimely  NDtimely  SStimely
+        hello_ch|r0|forced   266     107      85      97       48           258           261           253       262       264       258
+hello_ch|r64|at_gen|forced   267      99      89      98       50           247           237           222       264       261       257
+          oracle|r0|forced   283     106      97     103       53           281           282           271       281       282       271
+  oracle|r64|at_gen|forced   283     106      98     103       54           270           255           241       281       278       273
+                       tag  hops  trueMean  hatMean  bias  mae  underShare  overShare  exactShare  corr
+        hello_ch|r0|forced  1051     0.006    0.006   0.0  0.0         0.0        0.0         1.0   1.0
+hello_ch|r64|at_gen|forced  1039    35.426   35.426   0.0  0.0         0.0        0.0         1.0   1.0
+          oracle|r0|forced  1050     0.000    0.000   0.0  0.0         0.0        0.0         1.0   NaN
+  oracle|r64|at_gen|forced  1050    35.352   35.352   0.0  0.0         0.0        0.0         1.0   1.0

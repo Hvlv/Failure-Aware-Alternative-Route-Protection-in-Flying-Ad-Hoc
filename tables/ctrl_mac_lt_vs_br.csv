@@ -1,0 +1,9 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+mac=2M|ph0|ifs0|r0,580,1,1,1,0,0,1,1,,573,574,573,0,0,0,1,1,580
+mac=2M|ph0|ifs0|r64,574,11,13,11,0,2,11,12,,530,532,526,5,0,6,0,4,572
+mac=3M|ph40|ifs58|r0,579,2,2,2,0,0,2,2,,573,574,572,1,0,0,1,1,579
+mac=3M|ph40|ifs58|r64,580,10,11,10,0,1,10,12,,537,540,535,3,0,6,1,5,579
+mac=3M|r0,577,1,1,1,0,0,1,1,,571,572,571,0,0,0,1,1,577
+mac=3M|r64,576,16,13,13,3,0,13,16,,529,527,523,7,0,8,1,8,567
+mac=6M|r0,578,2,2,2,0,0,2,2,,568,569,567,1,0,0,1,1,578
+mac=6M|r64,577,13,15,13,0,2,13,14,,529,529,525,5,0,8,0,8,573

@@ -1,0 +1,57 @@
+[
+ {
+  "seed": 1,
+  "delivered": 20,
+  "first_ms": 278.0100000000001,
+  "steady_mean_ms": 8.876315789473566,
+  "steady_min_ms": 8.160000000000167,
+  "steady_max_ms": 12.199999999999989,
+  "rreq": 3,
+  "rrep": 3,
+  "hello": 119
+ },
+ {
+  "seed": 2,
+  "delivered": 20,
+  "first_ms": 287.41000000000037,
+  "steady_mean_ms": 8.191578947367953,
+  "steady_min_ms": 8.160000000000167,
+  "steady_max_ms": 8.20000000000043,
+  "rreq": 3,
+  "rrep": 3,
+  "hello": 119
+ },
+ {
+  "seed": 3,
+  "delivered": 20,
+  "first_ms": 282.23999999999984,
+  "steady_mean_ms": 8.191578947367953,
+  "steady_min_ms": 8.160000000000167,
+  "steady_max_ms": 8.20000000000043,
+  "rreq": 3,
+  "rrep": 3,
+  "hello": 119
+ },
+ {
+  "seed": 4,
+  "delivered": 20,
+  "first_ms": 285.7799999999999,
+  "steady_mean_ms": 8.191578947367953,
+  "steady_min_ms": 8.160000000000167,
+  "steady_max_ms": 8.20000000000043,
+  "rreq": 3,
+  "rrep": 3,
+  "hello": 119
+ },
+ {
+  "seed": 5,
+  "delivered": 20,
+  "first_ms": 275.78000000000014,
+  "steady_mean_ms": 8.325263157894257,
+  "steady_min_ms": 8.160000000000167,
+  "steady_max_ms": 9.600000000000719,
+  "rreq": 3,
+  "rrep": 3,
+  "hello": 119
+ }
+]

@@ -1,0 +1,22 @@
+{
+ "note": "sha256 of the reproducibility deliverables of 2026-12-20; frozen files are covered by docs/20,24,25 manifests (tools/verify_freeze.py)",
+ "files": {
+  "FANET_LT_E1_Reproduction.ipynb": "b50b7c5f1998992978644d503abae70b78b477b3c44258e48c6fef146721c7e8",
+  "FANET_NS3_Colab.ipynb": "8f05b955ca025e147df6cd1532292d680847085baa85e9f306d44e5a8231e921",
+  "tools/make_repro_notebook.py": "e6ae1ea2e45408dc32df03b868a9b9e5d976e773acdea898de0bd3b77b9365a3",
+  "tools/verify_freeze.py": "8a1244664cb8cedd0f45dc7e529592c6608abeadf5b8469ffb76277e05e460a4",
+  "ns3env/exp23/repro25_check.py": "ca573e9d323a7fd3bd96850a28e4cb1298401e0d554ddc5416ec0d7ad121374e",
+  "ns3env/exp23/compare_subset25.py": "5620ddd275c192969d83b7ca1ae862b6755c822b16bef5f7185c6ce487580c6c",
+  "ns3env/exp23/figures25.py": "d589d578288f8e075b3933506d223c57a170a5d6dfa327cc70156b1a1886c352",
+  "docs/25_repro_reference.json": "49666d96834af5057e82d5df817a014952fba673056ccd952bca282fb0975880",
+  "docs/26_reproduction_guide.md": "819b578d3f69bf8a83a716916130bf45983d39ed0ba239a08f00e43210c70d25",
+  "docs/26_colab_verification.md": "dea4b32664ba4b8704b2cf714fe60c714e3130e266a834c7be1f0e897ec359d6",
+  "docs/26_investigation_index.md": "a17c063c48522dddc21ef791a20c716e15c56c1ac563124a74f3f71d19198bae",
+  "docs/25_final_study.md": "c78b28fe742a880cd7780689dcbf579f45a830103b3dd8d6998ddb2768a57657",
+  "docs/25_report.md": "69739be3e27c5a3137e508fc7f3498514eef7960d970aa96ef54898177d2561d",
+  "tools/build_ns3_package.py": "ab42c8fe28337502e1f445527989db019a70d77fd4af620f9061371212a9e849",
+  "docs/23_literature_extraction.md": "fb32289e960f28760714804fd05ae3b705ffb19300f4f371949bf79b75a55598",
+  "docs/23_report.md": "d636f21070f4575c5e6c0d0e267a0750b2f9c432c417e0d53384ede5f3e04fea",
+  "docs/01_literature_investigation.md": "2a48ec2b739be9eb35cd6908794a402a84ef1830b427ffe69813da0045b58c88"
+ }
+}

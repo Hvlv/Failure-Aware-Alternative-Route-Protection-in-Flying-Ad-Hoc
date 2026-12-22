@@ -1,0 +1,3 @@
+workload,scenario,messages,primary_fail_rate,LT_flag_rate,LT_recall,LT_precision
+mf24,base,6595,0.208,0.051,0.199,0.817
+mf96,base,26252,0.29,0.05,0.147,0.859

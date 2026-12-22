@@ -1,0 +1,6 @@
+tag,collision,mobility,delay,flagged,failed
+oracle|r64|at_gen,23,1,19,6,43
+hello_ch|r64|at_gen,20,11,17,6,48
+oracle|r64|after_discovery,23,1,19,2,43
+hello_ch|r64|after_discovery,20,11,17,1,48
+hello_ch|r0,0,6,1,1,7

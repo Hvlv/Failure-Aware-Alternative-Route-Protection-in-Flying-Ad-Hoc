@@ -1,0 +1,32 @@
+parameter,value,tag,source_or_justification
+simulator,"ns-3.44 (pip wheel ns3 3.44.post0, Python bindings via cppyy)",LIT,"ns-3 is the established network simulator; AODV, 802.11, Gauss-Markov and FlowMonitor-class components are stock"
+numUAVs,15,CAL,netsim base case (docs/04); not from a paper; Vasiliev et al. 2014 used 10/15/20 nodes in ns-3 (snippet-level knowledge only)
+area,700 x 700 x 150 m,CAL,netsim base case; not from a paper
+mobility model,"ns3::GaussMarkovMobilityModel (3-D), bounds reflect",LIT,"stock ns-3 3-D Gauss-Markov; used in published ns-3 FANET studies (FIU dissertation baseline, Vasiliev 2014; not read in full)"
+speed,"mean U[10,40] m/s per UAV",LIT,QTAR (Arafat 2022) Table II 10-40 m/s. ns-3 does not clamp the speed process: speeds up to ~42 m/s were observed (netsim reflects at 10/40)
+Gauss-Markov alpha,0.75 per second -> 0.75^0.5 = 0.866 per 0.5 s step,IMPL,keeps the per-second correlation of the netsim process; step 0.5 s
+speed / heading / pitch noise,"sd 4 m/s, 0.15 rad, 0.08 rad (bounded at 4 sd)",IMPL,same values as the netsim process
+initial positions,uniform in the box (RandomBoxPositionAllocator),IMPL,as netsim
+PHY / MAC standard,"802.11b ad hoc (AdhocWifiMac), DSSS, long preamble",IMPL,ns-3 stock. JarmRout (Pu 2018) names 802.11 with 2 Mbps; netsim used 802.11p slot times - not comparable to this MAC
+data rate,DsssRate2Mbps (ConstantRateWifiManager),LIT,Pu 2018 (JarmRout) Table IV: 2 Mbps
+control rate,DsssRate1Mbps (RTS/CTS and broadcasts); ACK is sent at 2 Mbps (observed in the PHY trace),IMPL,802.11b basic rate set 1 and 2 Mbps
+TX power,39.0 dBm,CAL,ns-3 default 16.02 dBm gives a 50 m decode range; 39 dBm gives 300-305 m (val_range.json) = netsim communication range 300 m (Pu 2018). Unrealistic as a physical power; it is a range calibration under the stock log-distance loss
+propagation loss,"LogDistance exponent 3, reference loss 46.6777 dB at 1 m (ns-3 YansWifiChannelHelper::Default)",IMPL,"stock default; no fading. Decode threshold is very sharp (100/100 at 300 m, 0/100 at 305 m)"
+carrier sense / hidden terminals,"stock: CcaEdThreshold -62 dBm, CcaSensitivity -82 dBm; senders 500 m apart are hidden",IMPL,stock; V3 shows the consequence
+DCF,"stock: CWmin 31 (802.11b), CWmax 1023, DIFS 50 us, SIFS 10 us, slot 20 us",IMPL,"stock; checked against the analytic cycle (V2, V5)"
+retry limits,"MaxSlrc 4, MaxSsrc 7 (stock)",IMPL,stock attribute defaults (stock_defaults.json); netsim used 4 attempts per hop (retryLimit 3)
+RTS/CTS,off (stock RtsCtsThreshold 4692480); on as sensitivity,IMPL,Pu 2018 names RTS/CTS; sensitivity run in V4
+MAC queue,"500 packets, MaxDelay 500 ms (stock)",IMPL,stock; packets older than 500 ms are dropped (reason EXPIRED_LIFETIME) - this matters under heavy load; netsim had no expiry. Sensitivity: --macq
+routing (primary),stock AODV (ns3::aodv::RoutingProtocol),LIT,RFC 3561
+AODV constants,"HelloInterval 1 s, ActiveRouteTimeout 3 s, NetDiameter 35, NodeTraversalTime 40 ms, NetTraversalTime 2.8 s, RreqRetries 2, TTL 1/2/7, RreqRateLimit 10/s, AllowedHelloLoss 2, MaxQueueLen 64, MaxQueueTime 30 s, GratuitousReply true, DestinationOnly false",LIT,RFC 3561 section 10 values; confirmed to be the ns-3 defaults (stock_defaults.json); not changed
+ARP,"stock ArpCache (alive 120 s, wait reply 1 s, 3 retries)",IMPL,stock
+foreground traffic,"one 512 B UDP message every 2 s, 61 per run, random source (stream [seed,2], same as netsim), gateway = last UAV",LIT/IMPL,payload 512 B: Pu 2018 Table IV; rate and gateway: netsim (docs/04); traffic starts 5 s after t=0 so that Hello discovery has settled
+deadline,2 s; results re-scored at 1 s and 3 s,CAL,"no standard gives 2 s; anchors: 3GPP TS 22.179 (<1000 ms, <300 ms at 95 %), TS 22.282 (<1 s / <3 s) - docs/12"
+extra copy path,"source-routed raw 802.11 frames (EtherType 0x88B5), per-hop unicast through the stock MAC; payload 540 B = 512 + 28 B so air time equals the IP packet",IMPL,"OUR code (C++ via cppyy, ns3env/fanet_ns3.hpp). No ARP/IP/AODV involvement"
+strategy decision,fanet.strategies.choose imported unchanged from the netsim code base,IMPL,"definitions unchanged; theta_M 1 s, linkCap 30 s, no guard margin"
+decision information,oracle: true position and velocity of every UAV at generation time; true MAC queue lengths (queueInfo ideal),IMPL,same as the netsim default (infoModel oracle). Hello/RREQ-based information is NOT used here
+predicted hop time,hop_mean = 2.81 ms x (1 + queue length),CAL,"2.81 ms = measured idle per-hop time (DIFS + data + SIFS + ACK, V5); the netsim value was 2.048 + 1 = 3.05 ms"
+primary route used for the decision,"AODV route read from the routing tables when one exists, else the min-hop route of the view graph",IMPL,records Psrc per message; the packet itself always goes through stock AODV
+background (replication-based),"r copies per foreground message along routes of the true graph's backup pool (cycled), same code logic as fanet/stress.py; burst = all at generation, uniform = spread over the 2 s interval",IMPL,same for all strategies; forwarded as raw source-routed frames
+random streams,"mobility fixed by seed alone; MAC/AODV/ARP noise by (seed, rep) through explicit stream indices",IMPL,ns-3 numbers streams from a process-wide counter otherwise (a bug found and fixed)
+seeds,"calibration 1-10, regression 9001+; 1001-1030 refused in code",IMPL,ground rule

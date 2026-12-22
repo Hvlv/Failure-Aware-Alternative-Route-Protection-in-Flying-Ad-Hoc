@@ -1,0 +1,5 @@
+workload,messages,failed,fail_rate,share_lost_mobility,share_lost_routing,share_lost_noroute,share_lost_congestion,share_lost_interference,share_late_wait,share_late_net,share_lost_other
+single,610,164,0.269,0.524,0.244,0.116,0.0,0.0,0.116,0.0,0.0
+mf24,7200,2253,0.313,0.544,0.216,0.183,0.007,0.003,0.047,0.0,0.0
+mf96,28800,10418,0.362,0.277,0.379,0.261,0.019,0.017,0.047,0.0,0.0
+all,36610,12835,0.351,0.327,0.349,0.245,0.017,0.014,0.048,0.0,0.0

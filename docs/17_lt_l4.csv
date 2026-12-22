@@ -1,0 +1,10 @@
+wl,group,n,hopsP,medLP,has_backup
+single,flagged,45,1.49,0.0,0.0
+single,unflagged_fail,119,1.75,2.04,0.0
+single,unflagged_ok,446,1.82,4.58,0.0
+mf24,flagged,1223,2.71,0.0,0.0
+mf24,unflagged_fail,1042,1.76,1.85,0.0
+mf24,unflagged_ok,4935,2.0,3.53,0.0
+mf96,flagged,3437,2.85,0.0,0.0
+mf96,unflagged_fail,7029,2.27,2.38,0.0
+mf96,unflagged_ok,18334,1.93,3.61,0.0

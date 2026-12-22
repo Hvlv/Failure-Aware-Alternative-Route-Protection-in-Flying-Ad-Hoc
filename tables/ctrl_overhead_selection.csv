@@ -1,0 +1,3 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+hello|r0|helloload,1,0,0,1,0,0,1,1,0,1,1
+hello|r64|helloload,11,5,3,6,3,10,9,9,10,9,9

@@ -1,0 +1,3 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+hello|r0|helloload,571,1,1,1,0,0,1,1,,564,565,564,0,0,0,1,1,571
+hello|r64|helloload,571,11,12,11,0,1,11,13,,529,528,526,4,0,6,1,5,571

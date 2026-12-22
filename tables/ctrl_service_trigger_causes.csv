@@ -1,0 +1,17 @@
+tag,cause,n,flagged,missed
+oracle|r64|after_discovery|scale4,range_drop,20,2,18
+oracle|r64|after_discovery|scale4,collision_drop,23,0,23
+oracle|r64|after_discovery|scale4,late,0,0,0
+oracle|r64|after_discovery|scale4,other,0,0,0
+oracle|r64|at_gen|scale2,range_drop,20,14,6
+oracle|r64|at_gen|scale2,collision_drop,23,2,21
+oracle|r64|at_gen|scale2,late,0,0,0
+oracle|r64|at_gen|scale2,other,0,0,0
+oracle|r64|at_gen|scale4,range_drop,20,20,0
+oracle|r64|at_gen|scale4,collision_drop,23,4,19
+oracle|r64|at_gen|scale4,late,0,0,0
+oracle|r64|at_gen|scale4,other,0,0,0
+oracle|r64|at_gen|scale8,range_drop,20,20,0
+oracle|r64|at_gen|scale8,collision_drop,23,6,17
+oracle|r64|at_gen|scale8,late,0,0,0
+oracle|r64|at_gen|scale8,other,0,0,0

@@ -1,0 +1,77 @@
+queue_flows summary rows 150 message rows 9150
+                  tag      strategy  n    TDR  TDR_ci  dTDR_vs_primary  dTDR_ci  seedsBetter  seedsWorse  copies  noRoute
+flows256|q=delayed0.5  primary_only 10 0.8115  0.0355           0.0000   0.0000            0           0     0.0   0.0656
+flows256|q=delayed0.5 lifetime_rule 10 0.8148  0.0332           0.0033   0.0074            1           0     0.1   0.0656
+flows256|q=delayed0.5   always_copy 10 0.8492  0.0455           0.0377   0.0271            8           1    28.2   0.0525
+     flows256|q=ideal  primary_only 10 0.8115  0.0355           0.0000   0.0000            0           0     0.0   0.0656
+     flows256|q=ideal lifetime_rule 10 0.8148  0.0332           0.0033   0.0074            1           0     0.1   0.0656
+     flows256|q=ideal   always_copy 10 0.8492  0.0455           0.0377   0.0271            8           1    28.2   0.0525
+     flows256|q=local  primary_only 10 0.8115  0.0355           0.0000   0.0000            0           0     0.0   0.0656
+     flows256|q=local lifetime_rule 10 0.8148  0.0332           0.0033   0.0074            1           0     0.1   0.0656
+     flows256|q=local   always_copy 10 0.8492  0.0455           0.0377   0.0271            8           1    28.2   0.0525
+      flows256|q=none  primary_only 10 0.8115  0.0355           0.0000   0.0000            0           0     0.0   0.0656
+      flows256|q=none lifetime_rule 10 0.8148  0.0332           0.0033   0.0074            1           0     0.1   0.0656
+      flows256|q=none   always_copy 10 0.8492  0.0455           0.0377   0.0271            8           1    28.2   0.0525
+     flows256|q=table  primary_only 10 0.8115  0.0355           0.0000   0.0000            0           0     0.0   0.0656
+     flows256|q=table lifetime_rule 10 0.8148  0.0332           0.0033   0.0074            1           0     0.1   0.0656
+     flows256|q=table   always_copy 10 0.8492  0.0455           0.0377   0.0271            8           1    28.2   0.0525
+                  tag  helloTx  helloBytes  helloAirtime  rreqTx  rrepTx  rreqBytes  rrepBytes  discStarted  discOK  discFail  rrepLost  discLatMean  discLatP95  ctrlAirShare  bcLossShare  viewAgeMean
+flows256|q=delayed0.5   5230.3   2887125.6        11.549     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006         0.17        1.478
+     flows256|q=ideal   5230.3   2887125.6        11.549     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006         0.17        1.478
+     flows256|q=local   5230.3   2887125.6        11.549     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006         0.17        1.478
+      flows256|q=none   5230.3   2887125.6        11.549     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006         0.17        1.478
+     flows256|q=table   5230.3   2887125.6        11.549     0.0     0.0        0.0        0.0          0.0     0.0       0.0       0.0          NaN         NaN         0.006         0.17        1.478
+                  tag  sent  failed  flagged  failedFlagged  recall  precision  flagRateOk  recall@m0  flagRate@m0  recall@m0.5  flagRate@m0.5  recall@m1  flagRate@m1  recall@m2  flagRate@m2  recall@m5  flagRate@m5  recall@m10  flagRate@m10
+flows256|q=delayed0.5   570      75        1              1   0.013        1.0         0.0      0.013        0.002        0.173          0.102       0.24        0.168      0.413        0.295       0.72        0.575       0.867         0.775
+     flows256|q=ideal   570      75        1              1   0.013        1.0         0.0      0.013        0.002        0.173          0.102       0.24        0.168      0.400        0.293       0.72        0.575       0.867         0.775
+     flows256|q=local   570      75        1              1   0.013        1.0         0.0      0.013        0.002        0.173          0.102       0.24        0.168      0.400        0.293       0.72        0.575       0.867         0.775
+      flows256|q=none   570      75        1              1   0.013        1.0         0.0      0.013        0.002        0.173          0.102       0.24        0.168      0.400        0.293       0.72        0.575       0.867         0.775
+     flows256|q=table   570      75        1              1   0.013        1.0         0.0      0.013        0.002        0.173          0.102       0.24        0.168      0.400        0.293       0.72        0.575       0.867         0.775
+                  tag          cause  n  flagged  missed
+flows256|q=delayed0.5     range_drop  8        1       7
+flows256|q=delayed0.5 collision_drop 67        0      67
+flows256|q=delayed0.5           late  0        0       0
+flows256|q=delayed0.5          other  0        0       0
+     flows256|q=ideal     range_drop  8        1       7
+     flows256|q=ideal collision_drop 67        0      67
+     flows256|q=ideal           late  0        0       0
+     flows256|q=ideal          other  0        0       0
+     flows256|q=local     range_drop  8        1       7
+     flows256|q=local collision_drop 67        0      67
+     flows256|q=local           late  0        0       0
+     flows256|q=local          other  0        0       0
+      flows256|q=none     range_drop  8        1       7
+      flows256|q=none collision_drop 67        0      67
+      flows256|q=none           late  0        0       0
+      flows256|q=none          other  0        0       0
+     flows256|q=table     range_drop  8        1       7
+     flows256|q=table collision_drop 67        0      67
+     flows256|q=table           late  0        0       0
+     flows256|q=table          other  0        0       0
+                                           n  flagged  breakErrMed
+tag                   kind                                        
+flows256|q=delayed0.5 delay_underestimate  2        1       0.0955
+                      mobility_error       6        0      -5.2945
+flows256|q=ideal      delay_underestimate  2        1       0.0955
+                      mobility_error       6        0      -5.2945
+flows256|q=local      delay_underestimate  2        1       0.0955
+                      mobility_error       6        0      -5.2945
+flows256|q=none       delay_underestimate  2        1       0.0955
+                      mobility_error       6        0      -5.2945
+flows256|q=table      delay_underestimate  2        1       0.0955
+                      mobility_error       6        0      -5.2945
+                  tag  n  LTcopies  BRreplaced  bothAct  onlyLT  onlyBR  sameBackupWhenBothAct  LTrisk  LTrescued  LTtimely  BRtimely  POtimely  LTonlyBackup  LTonlyPrimary  LTboth  LTneither  discordantTimely  samePrimary
+flows256|q=delayed0.5  0         0           0        0       0       0                      0       0        NaN         0         0         0             0              0       0          0                 0            0
+     flows256|q=ideal  0         0           0        0       0       0                      0       0        NaN         0         0         0             0              0       0          0                 0            0
+     flows256|q=local  0         0           0        0       0       0                      0       0        NaN         0         0         0             0              0       0          0                 0            0
+      flows256|q=none  0         0           0        0       0       0                      0       0        NaN         0         0         0             0              0       0          0                 0            0
+     flows256|q=table  0         0           0        0       0       0                      0       0        NaN         0         0         0             0              0       0          0                 0            0
+Empty DataFrame
+Columns: []
+Index: []
+                  tag  hops  trueMean  hatMean   bias   mae  underShare  overShare  exactShare   corr
+flows256|q=delayed0.5  1030     0.098    0.059 -0.039 0.150       0.086      0.047       0.867 -0.021
+     flows256|q=ideal  1030     0.098    0.098  0.000 0.000       0.000      0.000       1.000  1.000
+     flows256|q=local  1030     0.098    0.043 -0.055 0.055       0.052      0.000       0.948  0.673
+      flows256|q=none  1030     0.098    0.000 -0.098 0.098       0.090      0.000       0.910    NaN
+     flows256|q=table  1030     0.098    0.066 -0.032 0.071       0.049      0.019       0.932  0.588

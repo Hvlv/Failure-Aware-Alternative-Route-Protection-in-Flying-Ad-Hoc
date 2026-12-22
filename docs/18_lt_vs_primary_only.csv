@@ -1,0 +1,9 @@
+wl,contrast,n_seeds,d_ontime,ci_lo,ci_hi,p_perm_unadjusted,seeds_better,seeds_worse,copies_per_msg_LT,copies_per_msg_reference
+mf24,LT - primary_only,30,0.0354,0.0212,0.0505,0.0,24,6,0.0321,0.0
+mf24,LT - always_copy,30,-0.0565,-0.0813,-0.0317,0.0002,6,24,0.0321,0.4592
+mf96,LT - primary_only,30,0.026,0.0111,0.0416,0.003,23,7,0.0373,0.0
+mf96,LT - always_copy,30,-0.0193,-0.0488,0.0089,0.2126,13,17,0.0373,0.4727
+mf144,LT - primary_only,30,0.0364,0.0233,0.0494,0.0001,25,5,0.0466,0.0
+mf144,LT - always_copy,30,0.029,0.0083,0.0479,0.0092,22,8,0.0466,0.4668
+single,LT - primary_only,30,0.0383,0.0251,0.0519,0.0,24,3,0.0519,0.0
+single,LT - always_copy,30,-0.1016,-0.1251,-0.0787,0.0,1,27,0.0519,0.4661

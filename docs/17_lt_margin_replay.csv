@@ -1,0 +1,37 @@
+wl,trigger,copies_per_msg,rescues_per_msg,P_rescue_given_copy,share_oracle_rescues
+single,LT risk flag,0.059,0.059,1.0,0.468
+single,risk OR LP<0s,0.059,0.059,1.0,0.468
+single,risk OR LP<1s,0.1656,0.0869,0.525,0.688
+single,risk OR LP<1.5s,0.2082,0.0967,0.465,0.766
+single,risk OR LP<2s,0.241,0.1033,0.429,0.818
+single,risk OR LP<2.5s,0.2672,0.1098,0.411,0.87
+single,risk OR LP<3s,0.2852,0.1148,0.402,0.909
+single,risk OR LP<4s,0.3131,0.1148,0.366,0.909
+single,always_copy,0.4459,0.1262,0.283,1.0
+mf24,LT risk flag,0.1203,0.119,0.99,0.693
+mf24,risk OR LP<0s,0.1203,0.119,0.99,0.693
+mf24,risk OR LP<1s,0.2344,0.1422,0.607,0.828
+mf24,risk OR LP<1.5s,0.276,0.1497,0.543,0.872
+mf24,risk OR LP<2s,0.3086,0.1549,0.502,0.902
+mf24,risk OR LP<2.5s,0.3356,0.1592,0.474,0.927
+mf24,risk OR LP<3s,0.355,0.1625,0.458,0.947
+mf24,risk OR LP<4s,0.3897,0.1667,0.428,0.971
+mf24,always_copy,0.5119,0.1717,0.335,1.0
+mf96,LT risk flag,0.1397,0.1209,0.865,0.521
+mf96,risk OR LP<0s,0.1397,0.1209,0.865,0.521
+mf96,risk OR LP<1s,0.2252,0.161,0.715,0.694
+mf96,risk OR LP<1.5s,0.2586,0.1735,0.671,0.748
+mf96,risk OR LP<2s,0.2911,0.1827,0.628,0.787
+mf96,risk OR LP<2.5s,0.3184,0.1897,0.596,0.817
+mf96,risk OR LP<3s,0.342,0.1966,0.575,0.847
+mf96,risk OR LP<4s,0.3769,0.2045,0.543,0.881
+mf96,always_copy,0.5043,0.2321,0.46,1.0
+mf144,LT risk flag,0.1176,0.0674,0.573,0.376
+mf144,risk OR LP<0s,0.1176,0.0674,0.573,0.376
+mf144,risk OR LP<1s,0.2068,0.1073,0.519,0.598
+mf144,risk OR LP<1.5s,0.241,0.1204,0.5,0.671
+mf144,risk OR LP<2s,0.2722,0.1314,0.483,0.733
+mf144,risk OR LP<2.5s,0.2982,0.1395,0.468,0.778
+mf144,risk OR LP<3s,0.3206,0.1459,0.455,0.813
+mf144,risk OR LP<4s,0.3586,0.1557,0.434,0.868
+mf144,always_copy,0.4915,0.1794,0.365,1.0

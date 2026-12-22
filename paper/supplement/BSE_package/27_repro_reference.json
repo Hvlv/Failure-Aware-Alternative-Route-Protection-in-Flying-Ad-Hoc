@@ -1,0 +1,137 @@
+{
+ "note": "Reference outcomes of 12 stored BSE jobs (docs/27); digest = sha256 of per-message outcomes (repro26_check.py)",
+ "jobs": [
+  {
+   "seed": 5401,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "lt23:E1@0.5",
+   "n_msgs": 720,
+   "n_timely": 520,
+   "n_copies": 77,
+   "n_replaced": 0,
+   "digest": "a7792e32abd723e9569469af190568929f9380a336d8b38f40afc2d6fbc09777"
+  },
+  {
+   "seed": 5401,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "lt23:BSE1@0.5",
+   "n_msgs": 720,
+   "n_timely": 473,
+   "n_copies": 0,
+   "n_replaced": 67,
+   "digest": "017f414d62817fc618cf3c5e6dd7c21bd303c8103d76bda90e8ce31d932f94fe"
+  },
+  {
+   "seed": 5401,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "better_single",
+   "n_msgs": 720,
+   "n_timely": 530,
+   "n_copies": 0,
+   "n_replaced": 19,
+   "digest": "d22a4ce8f2c77d4d96eaf62cf2f5c1e50127b6198cda8bcbf46421083d268e75"
+  },
+  {
+   "seed": 5401,
+   "workload": "mf24",
+   "scenario": "base",
+   "strategy": "lt23:BSRND@0.2198",
+   "n_msgs": 720,
+   "n_timely": 533,
+   "n_copies": 0,
+   "n_replaced": 48,
+   "digest": "cfd30e7ff44667c48398f518b687b9eb0490273204f751537a794a0b2166f302"
+  },
+  {
+   "seed": 5401,
+   "workload": "mf144",
+   "scenario": "base",
+   "strategy": "lt23:BSE1@0.5",
+   "n_msgs": 4320,
+   "n_timely": 2744,
+   "n_copies": 0,
+   "n_replaced": 306,
+   "digest": "813cc2670a644713ed1f57cbd0021bd7af5fd1da94d5025f3278884ac70792cd"
+  },
+  {
+   "seed": 5401,
+   "workload": "mf144",
+   "scenario": "base",
+   "strategy": "lt23:E1@0.5",
+   "n_msgs": 4320,
+   "n_timely": 2568,
+   "n_copies": 404,
+   "n_replaced": 0,
+   "digest": "030dde5fc552af1bdd33b911f962ff438528f1ffd92c8079393c231f84f23010"
+  },
+  {
+   "seed": 5405,
+   "workload": "mf24",
+   "scenario": "zone8",
+   "strategy": "lt23:BSRND@0.4599",
+   "n_msgs": 720,
+   "n_timely": 420,
+   "n_copies": 0,
+   "n_replaced": 114,
+   "digest": "6fc14df3c2c9e43180b0e8b6c2ee6d77828558f6d2a4423cd4a1e227100188b6"
+  },
+  {
+   "seed": 5405,
+   "workload": "mf24",
+   "scenario": "zone8",
+   "strategy": "lt23:BSE1@0.5",
+   "n_msgs": 720,
+   "n_timely": 393,
+   "n_copies": 0,
+   "n_replaced": 120,
+   "digest": "6cc875787e0f410edb2a41f7855ead5f27a1dc84013ffe61d426045dacef5d54"
+  },
+  {
+   "seed": 5402,
+   "workload": "mf24",
+   "scenario": "hm",
+   "strategy": "lt23:BSE1@0.5",
+   "n_msgs": 720,
+   "n_timely": 565,
+   "n_copies": 0,
+   "n_replaced": 79,
+   "digest": "123a659d582e27f269dd48172349db853a3a172e599d68e12b6dda6b9211e1f2"
+  },
+  {
+   "seed": 5402,
+   "workload": "mf24",
+   "scenario": "hl1",
+   "strategy": "better_single",
+   "n_msgs": 720,
+   "n_timely": 637,
+   "n_copies": 0,
+   "n_replaced": 33,
+   "digest": "06043aad62210e36b8f2b4626ca7e0a5060b6904ecb48c614327863997a7353e"
+  },
+  {
+   "seed": 5402,
+   "workload": "mf24",
+   "scenario": "nohello",
+   "strategy": "lt23:BSRND@0.0736",
+   "n_msgs": 720,
+   "n_timely": 641,
+   "n_copies": 0,
+   "n_replaced": 63,
+   "digest": "43b180ee043c4914e00efbcebc39db8e782acf482258772f31e0f368a0e07716"
+  },
+  {
+   "seed": 5402,
+   "workload": "mf96",
+   "scenario": "base",
+   "strategy": "lt23:E1@0.5",
+   "n_msgs": 2880,
+   "n_timely": 2128,
+   "n_copies": 380,
+   "n_replaced": 0,
+   "digest": "f504ca5e2dee0406cb3433cc56e484c9fd734aa01e8abd8d17fd2d41f2e0de52"
+  }
+ ]
+}

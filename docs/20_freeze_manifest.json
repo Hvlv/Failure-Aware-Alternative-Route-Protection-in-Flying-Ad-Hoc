@@ -1,0 +1,29 @@
+{
+ "created": "2026-12-14T15:18:12",
+ "files": {
+  "fanet/__init__.py": "cbbf6ef7e7cf2de172c98f9a01a4418e88d75bb3e69e38edad61a48d282f4804",
+  "fanet/config.py": "fa39c9888bda9674511cfe653ac9351533aa8f763ffe66e85473ca9e3c1ec59a",
+  "fanet/control.py": "f79de7eef4541f40cb4fa8120419f040b1d95de0ab6520e3325bd2930e33aa97",
+  "fanet/graph.py": "5e564f567f22e38b6f9910d7b399073a14fd07f4469a0e9c827dc308fe12a312",
+  "fanet/info.py": "4e107bf644c55c222bdfba6ab460c14074dca832ab5bfc6a5754a0b274e38e30",
+  "fanet/mobility.py": "ddbddc103802b12655dde42be3ad018a2f0dedede22a0645ee1e0b7a08106ce8",
+  "fanet/netsim.py": "fc6ba2f57e2653b66296880a64666f3699e72fe886414545e3a97989c48a895a",
+  "fanet/predict.py": "6cbfb8a0cd137c2920f1df318b9ef813ff83a909d4433dd7c91bd7734af169ae",
+  "fanet/runner.py": "d886ff7ad23a6eff2440c3ae9314e4b675863ba8bf74d2cf42c42154c2ed7e15",
+  "fanet/strategies.py": "d1065175494b941a9820ee8a3f5ca39ec68eb5e0b3c8977f1fd921aba5e9692d",
+  "fanet/stress.py": "cffecb405a5a42464dd6edda3a82be895a7708476236d9ffbe70250915b3d2cc",
+  "ns3env/ns3strat.py": "26fe90c3c9775835be502eb5ff9a60fff52d1fb93b85165a9b1cbc4ece08c1b8",
+  "ns3env/fanet_ns3.py": "c1f05ca21a2ef02a5debb4031f27725b47212f7b8b5d444c5191435a0f205ddb",
+  "ns3env/fanet_ns3.hpp": "c4fc9fb5f805f454b545c0e76e238d0a504be1a32c35eb7348f843c9b6af3975",
+  "ns3env/srfwd.hpp": "49293fd7af13edf9c2aa367c2dd44f12598e6cf98b6f84f567c8c22a9389bf5f",
+  "ns3env/pools.py": "95bde0494ab2208d91f715f96bdcaca4641e6624269f143bfc415c6b30cbaf99",
+  "ns3env/lt2.py": "5e6f6bf6fdff055ae38fdb6f842ec36e8ce40b85ff42957ace64fe4323ac8df0",
+  "ns3env/adm17.py": "e838462c0594fe8828f0c24b8f62b392df2bb9b62dfb5019e0d30421b99c87b3",
+  "ns3env/admission.py": "ed6a146c076cf951579f5c00a12807a298c07fa49395bc2304f55be46c7348fc",
+  "ns3env/suite20.py": "4ea3c8ef6514e07e3df969135c33b3b52c1387fdb30f7a32784e3f0bf75f7f1f",
+  "ns3env/analysis20.py": "f60594bc61967c6830bf67084bf5b2d5a0980cdf7a3675f243d016d237463912",
+  "ns3env/analysis18.py": "5a01b7fecabcb92e0507d7e5c679c2d48c4d76c72163d4b9f232a378d1649c85",
+  "ns3env/analyze17.py": "7974bc27a8fb03df09bd6ebb12200eec6711f8d70a80c9f9562722208a175e33",
+  "docs/20_final_design_predeclared.md": "5bf68396467dc469a0ea2238dcae6d2ed58ce1da2f4b4e840673650fe774e9e0"
+ }
+}

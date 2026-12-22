@@ -1,0 +1,29 @@
+# docs/25 — Final independent validation of LT+E1 (VAL10): pre-declared design (written and hashed BEFORE any VAL10 run)
+
+Purpose: one final test of whether LT+E1 gives a reliable benefit. Nothing is changed: algorithm, E1 model and tau = 0.5, LT thresholds (theta_M = 1.0 s), simulation parameters, scenarios and strategies are exactly those of docs/24 (hashes in `docs/25_freeze_manifest.json`; `strat23.py`, `pred23.py`, `docs/23_cal23.json`, `fanet_ns3.hpp` identical to the docs/24 freeze). Python/ns-3 only; ns-3 stays the reference simulator.
+
+## 1. Fixed sample size (power analysis, `ns3env/exp23/power25.py`, `docs/25_power.json`)
+* Unit = seed. Endpoint = timely share (first arrival of either path within 2 s), averaged over the seven scenarios for each seed (pooled contrast).
+* Planning SD of the pooled per-seed difference, from TEST9 (20 seeds; used for planning only, not as evidence): LT 0.0286, random 0.0235, better_single 0.0330. Because 20 seeds estimate an SD imprecisely, the planning value is the upper 80% confidence bound: 0.0336, 0.0277, 0.0388.
+* Smallest effect the validation is designed to detect: **2.0 percentage points** of timely share. Rationale: it is slightly below the pooled effects seen in TEST9 (+1.8 to +2.2), which were found after looking at the data and may be inflated, and smaller effects are of doubtful value for 0.05-0.10 additional copies per message. A smaller effect (1.5 points) would need N = 56 (LT), 39 (random), 73 (better_single) at 80% power; this was judged beyond the compute budget and is stated as a limitation, not hidden.
+* Test: paired two-sided, alpha = 0.05 with Holm over three contrasts, so the planning alpha is 0.05/3; power 80%. Required N: LT 33, random 23, better_single 43. **N = 43 seeds, fixed.** Power at N = 43 and delta = 2.0 points: LT 0.92, random 0.99, better_single 0.81; at delta = 1.5: 0.67, 0.85, 0.52; at delta = 1.0: 0.31, 0.46, 0.22.
+* **No sequential looks and no extension.** The analysis runs once, after all 43 seeds and both stages are complete. If the result is not significant, N is not increased and no further seeds are added to this question. If a run crashes it is re-run for the same seed and job until the 43 seeds are complete.
+* Fresh seeds: VAL10 = 5301–5343 (`pools25.py` asserts disjointness from all earlier pools including TEST9).
+
+## 2. Conditions (unchanged from docs/24)
+Seven scenarios, all included whatever the outcome: mf24 base, mf24 zone8, mf24 hm, mf24 hl1, mf24 nohello, mf96 base, mf144 base. Eight strategies: primary_only, lifetime_rule, lt23:E1@0.5, always_copy, no_shared_relays, spatial_sep, better_single, and the matched random trigger. Random trigger: extra copy to an eligible message with probability set per seed and scenario from that seed's realised LT+E1 extra-copy rate (stage 2, after stage 1). Trace logs on for all runs. Total: 43 x 7 x 8 = 2,408 runs.
+Scenario verification criteria: identical to docs/24 §2 (mf96/mf144 queue and PO timely; zone8 queue share >= 10%; hm link-change and RERR >= 1.25x; hl1/nohello RREQ and RERR >= 1.5x), measured on this run's primary_only runs.
+
+## 3. Hypotheses, families, decision rule
+**Confirmatory family (Holm over 3), pooled over all seven scenarios:** timely share of LT+E1 minus (a) matched random, (b) better_single, (c) LT. Verdict "supported" only if Holm p < 0.05, the 95% bootstrap CI (10,000) excludes 0 and the direction is better; permutation = 20,000 sign flips.
+**Validation outcome (pre-declared):** LT+E1 is "validated" if (a), (b) and (c) are all supported; "partially validated" if (a) and (c) are supported and (b) is not (then better_single is reported as indistinguishable at this power, not as equivalent); otherwise "not validated". The outcome is reported as obtained.
+**Secondary pooled family (Holm over 4):** LT+E1 minus primary_only, always_copy, no_shared_relays, spatial_sep.
+**Per-scenario contrasts (all seven, hl1 included):** exploratory; Holm over 21 (random, better_single, LT) and over 28 (PO, AC, NSR, SS); results are shown whatever their sign; also the number of scenarios with a positive difference. They are not used to select scenarios.
+**Replication overhead (pre-declared reporting):** copies per message, copy airtime, total airtime, for every strategy and as paired pooled differences with CIs against random, LT, better_single, always_copy. Budget-match criterion: pooled realised copies per message of random minus LT+E1 within ±0.015; if not met this is reported and the random comparison is flagged as not budget-matched.
+**Better_single:** reported with particular attention: pooled and per-scenario contrasts, its airtime, and the message-level view (it sends no copy, so only timely share and airtime apply).
+
+## 4. Message-level mechanism analysis (identical machinery to docs/24, now all pre-declared)
+Per scenario, pooled over seeds: precision, recall and false-positive rate of the E1 trigger on eligible messages (with AUC), unnecessary copies (primary timely anyway), rescues, useless copies, rescues per copy, share of primary misses with no feasible backup, primary-path timely share per strategy and its difference to primary_only (externality of copies), extra-trigger rescues per message for LT+E1 versus random (paired over seeds), failure-cause breakdown of the primary path from the raw traces (`ns3env/causes.py`), Spearman correlations over seed x scenario cells (exploratory), spread of per-seed contrasts. Message-level evidence is used to explain, not to select, results.
+
+## 5. What this validation cannot show
+One simulator and one UAV count (15); fixed gateway; 43 seeds resolve pooled effects of about 2 points, not smaller; per-scenario tests are underpowered; the observed pooled effects in TEST9 were used to choose the design (effect size, SD), so VAL10 is independent in data (fresh seeds) but not in design choice.

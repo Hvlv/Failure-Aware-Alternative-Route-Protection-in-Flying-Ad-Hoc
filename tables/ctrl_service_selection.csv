@@ -1,0 +1,5 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+oracle|r64|after_discovery|scale4,2,0,0,2,0,1,2,2,1,2,2
+oracle|r64|at_gen|scale2,23,11,11,13,8,23,21,21,23,21,21
+oracle|r64|at_gen|scale4,42,19,18,28,14,42,41,41,42,41,41
+oracle|r64|at_gen|scale8,60,32,33,38,26,60,58,58,60,59,58

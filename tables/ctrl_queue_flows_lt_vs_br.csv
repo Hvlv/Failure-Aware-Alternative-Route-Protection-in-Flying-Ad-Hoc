@@ -1,0 +1,6 @@
+tag,n,LTcopies,BRreplaced,bothAct,onlyLT,onlyBR,sameBackupWhenBothAct,LTrisk,LTrescued,LTtimely,BRtimely,POtimely,LTonlyBackup,LTonlyPrimary,LTboth,LTneither,discordantTimely,samePrimary
+flows256|q=delayed0.5,0,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0
+flows256|q=ideal,0,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0
+flows256|q=local,0,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0
+flows256|q=none,0,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0
+flows256|q=table,0,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0

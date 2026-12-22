@@ -1,0 +1,5 @@
+tag,nAll,LTeqND,LTeqSS,NDeqSS,allSame,LTbackTimely,NDbackTimely,SSbackTimely,LTtimely,NDtimely,SStimely
+hello_ch|r0|forced,266,107,85,97,48,258,261,253,262,264,258
+hello_ch|r64|at_gen|forced,267,99,89,98,50,247,237,222,264,261,257
+oracle|r0|forced,283,106,97,103,53,281,282,271,281,282,271
+oracle|r64|at_gen|forced,283,106,98,103,54,270,255,241,281,278,273

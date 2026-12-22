@@ -1,0 +1,5 @@
+tag,helloTx,rreqTx
+oracle|r64|after_discovery|scale4,0.0,0.0
+oracle|r64|at_gen|scale2,0.0,0.0
+oracle|r64|at_gen|scale4,0.0,0.0
+oracle|r64|at_gen|scale8,0.0,0.0

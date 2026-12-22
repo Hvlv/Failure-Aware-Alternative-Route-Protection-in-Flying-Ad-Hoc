@@ -1,0 +1,3 @@
+tag,helloTx,helloBytes,helloAirtime,rreqTx,rrepTx,rreqBytes,rrepBytes,discStarted,discOK,discFail,rrepLost,discLatMean,discLatP95,ctrlAirShare,bcLossShare,viewAgeMean
+hello|r0|helloload,4520.5,2495316.0,9.981264000000351,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,0.005545146666666862,0.025567588485206634,1.2237082466926354
+hello|r64|helloload,4861.6,2683603.2,10.734412800000197,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,0.005963562666666775,0.08148079483549278,1.2237082466926354
