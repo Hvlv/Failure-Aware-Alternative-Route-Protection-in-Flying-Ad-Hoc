@@ -21,3 +21,7 @@ Each line has `summary` (seed, strategy, scenario tag, message count, copies, re
 The per-run network logs (`raw/<scenario>_s<seed>_<strategy>.log.gz` and `.mp.gz`) are too large for the repository and are published as release files named `FANET_raw_results_part1of5 ... part5of5`. Extract all five into one folder; the archive contains its own README (file formats, strategy-name glossary) and `SHA256SUMS.txt`. In the archive, `:` and `@` in strategy names are replaced by `_` and `_at_`.
 
 The files are the stored outputs of the runs reported in the paper, as produced. The complete re-simulation of these runs has not been repeated.
+
+## Development-phase records used by the paper
+
+`ns3_23_fit5/` (E1 training, seeds 5171-5176), `ns3_23_fit5b/` and `ns3_23_test7/` (offline feature comparison, TEST7 seeds 5181-5200) hold the per-run records (compressed `w*.jsonl.gz`) that the post-hoc analyses of the paper read. Their network logs are not included. Other development and diagnostic runs are not part of this repository.
