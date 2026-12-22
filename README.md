@@ -45,7 +45,7 @@ cd runs && for f in ns3_*/w*.jsonl.gz; do gunzip -k "$f"; done && cd ..      # s
 
 ## Data availability
 
-Per-run records are in `runs/`. The per-run network logs (about 1.1 GB) are provided as GitHub Release files (`FANET_raw_results_part1of5` to `part5of5`; extract all five into one folder).
+Per-run records and the raw per-run network logs (about 1.1 GB, two gzip files per run) are in `runs/`; see `runs/README_RESULTS.md` for the folder layout, file formats and checksums.
 
 ## Status
 
